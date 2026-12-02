@@ -12,10 +12,10 @@
                        Level area ada di data.js ("lv: [min, maks]").
      HP monster      = (monster.hpBase + monster.hpPerLevel × levelMonster) × (1 + hpGrowthPct/100)^(level−1)
                        (bos × monster.bossHpMul, monster kunci × monster.keyHpMul)
-     Kritikal        = pasti jika menjawab ≤ combat.fastCritSec detik; jika tidak, acak combat.critChance % + equipment.
+     Kritikal        = pasti jika menjawab ≤ combat.fastCritSec detik; jika tidak, acak combat.critChance % + equipment (maks combat.critChanceMax %).
                        Damage kritikal = damage × (combat.critMul + critDmg equipment / 100)
      Damage monster  = (monster.dmgBase + monster.dmgPerLevel × levelMonster) × (1 + dmgGrowthPct/100)^(level−1)
-                       × kekuatan monster (bos × bossDmgMul) − Pertahanan pemain (minimal 1)
+                       × kekuatan monster (bos × bossDmgMul) − Pertahanan pemain (paling kecil monster.minDmgPct % dari damage awal)
      Jeda serangan   = acak spd jenis monster (data.js styles) × pace tempat × monster.speedMul (bos × bossSlowMul)
 
    Semua angka di sini juga bisa diubah sementara dari HP: Orang Tua → 🧪 Atur Angka.
@@ -51,10 +51,11 @@ MQ.Balance = {
     firstClearFull: 1                     // 1 = XP selalu penuh di area yang belum ditamatkan (di tingkat itu); pengurangan hanya saat mengulang
   },
   monster: {
-    hpBase: 12, hpPerLevel: 3.5, bossHpMul: 1.5, keyHpMul: 1.3, // Lv 1 = 16, Lv 15 = 65, Lv 30 = 117, Lv 40 = 152
-    hpGrowthPct: 0,              // HP tambahan berlipat: × (1 + %/100) per level di atas 1 (0 = garis lurus)
+    hpBase: 12, hpPerLevel: 3.5, bossHpMul: 1.5, keyHpMul: 1.3, // dengan hpGrowthPct 1: Lv 1 = 16, Lv 15 = 75, Lv 30 = 156, Lv 40 = 224, Lv 50 = 304
+    hpGrowthPct: 1,              // HP tambahan berlipat: × (1 + %/100) per level di atas 1 (2026-12-02: 0 → 1; Lv 15 ×1,15, Lv 30 ×1,33, Lv 50 ×1,63)
     dmgBase: 2, dmgPerLevel: 0.55, bossDmgMul: 1.4,             // Lv 1 ≈ 3, Lv 15 ≈ 10, Lv 30 ≈ 19, Lv 40 ≈ 24
     dmgGrowthPct: 0,             // damage tambahan berlipat per level (0 = garis lurus)
+    minDmgPct: 35,               // damage musuh paling kecil sekian % dari damage sebelum Pertahanan (2026-12-02: Pertahanan tinggi tidak membuat kebal)
     speedMul: 1,                 // pengali jeda serangan SEMUA musuh (0.5 = dua kali lebih cepat)
     startCharge: 0,              // bar serangan musuh sudah terisi sekian (0–0.9) saat muncul
     pauseWhileReading: 1,        // 1 = waktu musuh berhenti saat soal dibacakan, 0 = tetap berjalan
@@ -64,6 +65,7 @@ MQ.Balance = {
   },
   combat: {
     critChance: 10,              // peluang kritikal dasar (%) — tambahan hanya dari equipment ("crit")
+    critChanceMax: 40,           // peluang kritikal acak paling tinggi (%), walau equipment menambah lebih (2026-12-02; KILAT tetap pasti kritikal)
     critMul: 2,                  // damage kritikal dasar (× 2 = dobel) — tambahan hanya dari equipment ("critDmg", dalam %)
     fastCritSec: 2,              // jawab benar dalam ≤ 2 detik = pasti kritikal ("KILAT!")
     fastCritBy: [2, 1.5, 1.2],   // batas KILAT per tingkat: [Normal / dungeon ⭐, Pahlawan / ⭐⭐, Legenda / ⭐⭐⭐] (2026-11-26)
@@ -195,6 +197,8 @@ MQ.Calc = {
     const mul = kind === 'boss' ? M.bossHpMul : kind === 'key' ? M.keyHpMul : 1;
     return Math.round((M.hpBase + M.hpPerLevel * lv) * Math.pow(1 + M.hpGrowthPct / 100, lv - 1) * mul);
   },
+  /** Damage yang diterima pemain: dikurangi Pertahanan, tapi paling kecil minDmgPct % dari damage awal (dan minimal 1). */
+  hitDmg(raw, def) { return Math.max(1, raw - def, Math.ceil(raw * (MQ.Balance.monster.minDmgPct || 0) / 100)); },
   /** Damage sebelum dikurangi pertahanan. */
   monsterDmg(lv, power, isBoss) {
     const M = MQ.Balance.monster;

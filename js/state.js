@@ -25,7 +25,7 @@ MQ.State = (() => {
   const maxHp = () => MQ.Calc.playerHp(S.level, S.alloc.hp, effect('hp'));
   const atk = () => { const b = MQ.Calc.playerAtk(S.level, S.alloc.atk, effect('atk')); return [b, b + P.atkSpread]; };
   /** Kritikal: peluang (%) & pengali damage — dasar di balance.js, tambahan hanya dari equipment. */
-  const critChance = () => MQ.Balance.combat.critChance + effect('crit');
+  const critChance = () => Math.min(MQ.Balance.combat.critChanceMax || 100, MQ.Balance.combat.critChance + effect('crit'));
   // damage kritikal dibatasi critMulMax supaya equipment terbaik tidak membuat musuh selalu kalah sekali pukul
   const critMul = () => Math.min(MQ.Balance.combat.critMulMax || 99, MQ.Balance.combat.critMul + effect('critDmg') / 100);
   /* ===== ⚡ Power (2026-11-26): satu angka dari semua status, untuk membandingkan & mengurutkan perlengkapan.

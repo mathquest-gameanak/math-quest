@@ -460,5 +460,10 @@ Baca file ini + `GDD.md` di awal setiap sesi kerja. Perbarui setelah setiap taha
 - Atur Angka: baris lvFloor Pahlawan/Legenda & XP penuh area baru.
 - Diuji (port 8126): anak Lv 40 di Pahlawan Padang Seribu melawan Robot Angka Lv 40 (dulu Lv 31); Lv 45 dengan 39 poin terbagi → +10 poin; naik ke Lv 46 → +2 poin; Lv 46 di Normal Padang Seribu belum tamat → 53 XP penuh. SW `mq-v81`.
 
+### 2026-12-02 — Kritikal maks 40%, damage musuh minimal 35%, HP musuh berlipat
+- Laporan: anak Lv 47 (iPad) merasa semua musuh gampang. Hitungan: perlengkapan Kelas 1 terbaik +10 = peluang kritikal ±75% × 2,5 → musuh Legenda kalah 1–2 pukulan; Pertahanan dikurangkan langsung → damage musuh bisa tinggal 1.
+- `combat.critChanceMax` 40 (KILAT tetap pasti kritikal), `monster.minDmgPct` 35 (`Calc.hitDmg`, dipakai pertarungan & pratinjau Atur Angka), `monster.hpGrowthPct` 0 → 1. Ketiganya ada di Atur Angka.
+- Uji (Lv 47, poin rata, Pedang Bintang/Perisai Pahlawan/Mahkota Bijak +10): ATK 70, kritikal 40%, musuh Legenda Lv 50 HP 458 (dulu 280) ≈ 4 pukulan; damage diterima 15 (minimal). Jamur Batu Lv 50 memukul ±36. SW `mq-v82`.
+
 ## Catatan dari anak (isi setelah anak bermain)
 - 2026-11-24: terasa kurang menantang → ditambah HP & serangan musuh berwaktu.

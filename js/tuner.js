@@ -33,6 +33,7 @@ MQ.Tuner = (() => {
       ['monster.dmgBase', 'Damage dasar', 'damage = (dasar + per level × level) × kekuatan', 0.1],
       ['monster.dmgPerLevel', 'Damage per level', '', 0.05],
       ['monster.dmgGrowthPct', 'Damage berlipat (%)', 'tambahan % per level, berlipat', 1],
+      ['monster.minDmgPct', 'Damage musuh minimal (%)', 'Pertahanan tidak bisa mengurangi damage di bawah sekian % (0 = bisa sampai 1)', 5],
       ['monster.bossHpMul', 'HP bos ×', '', 0.1],
       ['monster.bossDmgMul', 'Damage bos ×', '', 0.1],
       ['monster.keyHpMul', 'HP monster kunci ×', 'monster kunci di dungeon', 0.1]
@@ -48,6 +49,7 @@ MQ.Tuner = (() => {
     {title: '⚡ Pertarungan', rows: [
       ['combat.fastCritSec', 'Detik KILAT', 'jawab benar dalam detik ini = pasti kritikal', 0.5],
       ['combat.critChance', 'Peluang kritikal (%)', 'dasar, sebelum equipment', 1],
+      ['combat.critChanceMax', 'Peluang kritikal maks (%)', 'batas peluang kritikal acak walau equipment menambah lebih (KILAT tetap pasti)', 5],
       ['combat.critMul', 'Damage kritikal ×', 'dasar, sebelum equipment', 0.1],
       ['combat.healOnKillPct', 'Pulih tiap menang (%)', 'HP pulih setelah mengalahkan monster (bukan di dungeon)', 5]
     ]},
@@ -170,7 +172,7 @@ MQ.Tuner = (() => {
     else a = {hp: pts / 3, atk: pts / 3, def: pts / 3};
     const eq = $('tunEquip').checked, e = k => (eq ? State.effect(k) : 0);
     const atkLo = MQ.Calc.playerAtk(L, Math.round(a.atk), e('atk'));
-    const critC = BAL.combat.critChance + e('crit'), critM = BAL.combat.critMul + e('critDmg') / 100;
+    const critC = Math.min(BAL.combat.critChanceMax || 100, BAL.combat.critChance + e('crit')), critM = BAL.combat.critMul + e('critDmg') / 100;
     return {
       hp: MQ.Calc.playerHp(L, Math.round(a.hp), e('hp')),
       atk: atkLo + P.atkSpread / 2, atkLo, atkHi: atkLo + P.atkSpread,
@@ -189,7 +191,7 @@ MQ.Tuner = (() => {
     const hp = C.monsterHp(lv, boss ? 'boss' : '');
     const critAvg = fast ? pl.critM : 1 + (pl.critC / 100) * (pl.critM - 1);
     const hit = pl.atk * critAvg, hits = Math.ceil(hp / hit);
-    const dmg = Math.max(1, C.monsterDmg(lv, st.power, boss) - pl.def);
+    const dmg = C.hitDmg(C.monsterDmg(lv, st.power, boss), pl.def);
     const gap = st.spd * C.intervalMul(p.pace, boss);
     const attacks = Math.max(0, Math.floor((hits * secs) / gap + Math.min(0.9, BAL.monster.startCharge)));
     const toKo = Math.ceil(pl.hp / dmg);
