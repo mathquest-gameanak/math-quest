@@ -466,5 +466,9 @@ Baca file ini + `GDD.md` di awal setiap sesi kerja. Perbarui setelah setiap taha
 - Uji (Lv 47, poin rata, Pedang Bintang/Perisai Pahlawan/Mahkota Bijak +10): ATK 70, kritikal 40%, musuh Legenda Lv 50 HP 458 (dulu 280) ≈ 4 pukulan; damage diterima 15 (minimal). Jamur Batu Lv 50 memukul ±36. SW `mq-v82`.
 - Revisi orang tua: HP musuh berlipat ditunda (`hpGrowthPct` kembali 0); kritikal maks & damage minimal tetap. SW `mq-v83`.
 
+### 2026-12-02 — Perbaikan: tombol Masuk dungeon tertutup bilah bawah
+- Laporan anak (iPad, Perpustakaan Tua): tombol tidak bisa ditekan saat mau masuk dungeon. Penyebab: tombol ⚔️ Masuk ada di paling bawah halaman dungeon dan saat halaman dibuka tertutup bilah navigasi bawah (ketukan kena bilah). Sekarang `.dGo` menempel (sticky) tepat di atas bilah bawah. SW `mq-v84`.
+- Laporan kedua (tombol jawaban kiri atas tidak bisa ditekan di pertarungan dungeon yang sama) belum bisa diulang di 564×812 / 564×700: tidak ada elemen yang menutupi tombol jawaban untuk soal urutan/belasan/banding/data/turus. Perlu info lebih (posisi iPad, tingkat ⭐, saat soal apa).
+
 ## Catatan dari anak (isi setelah anak bermain)
 - 2026-11-24: terasa kurang menantang → ditambah HP & serangan musuh berwaktu.

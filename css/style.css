@@ -738,6 +738,8 @@ html.tablet #app { max-width: none; }
   box-shadow: inset -5px -5px 0 #0003, 0 5px 0 var(--hitam); text-shadow: 2px 2px 0 var(--hitam); }
 .dGo.off { background: #566c86; color: #c7d3de; }
 .dGo:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--hitam); }
+/* 2026-12-02: tombol Masuk selalu terlihat tepat di atas bilah bawah (dulu tertutup bilah saat halaman dibuka → ketukan kena bilah) */
+.dGo { position: sticky; bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 4; }
 .dDetail > .dStory { color: #f4f4f4; margin: 0; }
 .dFoes .dFoe { width: 64px; }
 .dFoe img { width: 44px; height: 44px; }
