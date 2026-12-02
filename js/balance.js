@@ -101,6 +101,10 @@ MQ.Balance = {
   pets: {food: [0, 2, 7, 15, 30]},
   /* Rentang level per kelas: [Normal, Pahlawan, Legenda] (GDD §15). Monster Pahlawan/Legenda = level Normal dipetakan ke rentangnya. */
   kelasLv: {2: [[16, 30], [31, 45], [46, 55]]}, // Kelas 1 memakai heroMode.lv / legendMode.lv (Normal 1–15)
+  /* Pengali tingkat per kelas (2026-12-02), menggantikan hpMul/dmgMul heroMode & legendMode untuk kelas itu.
+     Kelas 2: soalnya hampir semua "soal pikir" (damage musuh dibagi waktu berpikir), jadi pengali Kelas 1 terlalu ringan.
+     Kunci: kelas → tingkat (1 Pahlawan, 2 Legenda). Kelas tanpa entri memakai heroMode/legendMode apa adanya. */
+  kelasMul: {2: {1: {hpMul: 2, dmgMul: 2.2}, 2: {hpMul: 2.8, dmgMul: 2.8}}},
   legendMode: {lv: [31, 40], hpMul: 1.5, dmgMul: 1.4, speedMul: 0.65, rewardMul: 3, lvFloor: 3},  // Legenda: setelah lulus Ujian Pahlawan
   /* Dua monster sekaligus: titik (0-based) di area per mode cerita (1 = Pahlawan, 2 = Legenda),
      dan ruang di dungeon per tingkat (⭐⭐: ruang sebelum bos; ⭐⭐⭐: ruang genap). */
@@ -187,7 +191,9 @@ MQ.Calc = {
   /** Pengaturan tingkat cerita m (1 Pahlawan, 2 Legenda) untuk kelas k: rentang level ikut kelas (kelasLv). */
   modeCfg(m, k) {
     const B = MQ.Balance, base = m === 2 ? B.legendMode : m === 1 ? B.heroMode : null, R = B.kelasLv[k];
-    return base && R ? Object.assign({}, base, {lv: R[m], from: R[0]}) : base;
+    if (!base) return base;
+    const extra = (B.kelasMul[k] || {})[m];
+    return R || extra ? Object.assign({}, base, R ? {lv: R[m], from: R[0]} : {}, extra || {}) : base;
   },
   /** HP maks & serangan pemain (poin = poin status yang dibagi, eq = tambahan equipment). */
   playerHp(lv, pts, eq) { const P = MQ.Balance.player; return Math.round(P.baseHp + P.hpPerLevel * (lv - 1) + P.hpPerPoint * pts + eq); },

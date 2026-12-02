@@ -484,5 +484,9 @@ Baca file ini + `GDD.md` di awal setiap sesi kerja. Perbarui setelah setiap taha
 - Gaya sama dengan Padang Seribu (palet tenang, dekorasi sedikit, benda pengajar jauh di belakang tokoh). Bersusun: hutan teduh + ikat lidi puluhan & lidi satuan. Kurang Bersusun: danau berhujan + tiang dermaga 90…10. Ukur & Data: lembah senja + penggaris raksasa cm. Waktu & Uang: pasar + Menara Jam dekat + kios berlabel harga 500–5000. Perkalian 1: kebun + pot bunga berkelompok sama banyak. Perkalian 2: lembah petir (kilat sesekali, hujan) + kristal baris × kolom. Bangun: bukit pastel + kubus, balok, limas. Pecahan: kota malam bersalju + papan kue 1/2, 1/4, 1/3, 1/8 + bulan separuh.
 - Helper baru di backgrounds.js: `stoneRoad` (jalan batu), `cityFar` (kota & Menara Jam), `num` (angka 3×5). Adegan cerita 9 peta memakai latar petanya (`BGMAP`, cadangan `story.js BG`). SW `mq-v87`.
 
+### 2026-12-02 — Pengali Pahlawan/Legenda khusus Kelas 2
+- Laporan orang tua: karakter Lv 47 merasa Pahlawan & Legenda Kelas 2 masih gampang. Hitungan: anak sesuai alur pun menang ±1,7 pukulan dan tahan ±29 pukulan, karena soal Kelas 2 hampir semua soal pikir (damage musuh dibagi waktu berpikir) dan Pertahanan.
+- `balance.js kelasMul[2]`: Pahlawan HP ×2 / damage ×2,2, Legenda HP ×2,8 / damage ×2,8 (menggantikan pengali Kelas 1 hanya di Kelas 2; `Calc.modeCfg`). 4 baris baru di Atur Angka. SW `mq-v88`.
+
 ## Catatan dari anak (isi setelah anak bermain)
 - 2026-11-24: terasa kurang menantang → ditambah HP & serangan musuh berwaktu.
