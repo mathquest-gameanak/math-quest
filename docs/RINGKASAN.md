@@ -26,7 +26,12 @@ Game RPG matematika pixel art 2D (PWA, Bahasa Indonesia) untuk anak SD, dimulai 
 - iPad: viewport khusus tablet (penuh lebar).
 
 ## Rencana lanjutan (urutan saran)
-1. **Kelas 2** (dunia/wilayah baru setelah Kastil, cerita lanjutan Penyihir Kusut): bilangan sampai 1.000 (materi sampai 100 dari Menara lama dipindah ke sini), tambah/kurang bersusun, perkalian & pembagian dasar, pecahan sederhana, jam, uang, satuan baku (cm/kg). Angka HP/damage ikut naik (lihat GDD bagian "antar kelas").
+1. **Kelas 2: sisa pekerjaan** (soal, 9 peta, monster, dungeon, equipment, ujian sudah ada; keseimbangan anak berlevel tinggi dibuat 2026-12-02):
+   - Pantau anak (Lv 47) dengan aturan baru; HP musuh berlipat (`hpGrowthPct`) masih cadangan bila Legenda tetap terlalu mudah.
+   - **Cerita & cutscene Kelas 2** (lanjutan Penyihir Kusut) belum ada: story.js/cutscene.js belum punya adegan `k2*`.
+   - **Latar pertarungan khusus 9 peta Kelas 2** (backgrounds.js) dan musik per suasana belum ada.
+   - Teks HP/damage ratusan (GDD §14 "angka antar kelas") belum dipakai; putuskan perlu atau tidak.
+   - Merapikan gaya visual (palet, dekorasi, UI minimal) sambil jalan; Desa yang bisa dijelajahi sesudahnya.
 2. **Persiapan jual:** versi gratis (2 area) + kode lisensi tanpa server, nama game final (sementara "Math Quest"), beberapa profil anak dalam satu HP, bahan iklan (rekaman layar).
 3. **Bahasa Inggris** (sedang–besar, ±2–3 sesi): sebaiknya setelah Kelas 2 supaya tidak menulis dua bahasa terus.
 4. Opsional: misi dunia nyata bersama orang tua, rekaman suara (pengganti suara HP yang aksennya buruk), gambar ulang benda hitungan di soal (apel/bintang lama).
