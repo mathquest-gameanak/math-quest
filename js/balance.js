@@ -36,7 +36,8 @@ MQ.Balance = {
     baseHp: 20, hpPerLevel: 2, hpPerPoint: 3,                    // HP: Lv 1 = 20, Lv 10 = 38, Lv 20 = 58
     baseAtk: 5, atkSpread: 0, atkPerLevel: 0.5, atkPerPoint: 1,  // Serangan: Lv 1 = 5, Lv 10 = 9, Lv 20 = 14 (tetap, tidak acak)
     defPerPoint: 1,                                              // Pertahanan: 1 poin = −1 damage musuh
-    pointsPerLevel: 1                                            // poin status tiap naik level
+    pointsPerLevel: 1,                                           // poin status tiap naik level (Lv 2–40)
+    pointsUp: [[41, 2], [56, 3]]                                 // mulai level ini, tiap naik level dapat sekian poin (2026-12-02)
   },
   /* KURVA LEVEL (2026-11-26, hasil main orang tua): Normal ≈ Lv 1–15, Pahlawan ≈ Lv 16–30, Legenda ≈ Lv 31–40.
      Level monster mengikuti rentang itu (data.js "lv" untuk Normal, heroMode/legendMode "lv" di bawah),
@@ -46,7 +47,8 @@ MQ.Balance = {
     monsterBase: 5, perMonsterLevel: 3,   // XP dari monster = monsterBase + perMonsterLevel × level monster
     bossMul: 3,                           // bos memberi XP × bossMul
     penaltyFrom: 2,                       // mulai dikurangi jika pemain ≥ 2 level di atas monster
-    penaltyStep: 0.25, minFactor: 0.1     // tiap level selisih berikutnya −25%, minimal 10%
+    penaltyStep: 0.25, minFactor: 0.1,    // tiap level selisih berikutnya −25%, minimal 10%
+    firstClearFull: 1                     // 1 = XP selalu penuh di area yang belum ditamatkan (di tingkat itu); pengurangan hanya saat mengulang
   },
   monster: {
     hpBase: 12, hpPerLevel: 3.5, bossHpMul: 1.5, keyHpMul: 1.3, // Lv 1 = 16, Lv 15 = 65, Lv 30 = 117, Lv 40 = 152
@@ -81,7 +83,9 @@ MQ.Balance = {
     {lvAdd: 7, hpMul: 1, dmgMul: 1, speedMul: 0.85, rewardMul: 1.5},
     {lvAdd: 16, hpMul: 1.15, dmgMul: 1.15, speedMul: 0.7, rewardMul: 2}
   ],
-  heroMode: {lv: [16, 30], hpMul: 1.15, dmgMul: 1.15, speedMul: 0.8, rewardMul: 2},
+  /* lvFloor (2026-12-02): batas bawah level monster = level anak + lvFloor (Pahlawan 0 = "setara kamu", Legenda 3 = "lebih kuat darimu").
+     Hanya aktif bila anak jauh di atas level area; Normal & dungeon tidak memakai batas bawah (level per area tetap). */
+  heroMode: {lv: [16, 30], hpMul: 1.15, dmgMul: 1.15, speedMul: 0.8, rewardMul: 2, lvFloor: 0},
   /* Kategori monster (2026-11-27). Pengali di atas gaya jenis tubuh (data.js styles):
      spd = jeda serangan × (kecil = lebih cepat), power = kekuatan serangan ×, tahan = damage dari pemain × (kecil = lebih kebal), hp = HP ×.
      Monster memilih kategori lewat `kat` di data.js (tanpa kat: kelelawar = terbang, lainnya biasa). */
@@ -95,7 +99,7 @@ MQ.Balance = {
   pets: {food: [0, 2, 7, 15, 30]},
   /* Rentang level per kelas: [Normal, Pahlawan, Legenda] (GDD §15). Monster Pahlawan/Legenda = level Normal dipetakan ke rentangnya. */
   kelasLv: {2: [[16, 30], [31, 45], [46, 55]]}, // Kelas 1 memakai heroMode.lv / legendMode.lv (Normal 1–15)
-  legendMode: {lv: [31, 40], hpMul: 1.5, dmgMul: 1.4, speedMul: 0.65, rewardMul: 3},  // Legenda: setelah lulus Ujian Pahlawan
+  legendMode: {lv: [31, 40], hpMul: 1.5, dmgMul: 1.4, speedMul: 0.65, rewardMul: 3, lvFloor: 3},  // Legenda: setelah lulus Ujian Pahlawan
   /* Dua monster sekaligus: titik (0-based) di area per mode cerita (1 = Pahlawan, 2 = Legenda),
      dan ruang di dungeon per tingkat (⭐⭐: ruang sebelum bos; ⭐⭐⭐: ruang genap). */
   pairs: {story: {1: [3], 2: [1, 3]}},
@@ -155,6 +159,21 @@ MQ.Calc = {
     if (!cfg.lv) return L + (cfg.lvAdd || 0);
     const [a, b] = cfg.lv, [n0, n1] = cfg.from || [1, 15];
     return Math.min(b, a + Math.round((L - n0) * (b - a) / (n1 - n0)));
+  },
+  /** Poin status yang didapat saat naik KE level L (player.pointsUp: mulai Lv 41 lebih banyak). */
+  pointsAt(L) {
+    const P = MQ.Balance.player;
+    let n = P.pointsPerLevel;
+    (P.pointsUp || []).forEach(([from, pts]) => { if (L >= from) n = pts; });
+    return n;
+  },
+  /** Jumlah semua poin status yang dimiliki pemain level L (Lv 1 = 0). */
+  pointsTotal(L) { let n = 0; for (let l = 2; l <= L; l++) n += MQ.Calc.pointsAt(l); return n; },
+  /** Level monster di Pahlawan/Legenda: tidak lebih rendah dari level anak + lvFloor (bos: + bonus level bos).
+      cfg tanpa lvFloor (Normal, dungeon) = tanpa batas bawah. */
+  floorLv(L, cfg, playerLv, isBoss) {
+    if (!cfg || typeof cfg.lvFloor !== 'number') return L;
+    return Math.max(L, playerLv + cfg.lvFloor + (isBoss ? MQ.Balance.monster.bossLevelBonus : 0));
   },
   /** Kategori monster (objek dari Balance.kategori). */
   katOf(m) { const K = MQ.Balance.kategori; return K[m.kat || (m.sprite === 'bat' ? 'terbang' : 'biasa')] || K.biasa; },

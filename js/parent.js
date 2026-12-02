@@ -201,7 +201,7 @@ MQ.Parent = (() => {
       text: `Untuk anak yang sudah duduk di kelas 2. Level naik ke ${L} (poin status ikut bertambah), dapat Pedang Besi & Perisai Besi gratis, ` +
             'dan petualangan Kelas 2 langsung terbuka. Kelas 1 tetap bisa dimainkan untuk mengulang.',
       cb: () => {
-        if (S.level < L) { S.points += (L - S.level) * State.POINTS_PER_LEVEL; S.level = L; S.xp = 0; }
+        if (S.level < L) { S.points += MQ.Calc.pointsTotal(L) - MQ.Calc.pointsTotal(S.level); S.level = L; S.xp = 0; }
         S.grade = Math.max(S.grade, 2); S.kelas = 2;
         ['pedangBesi', 'perisaiBesi'].forEach(id => { State.addItem(id, 1); State.equip(id); });
         S.hp = State.maxHp(); State.save();

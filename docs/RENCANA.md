@@ -44,10 +44,9 @@ _Dicatat 2026-11-27. Konten Kelas 1 sudah dianggap cukup. Sebelum dikodekan, pin
 - Kelas 1: Normal selesai di Lv 15, Legenda di Lv 40.
 - Kelas 2 Normal mulai **Lv 16**.
 - **Rentang Kelas 2 (usulan):** Normal Lv 16–30, Pahlawan 31–45, Legenda 46–55. Kelas berikutnya mengikuti pola yang sama: awal Normal = akhir Normal kelas sebelumnya + 1, dan Legenda bertambah ±15 level.
-- **Agar anak berlevel tinggi (misal Lv 40) tidak terlalu mudah menang di Kelas 2 Normal:**
-  - Monster Kelas 2 menyesuaikan level: level monster = maks(level area, level anak − 3). Batas atasnya level tertinggi tingkat itu.
-  - Equipment Kelas 2 punya stat dasar lebih tinggi, jadi equipment Kelas 1 +10 kira-kira setara equipment dasar Kelas 2.
-  - Tantangan utama tetap materi baru. Menang agak cepat di Normal masih wajar.
+- **Anak berlevel tinggi (misal Lv 40) di Kelas 2 (diputuskan 2026-12-02, lihat GDD §15):** Normal tetap level area (boleh mudah, tantangannya materi baru). Pahlawan = maks(level area, level anak), Legenda = maks(level area, level anak + 3). XP penuh di area yang belum ditamatkan. Usulan lama "level anak − 3 di Normal" tidak dipakai karena merusak konsep level per area.
+  - Equipment Kelas 1 +10 (Pedang Bintang +10 = ATK 24, Perisai Pahlawan +10 = HP 70 / DEF 12) kira-kira setara equipment Kelas 2 ketiga (Pedang Petir ATK 20, Perisai Waktu HP 65 / DEF 12). Equipment Kelas 2 terbaik +10 jauh lebih kuat (Pedang Salju +10 = ATK 41), jadi tetap ada alasan membuatnya.
+- **Belum dibuat:** latar pertarungan khusus untuk tiap peta Kelas 2 (sekarang memakai latar Kelas 1).
 
 ## 5. Mulai langsung di kelas lebih tinggi (fast leveling)
 - Untuk anak yang baru main saat sudah Kelas 2–6: saat profil baru dibuat (atau lewat menu Orang Tua), pilih kelas.
@@ -67,7 +66,7 @@ _Dicatat 2026-11-27. Konten Kelas 1 sudah dianggap cukup. Sebelum dikodekan, pin
 - Hasil uji: Lv 42 dengan senjata +6, perisai +2, dan mahkota +2 menghasilkan HP 151, damage 71, pertahanan 8. Tingkat Legenda Kelas 1 terasa cukup mudah.
 - Nanti cek `balance.js`: HP/damage monster Legenda, atau batasi kenaikan damage dari Pandai Besi.
 
-## 8. Poin status per level (usulan, untuk Kelas 2)
+## 8. Poin status per level (dibuat 2026-12-02)
 - **Level tidak di-reset** saat naik kelas. Satu level yang terus naik lebih mudah dipahami anak, tidak terasa kehilangan, dan cocok dengan fast leveling (Kelas 2 = Lv 16).
 - **Disetujui:** Lv 1–40 tetap **1 poin** per naik level (Kelas 1 tidak berubah). Mulai **Lv 41** poin bertambah, sementara 41–55 = 2, 56–70 = 3, dan seterusnya. Angka pastinya disesuaikan saat menyeimbangkan lawan Kelas 2. Satu poin tetap bernilai +1 Serangan / +1 Pertahanan / +3 HP.
 - Fast leveling: poin untuk level yang dilompati diberikan sekaligus, dan anak membaginya sendiri.

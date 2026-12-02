@@ -452,5 +452,13 @@ Baca file ini + `GDD.md` di awal setiap sesi kerja. Perbarui setelah setiap taha
 ### 2026-11-27 — Eksperimen: buka semua peta
 - Orang Tua → **🔓 Buka semua peta (eksperimen)** (nyala/mati, `S.settings.bukaSemua`): semua tempat di semua kelas, dungeon, ujian & tingkat Pahlawan/Legenda bisa dimasuki tanpa mengubah progress (`State.bukaSemua()` di `unlocked`, `unlockedIn`, `modeOpen`). SW `mq-v80`.
 
+### 2026-12-02 — Level monster Pahlawan/Legenda, XP area baru, poin Lv 41+
+- Masalah: anak yang sudah tamat Legenda Kelas 1 (Lv 40) masuk Kelas 2 yang levelnya 16–30 (Normal) / 31–45 (Pahlawan), jadi terlalu mudah, dan XP-nya dipotong sampai 10%.
+- **Normal tetap level per area.** **Pahlawan/Legenda** punya batas bawah: level monster = maks(level area, level anak + `lvFloor`), Pahlawan 0, Legenda +3 (bos +1). Berlaku di semua kelas & naga ujian Pahlawan/Legenda; dungeon tidak. `Calc.floorLv` (balance.js), dipakai `battle.js monsterLevel` & teks level di Peta.
+- XP penuh di area yang belum ditamatkan pada tingkat itu (`xp.firstClearFull`).
+- Poin status Lv 41–55 = 2, Lv 56+ = 3 (`player.pointsUp`, `Calc.pointsAt/pointsTotal`). Simpanan lama: poin yang kurang ditambahkan tanpa mengubah pembagian.
+- Atur Angka: baris lvFloor Pahlawan/Legenda & XP penuh area baru.
+- Diuji (port 8126): anak Lv 40 di Pahlawan Padang Seribu melawan Robot Angka Lv 40 (dulu Lv 31); Lv 45 dengan 39 poin terbagi → +10 poin; naik ke Lv 46 → +2 poin; Lv 46 di Normal Padang Seribu belum tamat → 53 XP penuh. SW `mq-v81`.
+
 ## Catatan dari anak (isi setelah anak bermain)
 - 2026-11-24: terasa kurang menantang → ditambah HP & serangan musuh berwaktu.

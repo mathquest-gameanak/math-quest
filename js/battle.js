@@ -141,7 +141,8 @@ MQ.Battle = (() => {
   /** Level monster yang akan muncul (lihat rumus di balance.js):
       area  → titik 1 = level awal area, titik 4 = level akhir, bos = level akhir + bonus
       gua   → naik 1 level tiap ruang
-      arena → sama dengan level pemain.  Bos mendapat bonus level. */
+      arena → sama dengan level pemain.  Bos mendapat bonus level.
+      Pahlawan/Legenda (juga naga ujiannya): paling rendah level pemain + lvFloor (balance.js), Normal & dungeon tidak. */
   function monsterLevel() {
     const M = BAL.monster;
     if (B.mode === 'arena') return S.level + (B.isBoss ? M.bossLevelBonus : 0);
@@ -150,7 +151,8 @@ MQ.Battle = (() => {
     const steps = B.mode === 'dungeon' ? B.room - 1 : Math.floor((hi - lo) * Math.min(B.stage, 3) / 3);
     // Normal: level apa adanya; dungeon: + lvAdd tingkat; Pahlawan/Legenda: dipetakan ke rentang tingkatnya (balance.js)
     const base = Math.min(hi, lo + steps), L = B.isBoss ? Math.min(hi + M.bossLevelBonus, base + M.bossLevelBonus) : base;
-    return MQ.Calc.storyLv(L, B.mods);
+    const lv = MQ.Calc.storyLv(L, B.mods);
+    return B.story ? MQ.Calc.floorLv(lv, B.mods, S.level, B.isBoss) : lv;
   }
   /** Jenis bunyi serangan: monster kuat & lambat (batu) berdentum, selain itu mengikuti jenis tubuh. */
   function soundKind(M = B) { const m = Data.monsters[M.monId]; return style(M).power >= 1.4 && m.sprite !== 'dragon' ? 'rock' : m.sprite; }
@@ -483,11 +485,15 @@ MQ.Battle = (() => {
     const X = BAL.xp;
     let gain = (X.monsterBase + X.perMonsterLevel * B.mLv) * (wasBoss ? X.bossMul : wasKey ? 2 : 1);
     const gap = S.level - B.mLv;
-    const factor = B.mode === 'arena' || gap < X.penaltyFrom ? 1 : Math.max(X.minFactor, 1 - X.penaltyStep * (gap - X.penaltyFrom + 1));
+    // area yang belum ditamatkan di tingkat ini: XP selalu penuh (belajar materi baru tetap menaikkan level)
+    const doneList = B.story === 2 ? S.legendCleared : B.story === 1 ? S.heroCleared : S.cleared;
+    const fresh = X.firstClearFull && B.mode === 'field' && !doneList.includes(f.id);
+    const factor = B.mode === 'arena' || fresh || gap < X.penaltyFrom ? 1 : Math.max(X.minFactor, 1 - X.penaltyStep * (gap - X.penaltyFrom + 1));
     gain = Math.max(1, Math.round(gain * factor * (1 + State.effect('xp') / 100))); // + aksesori XP
     if (factor < 1) showFloat('XP kecil: musuh terlalu lemah', 'loot', 0.8);
     showFloat(`+${gain} XP`, 'xp');
-    const leveled = State.addXp(gain);
+    const lvBefore = S.level, leveled = State.addXp(gain);
+    const ptsGot = MQ.Calc.pointsTotal(S.level) - MQ.Calc.pointsTotal(lvBefore);
 
     // Hadiah: koin + bahan. Bos: lebih banyak koin, 3 bahan, dan 1 Mahkota Kecil.
     const mon = Data.monsters[B.monId];
@@ -512,7 +518,7 @@ MQ.Battle = (() => {
     if (leveled) steps.push(done => {
       if (!dungeon) S.hp = State.maxHp(); // di dungeon HP tetap tidak pulih
       updateHud(); sfx.levelUp();
-      const chips = [{icon: '⭐', text: `+${BAL.player.pointsPerLevel} poin status`}];
+      const chips = [{icon: '⭐', text: `+${ptsGot} poin status`}];
       if (!dungeon) chips.unshift({icon: '❤️', text: 'HP penuh lagi'});
       UI.overlay({fx: 'level', level: S.level, from: S.level - 1, sub: '✨ HEBAT SEKALI!', title: 'Naik Level!', btn: 'Siap!', cb: done, chips,
         text: `Kamu punya ${S.points} poin status. Atur di Karakter untuk menambah HP, Serangan, atau Pertahanan!`});

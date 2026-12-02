@@ -24,7 +24,7 @@ MQ.Tuner = (() => {
       ['player.atkPerLevel', 'Serangan per level', 'tambahan otomatis tiap level', 0.5],
       ['player.atkPerPoint', 'Serangan per poin', 'tiap poin status ke ATK', 0.5],
       ['player.defPerPoint', 'Pertahanan per poin', 'pengurang damage per poin DEF (dibulatkan ke bawah)', 0.25],
-      ['player.pointsPerLevel', 'Poin per level', 'poin status yang didapat tiap naik level', 1]
+      ['player.pointsPerLevel', 'Poin per level', 'poin status tiap naik level sampai Lv 40 (Lv 41+ lebih banyak: balance.js pointsUp)', 1]
     ]},
     {title: '👾 Musuh: HP & damage', rows: [
       ['monster.hpBase', 'HP dasar', 'HP musuh = dasar + per level × level', 1],
@@ -59,6 +59,7 @@ MQ.Tuner = (() => {
       ['xp.bossMul', 'XP bos ×', '', 0.5],
       ['xp.penaltyFrom', 'Pengurangan XP mulai', 'pemain ≥ sekian level di atas monster', 1],
       ['xp.penaltyStep', 'Pengurangan per level', '0.25 = −25% tiap level selisih', 0.05],
+      ['xp.firstClearFull', 'XP penuh area baru', '1 = XP tidak dikurangi di area yang belum ditamatkan; 0 = selalu bisa dikurangi', 1],
       ['xp.minFactor', 'XP paling kecil', '0.1 = minimal 10%', 0.05],
       ['rewards.coinsNormal.0', 'Koin monster (min)', '', 1],
       ['rewards.coinsNormal.1', 'Koin monster (maks)', '', 1],
@@ -72,9 +73,11 @@ MQ.Tuner = (() => {
       ['heroMode.lv.0', 'Pahlawan level dari', '', 1], ['heroMode.lv.1', 'Pahlawan level sampai', '', 1], ['heroMode.hpMul', 'Mode Pahlawan HP musuh ×', '', 0.1],
       ['heroMode.dmgMul', 'Mode Pahlawan damage musuh ×', '', 0.1], ['heroMode.speedMul', 'Mode Pahlawan jeda ×', '', 0.05],
       ['heroMode.rewardMul', 'Mode Pahlawan koin ×', '', 0.5],
+      ['heroMode.lvFloor', 'Pahlawan: level musuh minimal', 'level anak + angka ini (0 = setara anak). Hanya aktif bila anak di atas level area', 1],
       ['legendMode.lv.0', 'Legenda level dari', '', 1], ['legendMode.lv.1', 'Legenda level sampai', '', 1], ['legendMode.hpMul', 'Legenda HP musuh ×', '', 0.1],
       ['legendMode.dmgMul', 'Legenda damage musuh ×', '', 0.1], ['legendMode.speedMul', 'Legenda jeda ×', '', 0.05],
       ['legendMode.rewardMul', 'Legenda koin ×', '', 0.5],
+      ['legendMode.lvFloor', 'Legenda: level musuh minimal', 'level anak + angka ini (3 = musuh 3 level di atas anak)', 1],
       ['upgrade.coins.4', 'Upgrade: koin ke +5', 'biaya tiap tingkat ada di balance.js upgrade.coins', 5],
       ['upgrade.coins.9', 'Upgrade: koin ke +10', '', 5],
       ['upgrade.strongMul', 'Upgrade +6..+10: efek ×', '1 = sama dengan +1..+5', 1],
@@ -157,7 +160,7 @@ MQ.Tuner = (() => {
   /* ===== Pratinjau ===== */
   /** Statistik pemain contoh: level L, poin dibagi sesuai pilihan, equipment yang sedang dipakai. */
   function samplePlayer(L, split) {
-    const P = BAL.player, pts = (L - 1) * P.pointsPerLevel;
+    const P = BAL.player, pts = MQ.Calc.pointsTotal(L);
     let a = {hp: 0, atk: 0, def: 0};
     if (split === 'now') {
       const used = S.alloc.hp + S.alloc.atk + S.alloc.def;
@@ -265,9 +268,9 @@ MQ.Tuner = (() => {
     const n = Math.max(1, Math.min(99, Math.round(Number($('tunNewLv').value) || 0)));
     if (!n) return msg('Isi level dulu.');
     UI.overlay({icon: '🧪', title: `Jadikan Level ${n}?`, btn: 'Ya', btn2: 'Batal',
-      text: `XP jadi 0 dan semua poin status dikembalikan (${(n - 1) * BAL.player.pointsPerLevel} poin) untuk dibagi lagi di halaman Karakter. Simpan cadangan dulu kalau perlu.`,
+      text: `XP jadi 0 dan semua poin status dikembalikan (${MQ.Calc.pointsTotal(n)} poin) untuk dibagi lagi di halaman Karakter. Simpan cadangan dulu kalau perlu.`,
       cb: () => {
-        S.level = n; S.xp = 0; S.alloc = {hp: 0, atk: 0, def: 0}; S.points = (n - 1) * BAL.player.pointsPerLevel;
+        S.level = n; S.xp = 0; S.alloc = {hp: 0, atk: 0, def: 0}; S.points = MQ.Calc.pointsTotal(n);
         S.hp = State.maxHp(); State.save();
         $('tunLv').value = n; renderLevels(); renderPreview(); UI.show('tuner'); msg(`Sekarang Level ${n}.`);
       }});

@@ -426,7 +426,9 @@ MQ.WorldMap = (() => {
         text: `${N} soal dari semua area. Musuh tidak menyerang, jawab dengan tenang. Lulus jika benar minimal ${need}.` + (S.kelas === 1 ? ` Nilai terbaikmu: ${S.examBest}.` : '')});
     }
     const hero = heroOn() && p.spec, M = MODES[hero ? mode() : 0], cfg = hero ? MQ.Calc.modeCfg(mode(), S.kelas) : null;
-    const lv = p.lv ? ` Level ${MQ.Calc.storyLv(p.lv[0], cfg)}–${MQ.Calc.storyLv(p.lv[1] + 1, cfg)}.` : '';
+    // Pahlawan/Legenda: level musuh minimal setara level anak (+lvFloor, balance.js); bos +1
+    const lvOf = (L, boss) => MQ.Calc.floorLv(MQ.Calc.storyLv(L, cfg), cfg, S.level, boss);
+    const lv = p.lv ? ` Level ${lvOf(p.lv[0])}–${lvOf(p.lv[1] + 1, true)}.` : '';
     const done = (hero ? modeList() : S.cleared).includes(p.id) ? ' Bos sudah kamu kalahkan ⭐' : '';
     UI.overlay({icon: p.icon, title: p.name + (hero ? ' ' + M.name.split(' ')[0] : ''), btn: 'Main!', btn2: 'Nanti', cb: go,
       text: `${p.desc}.${lv}${hero ? ` Mode ${M.name.split(' ')[1]}: musuh lebih kuat & cepat, kadang DUA monster sekaligus. Koin lebih banyak!` : ''}${done}`});

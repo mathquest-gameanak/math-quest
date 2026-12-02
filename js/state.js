@@ -46,19 +46,21 @@ MQ.State = (() => {
   /** Damage tambahan senjata untuk jenis soal tertentu. */
   const bonusFor = kind => { const w = gear('senjata'); return w && w.bonus && w.bonus.kinds.includes(kind) ? w.bonus.dmg : 0; };
 
-  /* Jumlah poin status harus = (level − 1) × poin per level. Bila aturan berubah (mis. angka kecil 2026-11-25),
-     semua poin dikembalikan sekali untuk dibagi ulang di halaman Karakter. */
-  if (S.points + S.alloc.hp + S.alloc.atk + S.alloc.def !== (S.level - 1) * P.pointsPerLevel) {
-    S.alloc = {hp: 0, atk: 0, def: 0}; S.points = (S.level - 1) * P.pointsPerLevel;
+  /* Jumlah poin status harus = MQ.Calc.pointsTotal(level). Poin kurang (mis. aturan Lv 41+ = 2 poin, 2026-12-02) → kekurangannya ditambahkan.
+     Poin lebih (aturan diperkecil, mis. angka kecil 2026-11-25) → semua poin dikembalikan sekali untuk dibagi ulang di halaman Karakter. */
+  {
+    const want = MQ.Calc.pointsTotal(S.level), have = S.points + S.alloc.hp + S.alloc.atk + S.alloc.def;
+    if (have < want) S.points += want - have;
+    else if (have > want) { S.alloc = {hp: 0, atk: 0, def: 0}; S.points = want; }
   }
 
   S.hp = maxHp(); // HP saat ini tidak disimpan: penuh tiap masuk pertarungan
 
-  /** Tambah XP; kembalikan true jika naik level (tiap level +3 poin status). */
+  /** Tambah XP; kembalikan true jika naik level (poin status: MQ.Calc.pointsAt). */
   function addXp(n) {
     S.xp += n;
     let up = false;
-    while (S.xp >= xpNeed(S.level)) { S.xp -= xpNeed(S.level); S.level++; S.points += P.pointsPerLevel; up = true; }
+    while (S.xp >= xpNeed(S.level)) { S.xp -= xpNeed(S.level); S.level++; S.points += MQ.Calc.pointsAt(S.level); up = true; }
     return up;
   }
   /** Pakai 1 poin status untuk 'hp' | 'atk' | 'def'. */
