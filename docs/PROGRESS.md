@@ -504,5 +504,10 @@ Baca file ini + `GDD.md` di awal setiap sesi kerja. Perbarui setelah setiap taha
 - Nama bangunan = label DOM huruf tebal biasa, digeser masuk bila bangunan di tepi layar. Gerak memakai waktu nyata (frame lambat tidak memperlambat pahlawan).
 - Diuji 375×812: semua 11 pintu terjangkau, jalan ke Toko ±4 detik lalu Toko terbuka, ◀ kembali ke desa, Beranda di bilah bawah tetap ke Beranda. SW `mq-v91` (+ `js/desa.js` di `FILES`).
 
+### 2026-12-02 — Tata letak Buku Monster, Tas, Toko, Pandai Besi
+- Buku Monster: daftar monster langsung tampil; keterangan muncul sebagai jendela (`#bookModal`) saat monster ditekan, ditutup dengan tombol Tutup atau ketuk di luar.
+- Tas, Toko, Pandai Besi: kategori pindah ke kolom kiri (`.catLayout` + `.filterBar.side`, ikon di atas nama). Tas: tombol urut tetap di atas (kanan), kolom ikon menyesuaikan lebar (`auto-fill` min 46 px: HP 5 kolom, iPad ±8), ikon lebih kecil. Toko: ikon 40 px, kartu lebih rapat (juga Pandai Besi; bingkai kartu 8 px di skin).
+- Pandai Besi: tulisan "Kumpulkan bahan dari monster…" / keterangan Tingkatkan → tombol **i** di sebelah judul (`#smithInfo`). SW `mq-v92`.
+
 ## Catatan dari anak (isi setelah anak bermain)
 - 2026-11-24: terasa kurang menantang → ditambah HP & serangan musuh berwaktu.

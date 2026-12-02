@@ -43,7 +43,7 @@ MQ.Collection = (() => {
       return `<button class="bookCard${seen ? '' : ' unseen'}${id === selected ? ' on' : ''}" data-mon="${id}">` +
              `<img src="${img}" alt=""><small>${seen ? m.name : '???'}</small>${seen ? `<i>${stars(count(id))}</i>` : ''}</button>`;
     }).join('');
-    showDetail(selected || MONSTER_IDS.find(id => count(id) > 0) || MONSTER_IDS[0]);
+    $('bookModal').hidden = true; // daftar dulu; keterangan muncul saat monster ditekan
   };
   /** Palet bayangan: semua warna sprite jadi gelap (monster belum ditemukan). */
   function silhouette(sprite) {
@@ -80,8 +80,10 @@ MQ.Collection = (() => {
     if (!b) return;
     MQ.Audio.sfx.book();
     showDetail(b.dataset.mon);
-    $('bookDetail').scrollIntoView({block: 'nearest', behavior: 'smooth'});
+    $('bookModal').hidden = false; $('bookDetail').scrollTop = 0;
   });
+  // tutup jendela keterangan: tombol Tutup atau ketuk di luar kotak
+  $('bookModal').addEventListener('click', e => { if (e.target.id === 'bookModal' || e.target.closest('#bookClose')) { MQ.Audio.sfx.back(); $('bookModal').hidden = true; } });
 
   /* ===== Medali ===== */
   const totalB = kind => (S.stats[kind] || {b: 0}).b;

@@ -97,12 +97,16 @@ MQ.Shop = (() => {
   });
 
   /* ===== Pandai Besi ===== */
+  // Keterangan Pandai Besi (dulu tulisan di atas daftar) → tombol i di judul
+  $('smithInfo').addEventListener('click', () => {
+    MQ.Audio.sfx.click();
+    UI.overlay({icon: '⚒️', title: 'Pandai Besi', text: smithTab === 'make' ? 'Kumpulkan bahan dari monster, lalu buat senjata hebat!'
+      : `Tingkatkan perlengkapan sampai +${U().max} dengan bahan khusus dungeon. Senjata: Kristal Pola, pelindung: Mutiara Laut, aksesori: Tinta Bintang.`});
+  });
   UI.renderers.smith = () => {
     $('smithCoins').textContent = `🪙 ${S.coins} koin`;
     document.querySelectorAll('.smithTabs [data-st]').forEach(b => b.classList.toggle('on', b.dataset.st === smithTab));
     $('smithList').hidden = smithTab !== 'make'; $('upList').hidden = smithTab !== 'up';
-    $('smithNote').textContent = smithTab === 'make' ? 'Kumpulkan bahan dari monster, lalu buat senjata hebat!'
-      : `Tingkatkan perlengkapan sampai +${U().max} dengan bahan khusus dungeon. Senjata: Kristal Pola, pelindung: Mutiara Laut, aksesori: Tinta Bintang.`;
     if (smithTab === 'up') return renderUp();
     const keep = UI.filterBar($('smithFilter'), 'smith', Data.smith, UI.renderers.smith);
     $('smithList').innerHTML = Data.smith.filter(id => (items[id].kelas || 1) <= S.grade).filter(keep).map(id => { // barang Kelas 2 muncul setelah lulus Kelas 1

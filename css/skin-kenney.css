@@ -203,3 +203,5 @@ body.skinK .smithTabs .sBtn.on { border-image-source: url(../ui/btn-green.png); 
 body.skinK .upLv { color: #a05a14; }
 body.skinK .heroToggle.legend { border-image-source: url(../ui/btn-pink.png); color: #5d275d; text-shadow: none; }
 body.skinK .thinkTag { color: #ffe08a; }
+/* kartu Toko & Pandai Besi di samping kolom kategori: bingkai lebih tipis (2026-12-02) */
+body.skinK .catMain .shopItem { border-width: 8px; border-image: url(../ui/panel.png) 6 fill / 8px stretch; }

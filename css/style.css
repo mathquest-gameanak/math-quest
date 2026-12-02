@@ -1229,3 +1229,27 @@ svg.frac { width: 150px; height: auto; }
 @keyframes desaHint { 0%, 75% { opacity: 1; } 100% { opacity: 0; } }
 .sideBtn.desaBtn { animation: bob 1.2s steps(1) infinite; }
 
+/* ===== Kategori di kiri (Tas, Toko, Pandai Besi) & Buku Monster berjendela (2026-12-02) ===== */
+.catLayout { display: flex; gap: 6px; align-items: flex-start; }
+.catMain { flex: 1; min-width: 0; }
+.filterBar.side { flex: none; flex-direction: column; flex-wrap: nowrap; width: 62px; gap: 4px; padding: 0; position: sticky; top: 6px; margin: 0 !important; }
+.filterBar.side .fBtn { flex-direction: column; justify-content: center; width: 100%; min-height: 0; padding: 4px 2px; gap: 1px; font-size: 10px; line-height: 1.1; text-align: center; }
+.filterBar.side .fBtn span { overflow-wrap: anywhere; }
+.bagTools { justify-content: flex-end; }
+#bagGrid.bag { grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 4px; } /* HP 5 kolom, iPad ±8 kolom */
+#bagGrid .slot.full { padding: 2px; border-width: 2px; }
+#bagGrid .slot { border-width: 2px; }
+#bagGrid .slot .qty { font-size: 11px; }
+#scr-shop .shopItem { gap: 8px; padding: 6px 8px; }
+#scr-shop .shopItem .iconBig { width: 40px; height: 40px; padding: 2px; }
+.bookModal { position: fixed; inset: 0; z-index: 9; background: #1a1c2cb0; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.bookModal .bookDetail { width: 100%; max-width: 440px; max-height: 86vh; overflow-y: auto; animation: pop .25s steps(3); }
+.bookClose { display: block; width: 100%; margin-top: 8px; }
+
+/* kartu Toko & Pandai Besi lebih rapat di samping kolom kategori */
+.catMain .shopItem { padding: 6px; gap: 6px; }
+.catMain .shopItem .sBody { min-width: 0; }
+.catMain .shopItem .sBody b { font-size: 14px; line-height: 1.15; }
+.catMain .shopItem .sBody small { font-size: 12px; line-height: 1.25; }
+.catMain .shopItem .sBtn { min-width: 0; padding: 6px 8px; font-size: 14px; }
+.catMain .shopItem .sBtn:disabled { font-size: 11px; padding: 4px 6px; max-width: 64px; white-space: normal; line-height: 1.15; }

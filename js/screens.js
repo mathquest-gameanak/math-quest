@@ -266,7 +266,10 @@ MQ.UI = (() => {
     const cells = ids.map(id => { const pw = State.itemPower(id);
       return `<button class="slot full" data-item="${id}">${itemImg(id)}` + (pw ? `<i class="pw">⚡${pw}</i>` : '') +
         `<b class="qty">${S.inv[id]}</b>${State.isEquipped(id) ? '<b class="eq">E</b>' : ''}</button>`; });
-    while (cells.length < (filt.bag === 'semua' ? 16 : 8) || cells.length % 4) cells.push('<div class="slot"></div>');
+    // jumlah kolom mengikuti lebar (CSS auto-fill, sel ±56 px): isi baris terakhir & minimal 3 baris dengan kotak kosong
+    $('bagGrid').innerHTML = cells.join('');
+    const cols = Math.max(1, getComputedStyle($('bagGrid')).gridTemplateColumns.split(' ').length);
+    while (cells.length < cols * (filt.bag === 'semua' ? 4 : 2) || cells.length % cols) cells.push('<div class="slot"></div>');
     $('bagGrid').innerHTML = cells.join('');
     $('bagNote').textContent = ids.length ? 'Ketuk item untuk melihat atau memakainya.' : 'Tas masih kosong. Kalahkan monster untuk mendapat koin & bahan!';
   };
