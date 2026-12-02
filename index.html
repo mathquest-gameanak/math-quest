@@ -60,6 +60,7 @@
       <div class="homeSide right">
         <button class="sideBtn" data-go="book"><img data-ui="ui_book" alt=""><small>Buku</small></button>
         <button class="sideBtn" data-go="learn"><img data-ui="ui_class" alt=""><small>Kelas</small></button>
+        <button class="sideBtn desaBtn" data-go="desa"><img data-ui="ui_home" alt=""><small>Jalan-jalan</small></button>
       </div>
       <h1 class="logo">MATH<br>QUEST</h1>
       <div class="heroStage"><img id="homeHero" class="homeHero" alt="Pahlawan">
@@ -70,6 +71,16 @@
     <!-- Tombol Petualangan: potret bos tujuan berikutnya + judul + tujuan, berkilau & memantul -->
     <button class="adventure" data-go="map"><span class="advPic"><img id="advBoss" alt=""></span>
       <span class="advTxt"><b>AYO BERTUALANG!</b><small id="advNext"></small></span><span class="advGo">▶</span></button>
+  </section>
+
+  <!-- ===== DESA yang bisa dijelajahi (desa.js): ketuk tempat untuk berjalan, ketuk bangunan untuk masuk ===== -->
+  <section id="scr-desa" class="screen">
+    <div class="desaWrap">
+      <canvas id="desaCv"></canvas>
+      <div id="desaLabels"></div>
+      <div class="desaTop"><button class="back" data-go="home">◀</button><b>🏡 Desa Bilangan</b></div>
+      <p class="desaHint">👆 Ketuk jalan untuk berjalan.<br>Ketuk bangunan untuk masuk!</p>
+    </div>
   </section>
 
   <!-- ===== PELAJARAN (materi bergambar + latihan tanpa waktu; wajib setelah pingsan) ===== -->
@@ -427,6 +438,7 @@
 <script src="js/kiki.js"></script>
 <script src="js/village.js"></script>
 <script src="js/homescene.js"></script>
+<script src="js/desa.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

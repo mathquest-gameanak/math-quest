@@ -128,6 +128,11 @@ Lingkaran yang diharapkan membuat anak terus main dan belajar: **dungeon lebih s
 
 **Kota Kelas 1: Desa Bilangan.** Berupa layar ilustrasi; bangunan diketuk untuk masuk (lebih mudah di HP daripada berjalan di peta).
 
+**Desa yang bisa dijelajahi (2026-12-02, tahap 1).** Layar **🏡 Desa** dari Beranda (Beranda tetap ada). Desa tampak atas (pixel art, gaya latar Kelas 2: palet tenang, dekorasi sedikit). **Ketuk tempat mana pun → pahlawan berjalan ke sana** (jalur menghindari bangunan, kamera mengikuti); tanpa tombol arah supaya mudah untuk anak 6–7 tahun. **Ketuk bangunan → pahlawan berjalan ke pintunya, lalu masuk** ke layar yang sudah ada. Nama bangunan memakai huruf tebal biasa (bukan pixel). Tombol ◀ dari bangunan kembali ke desa.
+- Bangunan: Gerbang Petualangan (Peta), Gua (Dungeon), Sekolah (Kelas), Toko, Pandai Besi, Rumah Kakek (Misi Harian), Perpustakaan (Buku Monster), Aula Medali, Pohon Kiki (Teman), papan Hari Ini, papan Bangun Desa. Kristal Angka di tengah alun-alun.
+- **Bangun Desa terlihat di desa:** 10 bangunan Bangun Desa punya lahan sendiri; yang belum dibangun tampil sebagai lahan kosong bertanda 🧱.
+- Pertarungan tidak berubah. Tahap berikutnya (nanti): warga yang bisa diajak bicara (soal ringan), Kiki ikut berjalan, desa Kota Seribu untuk Kelas 2.
+
 | Bangunan | Fungsi |
 |---|---|
 | Rumah Kepala Desa | Misi cerita per field |

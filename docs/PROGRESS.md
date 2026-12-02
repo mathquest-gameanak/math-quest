@@ -496,5 +496,13 @@ Baca file ini + `GDD.md` di awal setiap sesi kerja. Perbarui setelah setiap taha
 - 6 lagu chiptune orisinal di `audio.js SONGS`: `k2kota` (ramai, D mayor; Padang Seribu, Waktu & Uang), `k2alam` (tenang, G mayor; Bersusun, Ukur, Perkalian 1, Bangun), `k2hujan` (lembut, A minor; Kurang Bersusun), `k2petir` (badai, D minor; Perkalian 2, Gua Petir), `k2salju` (malam berkilau, E minor; Pecahan, Istana Salju), `k2mesin` (tik-tok putus-putus; Pabrik Angka, Menara Jam).
 - `data.js` peta/dungeon Kelas 2 punya `music`; `battle.js` memakai `B.field.music` (bos & ujian tetap `boss` / `exam`; Kelas 1 tidak berubah). Diuji: semua lagu 64 langkah, not valid, diputar tanpa error. SW `mq-v90`.
 
+### 2026-12-02 — Desa yang bisa dijelajahi (tahap 1)
+- Layar baru `scr-desa` (`js/desa.js`), dibuka dari tombol **Jalan-jalan** di Beranda (Beranda tetap). Desa tampak atas 26×32 petak (16 px), lapisan diam digambar sekali ke kanvas cadangan; kamera mengikuti pahlawan (HP 2×, iPad 3×, ±12 petak terlihat).
+- Ketuk tempat → jalur BFS menghindari bangunan; ketuk bangunan atau namanya → jalan ke pintu lalu `UI.show` layar itu. 11 tempat: Gerbang (Peta), Gua (Dungeon), Sekolah (Kelas), Toko, Rumah Kakek (Misi), Pandai Besi, Perpustakaan (Buku Monster), Aula Medali, Pohon Kiki, papan Bangun Desa & Hari Ini. Kristal Angka di alun-alun, kolam, asap pandai besi.
+- 10 lahan Bangun Desa: bangunan yang sudah dibangun tampil (kincir berputar, air mancur memercik, pelangi di atas kolam, dll.), yang belum = lahan bertanda.
+- Kembali ke desa: `UI.setReturn('desa')` saat masuk bangunan; `show('home')` dari layar itu diarahkan ke desa; tombol bilah bawah menghapusnya.
+- Nama bangunan = label DOM huruf tebal biasa, digeser masuk bila bangunan di tepi layar. Gerak memakai waktu nyata (frame lambat tidak memperlambat pahlawan).
+- Diuji 375×812: semua 11 pintu terjangkau, jalan ke Toko ±4 detik lalu Toko terbuka, ◀ kembali ke desa, Beranda di bilah bawah tetap ke Beranda. SW `mq-v91` (+ `js/desa.js` di `FILES`).
+
 ## Catatan dari anak (isi setelah anak bermain)
 - 2026-11-24: terasa kurang menantang → ditambah HP & serangan musuh berwaktu.

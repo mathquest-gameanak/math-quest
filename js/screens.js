@@ -11,7 +11,13 @@ MQ.UI = (() => {
   /* ===== Pindah layar: tiap <section class="screen" id="scr-NAMA"> ===== */
   const renderers = {};
   const TABS = ['bag', 'char', 'home', 'dungeon', 'shop']; // layar yang memakai bilah tombol bawah
+  /* Kembali ke desa (desa.js): masuk bangunan dari desa → tombol ◀ ("home") di layar itu kembali ke desa.
+     Tombol bilah bawah (termasuk Beranda) menghapusnya. */
+  let ret = null;
+  const setReturn = n => { ret = n; };
   function show(name) {
+    if (name === 'home' && ret) name = ret;
+    if (name === ret || name === 'desa') ret = null;
     document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === 'scr-' + name));
     if (renderers[name]) renderers[name]();
     // menu: lagu ceria; Peta Petualangan: mars bersemangat; pertarungan diatur battle.js
@@ -295,7 +301,7 @@ MQ.UI = (() => {
       MQ.Audio.setVolumes(S.settings.music, S.settings.sfx);
       State.save(); renderers.home();
     });
-    document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) show(b.dataset.go); });
+    document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (!b) return; if (b.dataset.tab) ret = null; show(b.dataset.go); });
     document.addEventListener('pointerdown', MQ.Audio.unlock, {passive: true}); // suara butuh interaksi pertama
     // Bunyi "klik" pendek untuk tombol menu (tombol jawaban & beli punya bunyinya sendiri)
     document.addEventListener('click', e => {
@@ -305,5 +311,5 @@ MQ.UI = (() => {
     });
   }
 
-  return {show, overlay, quiz, fillXp, init, itemImg, itemDetail, renderers, filterBar};
+  return {show, setReturn, overlay, quiz, fillXp, init, itemImg, itemDetail, renderers, filterBar};
 })();
