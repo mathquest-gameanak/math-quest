@@ -151,7 +151,7 @@ MQ.Story = (() => {
     ],
     /* ===== Kelas 2: Jam Besar Kota Seribu (GDD §13) ===== */
     'k2ribu-intro': [
-      {bg: 'padang', actors: {hero: 30, kiki: 55}, who: 'kiki', text: 'Kuk-kuk! Kita sampai di Kota Seribu. Di sini angkanya sampai seribu!'},
+      {bg: 'seribu', actors: {hero: 30, kiki: 55}, who: 'kiki', text: 'Kuk-kuk! Kita sampai di Kota Seribu. Di sini angkanya sampai seribu!'},
       {actors: {robo: 80}, music: 'csSad', who: 'robo', text: 'Bip-bip! Tolong! Aku Robo, penjaga Jam Besar kota ini.'},
       {who: 'robo', text: 'Jam Besar berhenti berdetak. Angka 1 sampai 9 di jamnya hilang semua!'},
       {actors: {robo: null, penyihir: 80}, fx: 'flash', music: 'csVillain', who: 'penyihir', text: 'Hihihi! Aku yang mengambilnya! Tanpa angka, waktu jadi kusut!'},
@@ -160,7 +160,7 @@ MQ.Story = (() => {
       {actors: {robotKecil: 62}, who: 'kiki', text: 'Lihat, robot-robot jadi nakal karena jamnya berhenti. Hitung ratusan dengan teliti, ya!'}
     ],
     'k2ribu-shard': [
-      {bg: 'padang', actors: {hero: 30, rajaRobot: 72}, who: 'rajaRobot', text: 'Bzzt... Hitunganmu benar semua. Ini angka 1.'},
+      {bg: 'seribu', actors: {hero: 30, rajaRobot: 72}, who: 'rajaRobot', text: 'Bzzt... Hitunganmu benar semua. Ini angka 1.'},
       {actors: {rajaRobot: null, robo: 60, shard: 78}, fx: 'sparkle', who: 'robo', text: 'Angka 1 kembali ke Jam Besar! Tinggal 8 lagi. Bip!'}
     ],
     'k2susun-intro': [
@@ -311,7 +311,8 @@ MQ.Story = (() => {
     kastil: {sky: ['#1a1c2c', '#5d275d', '#b13e53'], ground: '#566c86', deco: 'castle'},
     gua:    {sky: ['#1a1c2c', '#333c57', '#566c86'], ground: '#566c86', deco: 'rocks', stars: true},
     kapal:  {sky: ['#41a6f6', '#73eff7', '#a6f4f9'], ground: '#41a6f6', deco: 'ship'},
-    perpus: {sky: ['#5d275d', '#b13e53', '#ab5236'], ground: '#ab5236', deco: 'shelves', stars: true}
+    perpus: {sky: ['#5d275d', '#b13e53', '#ab5236'], ground: '#ab5236', deco: 'shelves', stars: true},
+    seribu: {sky: ['#41a6f6', '#73eff7', '#a6f4f9'], ground: '#38b764', deco: 'flowers'}
   };
   function drawBg(canvas, kind) {
     // Kanvas tegak (160×230) agar pas di layar HP; pemandangan digambar di 96 baris bawah (OFF = geser ke bawah)

@@ -45,7 +45,8 @@ MQ.Cutscene = (() => {
   /* Latar cutscene = mesin latar pertarungan (scene.js + backgrounds.js + skyart.js): bergerak & lebih detail.
      Kamera bergeser pelan (efek film), skala piksel mengikuti lebar layar (HP 3×, iPad 5×). */
   const BGMAP = {desa: 'desa', malam: 'malam', padang: 'padang', hutan: 'hutan', bukit: 'bukit', danau: 'danau', lembah: 'lembah',
-                 menara: 'menara', kastil: 'kastil', gua: 'guaPola', kapal: 'kapalKaram', perpus: 'perpustakaan'};
+                 menara: 'menara', kastil: 'kastil', gua: 'guaPola', kapal: 'kapalKaram', perpus: 'perpustakaan',
+                 seribu: 'k2ribu'}; // Kelas 2: latar cerita = latar pertarungan petanya
   let bgT0 = 0, lastBg = 0;
   const csScale = () => Math.max(3, Math.min(6, Math.round(els.stage.clientWidth / 110)));
   function paintBg(ms) {

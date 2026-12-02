@@ -46,6 +46,11 @@ MQ.Scene = (() => {
                      tree: ['#5d275d', '#b13e53', '#3b2a17'], treeShape: 'shelf', trees: 0.8, grass: ['#5d275d', '#7a3466'], path: ['#ab5236', '#d4a373', '#5d275d'], deco: 'books', sign: '#d4a373'})
   };
 
+  /* Kelas 2 (2026-12-02): palet lebih tenang, pohon lebih jarang. Lapisan gambar di backgrounds.js & skyart.js (id yang sama). */
+  Object.assign(THEMES, {
+    k2ribu: T({sky: ['#5ab4e6', '#6cc0ea', '#80cbee', '#97d7f1', '#b2e3f4'], far: ['#8fcfa8', '#b4e3c4'], mid: ['#5cb87a', '#86d48f'],
+               tree: ['#2e7d6b', '#4caf6e', '#5d4128'], trees: 0.3, grass: ['#4caf6e', '#8ed67a'], deco: 'flowers', sign: '#c7d3de'})
+  });
   // Dungeon Kelas 2 memakai suasana dungeon Kelas 1 yang mirip
   Object.assign(THEMES, {k2pabrik: THEMES.guaPola, k2menaraJam: THEMES.perpustakaan, k2guaPetir: THEMES.guaPola, k2istanaSalju: THEMES.kapalKaram});
 

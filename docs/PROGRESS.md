@@ -476,5 +476,9 @@ Baca file ini + `GDD.md` di awal setiap sesi kerja. Perbarui setelah setiap taha
 - Susulan: peta yang bosnya sudah kalah tapi adegan hadiahnya belum pernah tampil → diputar sekali saat peta dimasuki lagi (map.js), supaya anak yang sudah menamatkan peta Kelas 2 tetap mendapat ceritanya.
 - `docs/naskah-suara.md` dibuat ulang (148 baris; beberapa baris lama yang basi ikut diperbaiki). Diuji: semua 32 adegan berjalan sampai selesai, semua tokoh/latar/pembicara ada. SW `mq-v85`.
 
+### 2026-12-02 — Resep kelas & latar Padang Seribu
+- `docs/RESEP-KELAS.md`: urutan tahap membuat kelas/peta/dungeon/monster/perlengkapan/cerita/latar, file per tahap, aturan gaya, cara uji, dan bagian kode yang masih khusus Kelas 2. Dirujuk dari CLAUDE.md.
+- Latar pertarungan **Padang Seribu** (`k2ribu`, contoh gaya baru: palet tenang, dekorasi sedikit): siluet Kota Seribu + Menara Jam Besar berjarum berhenti (`cityFar`), tugu batu 100–1.000 di bukit tengah (angka 3×5 `num`), jalan batu, langit awan & burung. Adegan cerita Padang Seribu memakai latar ini (`BGMAP.seribu`). SW `mq-v86`.
+
 ## Catatan dari anak (isi setelah anak bermain)
 - 2026-11-24: terasa kurang menantang → ditambah HP & serangan musuh berwaktu.

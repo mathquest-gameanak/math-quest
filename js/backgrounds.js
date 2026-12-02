@@ -26,6 +26,28 @@ MQ.Backdrops = (() => {
     H.each(plank || 12, 1, (sx, k) => H.R(line, sx, H.GY - 5 + ((k & 1) ? 5 : 0), 1, 5));
   }
   const flicker = (H, k) => (Math.floor(H.t * 6 + k) % 3 ? 1 : 0);
+  /** Angka kecil 3×5 piksel (untuk tugu, papan, jam). */
+  const FONT = ['###,#.#,#.#,#.#,###', '.#.,##.,.#.,.#.,###', '##.,..#,.#.,#..,###', '##.,..#,.#.,..#,##.', '#.#,#.#,###,..#,..#',
+                '###,#..,##.,..#,##.', '.##,#..,###,#.#,###', '###,..#,.#.,.#.,.#.', '###,#.#,###,#.#,###', '###,#.#,###,..#,##.'].map(d => d.split(','));
+  function num(H, value, x, y, c) {
+    [...String(value)].forEach((d, i) => FONT[+d].forEach((row, j) => [...row].forEach((ch, k) => ch === '#' && H.R(c, x + i * 4 + k, y + j, 1, 1))));
+  }
+  /** Siluet kota di kejauhan (Kota Seribu): gedung-gedung + Menara Jam Besar. Jarum jam berhenti (cerita Kelas 2). */
+  function cityFar(H, wall, top, win, base) {
+    H.each(170, 0.12, (sx) => {
+      [[0, 10, 12], [11, 8, 18], [20, 12, 9], [33, 9, 15], [43, 14, 11], [58, 8, 20], [67, 11, 13], [79, 10, 8], [118, 12, 14], [131, 9, 10], [141, 13, 17], [155, 10, 9]]
+        .forEach(([dx, w, h], i) => {
+          H.R(wall, sx + dx, base - h, w, h + 40); H.R(top, sx + dx, base - h, w, 1);
+          if (i % 2) for (let y = base - h + 3; y < base - 2; y += 4) H.R(win, sx + dx + 2, y, 2, 2);
+        });
+      // Menara Jam Besar
+      const tx = sx + 96, th = 44;
+      H.R(wall, tx, base - th, 14, th + 40); H.R(top, tx, base - th, 14, 1);
+      for (let i = 0; i < 8; i++) H.R(top, tx - 1 + i, base - th - 1 - i, 16 - i * 2, 1);
+      H.circle(tx + 7, base - th + 9, 5, '#f4f4f4'); H.circle(tx + 7, base - th + 9, 4, '#fff3b0');
+      H.R('#566c86', tx + 7, base - th + 6, 1, 4); H.R('#566c86', tx + 7, base - th + 9, 3, 1); // jarum berhenti
+    }, 70);
+  }
 
   /** Desa Bilangan (cutscene): rumah-rumah beratap warna-warni, jendela menyala saat malam, pagar. */
   function houses(H, night) {
@@ -43,6 +65,33 @@ MQ.Backdrops = (() => {
   }
 
   return {
+    /* ===== Kelas 2 (2026-12-02): palet tenang, dekorasi sedikit, benda yang mengajarkan materi peta ===== */
+    /* Padang Seribu: kota & Menara Jam di kejauhan, tugu ratusan 100–1.000 di pinggir jalan batu */
+    k2ribu: {
+      far(H) {
+        cityFar(H, '#a9c4d6', '#c7dbe6', '#e3eef4', H.GY - 27);
+        for (let sx = 0; sx < H.VW; sx++) { // padang jauh di depan kota
+          const wx = sx + H.camX * 0.25, y = Math.round(H.GY - 30 + 3 * Math.sin(wx / 23) + 2 * Math.sin(wx / 9));
+          H.R(H.theme.far[0], sx, y, 1, H.VH - y); H.R(H.theme.far[1], sx, y, 1, 1);
+        }
+      },
+      mid(H) { // tugu batu: 100, 200, ... 1.000 lalu berulang (loncat seratus)
+        H.each(76, 0.55, (sx, k) => { // berdiri di bukit tengah (jauh di belakang tokoh)
+          const v = ((k % 10) + 10) % 10 + 1, w = v === 10 ? 19 : 15, y = H.midY(sx + H.camX * 0.55) - 8, x = sx - w / 2;
+          H.R(H.K, x - 1, y - 1, w + 2, 12); H.R('#c7d3de', x, y, w, 10); H.R('#94b0c2', x, y + 8, w, 2); H.R('#f4f4f4', x, y, w, 1);
+          num(H, v * 100, x + 2, y + 2, '#333c57');
+        });
+      },
+      floor(H) { // rumput + jalan batu menuju kota
+        for (let sx = 0; sx < H.VW; sx++) {
+          const wx = sx + H.camX, top = H.GY - 7 + Math.round(1.5 * Math.sin(wx / 9));
+          H.R(H.theme.grass[0], sx, top, 1, H.VH - top); H.R(H.theme.grass[1], sx, top, 1, 1);
+        }
+        H.R('#94b0c2', 0, H.GY - 2, H.VW, 10); H.R('#c7d3de', 0, H.GY - 2, H.VW, 1); H.R('#566c86', 0, H.GY + 8, H.VW, 1);
+        H.each(8, 1, (sx, k) => { H.R('#7f97ab', sx, H.GY - 1 + ((k & 1) ? 4 : 0), 1, 4); H.R('#7f97ab', sx - 4, H.GY + 3, 8, 1); }, 10);
+      }
+    },
+
     /* Desa (cutscene) siang & malam */
     desa: {mid: H => houses(H, false)},
     malam: {mid: H => houses(H, true)},

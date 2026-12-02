@@ -45,6 +45,9 @@ MQ.SkyArt = (() => {
   }
 
   const ART = {
+    k2ribu: { // langit tenang: awan & burung saja
+      back(H) { clouds(H, H.ST, H.GY - 40, '#e8f4fa', '#f4f4f4', '#c7d3de', 2); birds(H, H.ST + 6, 3); }
+    },
     padang: {
       back(H) {
         clouds(H, H.ST, H.GY - 36);

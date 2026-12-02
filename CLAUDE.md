@@ -6,6 +6,7 @@ Game RPG matematika pixel art 2D untuk anak SD (mulai kelas 1). Kelak mungkin di
 - `docs/RINGKASAN.md`: ringkasan inti, tujuan, fitur yang sudah ada & rencana lanjutan (mulai dari sini)
 - `docs/GDD.md`: desain game (sumber kebenaran; ubah GDD dulu sebelum mengubah desain di kode)
 - `docs/PROGRESS.md`: tahap saat ini & log. Perbarui setelah menyelesaikan pekerjaan.
+- `docs/RESEP-KELAS.md`: **saat membuat kelas, peta, dungeon, monster, perlengkapan, cerita, atau latar baru.** Urutan tahap, file per tahap, aturan gaya, cara uji. Baca hanya file yang disebut di tahap yang dikerjakan.
 
 ## Aturan
 - **Tanpa modal**: tanpa library, tanpa build tool, tanpa server berbayar. HTML + CSS + JS biasa.
