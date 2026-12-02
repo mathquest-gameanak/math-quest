@@ -415,8 +415,10 @@ MQ.WorldMap = (() => {
       const req = Data.fields.find(x => x.id === p.req);
       return UI.overlay({icon: '🔒', title: 'Masih Terkunci', text: `Kalahkan bos di ${req.name}${lvl} dulu untuk membuka ${p.name}.`});
     }
-    // Cerita pembuka tempat ini (sekali saja), lalu bertarung
-    const go = () => MQ.Cutscene.playOnce(`${p.id}-intro`, () => MQ.Battle.start(p));
+    // Cerita pembuka tempat ini (sekali saja), lalu bertarung. Bos sudah kalah tapi adegan hadiahnya belum pernah tampil
+    // (mis. peta Kelas 2 ditamatkan sebelum ceritanya dibuat, 2026-12-02) → adegan itu diputar sekali sebagai susulan.
+    const fight = () => (S.cleared.includes(p.id) ? MQ.Cutscene.playOnce(`${p.id}-shard`, () => MQ.Battle.start(p)) : MQ.Battle.start(p));
+    const go = () => MQ.Cutscene.playOnce(`${p.id}-intro`, fight);
     if (p.exam) {
       const N = State.mainFields().length * 2, need = Math.ceil(N * 0.75); // sama dengan battle.js (2 soal per area, lulus 75%)
       if (heroOn()) return UI.overlay({icon: '📝', title: `Ujian ${MODES[mode()].short}`, btn: 'Mulai Ujian', btn2: 'Nanti', cb: go,

@@ -204,6 +204,15 @@ Lingkaran yang diharapkan membuat anak terus main dan belajar: **dungeon lebih s
 4. **Kastil Ujian**: terbuka jika 6 area selesai (tanpa syarat level sejak 2026-11-25; tantangan lanjutan ada di Mode Pahlawan & Legenda). Sebelum ujian: Penyihir memerintah Raja Naga Api.
 5. **Ending** (lulus): kristal utuh, Penyihir kabur, jalan ke Kelas 2 terbuka ("Bersambung…").
 
+### Alur Kelas 2: Jam Besar Kota Seribu (2026-12-02)
+- **Tempat:** Kota Seribu, di balik bukit Desa Bilangan. Di tengah kota ada **Jam Besar** di puncak Menara Jam; detaknya membuat robot, awan, dan siput di kota bekerja tertib.
+- **Tokoh baru: Robo**, robot kecil baik hati penjaga Jam Besar (gambar `robo` di monsters.js, bukan monster).
+- **Masalah:** Penyihir Kusut kabur ke Kota Seribu dan **mencabut angka 1–9 dari Jam Besar** (angka 10, 11, 12 tertinggal). Jam berhenti: robot jadi nakal, awan menurunkan hujan, petir & salju sembarangan, siput tersesat. Tiap raja di 9 peta menyimpan satu angka; beberapa raja Kelas 1 ikut dibawa Penyihir ("teman lama").
+- **Peta 1 (Padang Seribu) intro = pembuka Kelas 2:** Kiki & pahlawan tiba, Robo minta tolong, Penyihir muncul sebentar. Tiap peta: intro singkat + setelah bos pertama kali kalah "Angka N kembali ke Jam Besar".
+- **Peta 9:** angka 9 kembali, Penyihir menantang ke Istana Ujian. **Istana Ujian:** Penyihir & Raja Naga berbaju besi. **Lulus (ending2):** Jam Besar berdetak lagi, Penyihir kabur ("tunggu aku di Kelas 3!"), Bersambung.
+- **Dungeon Kelas 2:** Pabrik Angka (teman-teman Robo tersangkut di mesin), Menara Jam (memanjat ke dalam Jam Besar, roda-rodanya macet), Gua Petir (baterai Robo habis, isi dengan petir), Istana Salju (air mancur kota membeku). Masing-masing intro, setelah monster kunci, dan akhir.
+- Latar cutscene sementara memakai latar Kelas 1 yang mirip (sampai latar khusus Kelas 2 dibuat).
+
 ### Dungeon bercerita (putaran berikutnya)
 Setiap dungeon punya cerita sendiri dengan cutscene di awal, setelah monster kunci, dan di akhir; bisa diulang untuk latihan, XP & bahan.
 

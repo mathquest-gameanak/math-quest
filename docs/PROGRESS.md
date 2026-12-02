@@ -470,5 +470,11 @@ Baca file ini + `GDD.md` di awal setiap sesi kerja. Perbarui setelah setiap taha
 - Laporan anak (iPad, Perpustakaan Tua): tombol tidak bisa ditekan saat mau masuk dungeon. Penyebab: tombol ⚔️ Masuk ada di paling bawah halaman dungeon dan saat halaman dibuka tertutup bilah navigasi bawah (ketukan kena bilah). Sekarang `.dGo` menempel (sticky) tepat di atas bilah bawah. SW `mq-v84`.
 - Laporan kedua (tombol jawaban kiri atas tidak bisa ditekan di pertarungan dungeon yang sama) belum bisa diulang di 564×812 / 564×700: tidak ada elemen yang menutupi tombol jawaban untuk soal urutan/belasan/banding/data/turus. Perlu info lebih (posisi iPad, tingkat ⭐, saat soal apa).
 
+### 2026-12-02 — Cerita Kelas 2: Jam Besar Kota Seribu
+- 32 adegan baru di story.js (GDD §13 "Alur Kelas 2"): pembuka di intro Padang Seribu, intro + "Angka N kembali" untuk 9 peta, tantangan Penyihir di peta 9, `k2kastil-intro`, `ending2` (lulus Ujian Kelas 2, `battle.js` memilih adegan penutup per kelas), dan intro/kunci/akhir 4 dungeon Kelas 2.
+- Tokoh baru **Robo** (robot kecil baik, `robo` di monsters.js, nama di `Story.NAMES`). Musik dungeon & penjahat untuk adegan Kelas 2 (`sceneMusic`).
+- Susulan: peta yang bosnya sudah kalah tapi adegan hadiahnya belum pernah tampil → diputar sekali saat peta dimasuki lagi (map.js), supaya anak yang sudah menamatkan peta Kelas 2 tetap mendapat ceritanya.
+- `docs/naskah-suara.md` dibuat ulang (148 baris; beberapa baris lama yang basi ikut diperbaiki). Diuji: semua 32 adegan berjalan sampai selesai, semua tokoh/latar/pembicara ada. SW `mq-v85`.
+
 ## Catatan dari anak (isi setelah anak bermain)
 - 2026-11-24: terasa kurang menantang → ditambah HP & serangan musuh berwaktu.

@@ -303,6 +303,7 @@ window.MQ = window.MQ || {};
     awanPetir:     () => cloud({b: '#566c86', d: '#333c57', l: '#94b0c2', bolt: true, angry: true}),
     rajaPetir:     () => cloud({boss: true, b: '#333c57', d: '#1a1c2c', l: '#566c86', bolt: true, angry: true, crown: true}),
     awanSalju:     () => cloud({b: W, d: '#c7d3de', l: W, snow: true}),
+    robo:          () => robot({b: '#73eff7', d: '#41a6f6', l: W, ant: '#ffcd75', eye: '#38b764'}), // tokoh cerita Kelas 2 (bukan monster)
 
     naga: dragon
   };

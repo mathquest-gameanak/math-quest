@@ -641,7 +641,8 @@ MQ.Battle = (() => {
     const stars = '⭐'.repeat(ok === N ? 3 : ok >= N - 2 ? 2 : 1);
     const result = () => UI.overlay({icon: '🎓', title: `Lulus Kelas ${K}!`, btn: 'Ke Peta', cb: () => MQ.Collection.check(exit),
       text: `${stars} Benar ${ok} dari ${N}. ` + (first ? `Hadiah: 30 koin & 2 Mahkota Kecil. Petualangan Kelas ${K + 1} terbuka (pilih 🎒 Kelas di Peta)! Tingkat Pahlawan ⭐⭐ Kelas ${K} juga terbuka.` : 'Kamu tetap juara!')});
-    later(() => (first && K === 1 ? MQ.Cutscene.play('ending', result) : result()), 900); // lulus pertama kali → cerita penutup
+    const endScene = {1: 'ending', 2: 'ending2'}[K];
+    later(() => (first && endScene ? MQ.Cutscene.play(endScene, result) : result()), 900); // lulus pertama kali → cerita penutup kelas itu
   }
 
   /** Lulus ujian di Pahlawan/Legenda: bukan syarat naik kelas, tapi membuka tingkat berikutnya + hadiah. */

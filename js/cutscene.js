@@ -37,9 +37,9 @@ MQ.Cutscene = (() => {
 
   /** Musik bawaan adegan sesuai suasananya; langkah cerita dengan "music" menggantinya di tengah adegan (story.js). */
   function sceneMusic(id) {
-    if (/-(shard|key|end)$/.test(id) || id === 'ending') return 'csWin';     // menang, kepingan, harta
-    if (/^(guaPola|kapalKaram|perpustakaan)-intro$/.test(id)) return 'dungeon'; // dungeon: misterius
-    if (id === 'kastil-intro') return 'csVillain';
+    if (/-(shard|key|end)$/.test(id) || /^ending/.test(id)) return 'csWin';   // menang, kepingan, harta
+    if (/^(guaPola|kapalKaram|perpustakaan|k2pabrik|k2menaraJam|k2guaPetir|k2istanaSalju)-intro$/.test(id)) return 'dungeon'; // dungeon: misterius
+    if (id === 'kastil-intro' || id === 'k2kastil-intro') return 'csVillain';
     return 'csCalm';                                                            // pembuka area, prolog
   }
   /* Latar cutscene = mesin latar pertarungan (scene.js + backgrounds.js + skyart.js): bergerak & lebih detail.

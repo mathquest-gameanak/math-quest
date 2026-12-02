@@ -4,7 +4,7 @@
      {bg, actors, fx, who, text}
        bg     : latar (lihat BG) — tetap sampai diganti
        actors : {nama: posisi % dari kiri | null (keluar)} — tokoh yang tampil, tetap sampai diubah
-                nama: hero, kakek, kiki, penyihir, crystal, atau id monster dari data.js
+                nama: hero, kakek, kiki, penyihir, robo, crystal, shard, atau id monster dari data.js
        fx     : efek: shake | flash | sparkle | shards | dark
        who    : yang berbicara (hero, kakek, kiki, penyihir, narator, atau id monster)
        text   : kalimat; {nama} diganti nama pahlawan
@@ -16,7 +16,7 @@
 window.MQ = window.MQ || {};
 
 MQ.Story = (() => {
-  const NAMES = {kakek: 'Kakek Bilang', kiki: 'Kiki', penyihir: 'Penyihir Kusut', momo: 'Momo', kapten: 'Kapten Kumis', hantuBuku: 'Hantu Buku', narator: ''};
+  const NAMES = {kakek: 'Kakek Bilang', kiki: 'Kiki', penyihir: 'Penyihir Kusut', momo: 'Momo', kapten: 'Kapten Kumis', hantuBuku: 'Hantu Buku', robo: 'Robo', narator: ''};
   /** Tokoh cerita yang memakai sprite lain dengan warna berbeda. */
   const ACTORS = {hantuBuku: {sprite: 'ghost', pal: {w: '#f4f4f4'}}};
 
@@ -148,6 +148,153 @@ MQ.Story = (() => {
       {who: 'kakek', text: 'Kamu lulus Kelas 1. Kamu pahlawan Desa Bilangan!'},
       {who: 'kiki', text: 'Kuk-kuk! Lihat, ada jalan baru menuju Kelas 2...'},
       {music: 'csCalm', who: 'narator', text: 'Bersambung...'}
+    ],
+    /* ===== Kelas 2: Jam Besar Kota Seribu (GDD §13) ===== */
+    'k2ribu-intro': [
+      {bg: 'padang', actors: {hero: 30, kiki: 55}, who: 'kiki', text: 'Kuk-kuk! Kita sampai di Kota Seribu. Di sini angkanya sampai seribu!'},
+      {actors: {robo: 80}, music: 'csSad', who: 'robo', text: 'Bip-bip! Tolong! Aku Robo, penjaga Jam Besar kota ini.'},
+      {who: 'robo', text: 'Jam Besar berhenti berdetak. Angka 1 sampai 9 di jamnya hilang semua!'},
+      {actors: {robo: null, penyihir: 80}, fx: 'flash', music: 'csVillain', who: 'penyihir', text: 'Hihihi! Aku yang mengambilnya! Tanpa angka, waktu jadi kusut!'},
+      {who: 'penyihir', text: 'Kubagikan angkanya ke sembilan raja. Coba saja ambil kalau bisa!'},
+      {actors: {penyihir: null, robo: 80}, fx: 'shake', music: 'map', who: 'hero', text: 'Tenang, Robo. Aku akan mengembalikan kesembilan angka itu!'},
+      {actors: {robotKecil: 62}, who: 'kiki', text: 'Lihat, robot-robot jadi nakal karena jamnya berhenti. Hitung ratusan dengan teliti, ya!'}
+    ],
+    'k2ribu-shard': [
+      {bg: 'padang', actors: {hero: 30, rajaRobot: 72}, who: 'rajaRobot', text: 'Bzzt... Hitunganmu benar semua. Ini angka 1.'},
+      {actors: {rajaRobot: null, robo: 60, shard: 78}, fx: 'sparkle', who: 'robo', text: 'Angka 1 kembali ke Jam Besar! Tinggal 8 lagi. Bip!'}
+    ],
+    'k2susun-intro': [
+      {bg: 'hutan', actors: {hero: 30, robo: 55}, who: 'robo', text: 'Siput-siput di hutan ini tersesat. Mereka lupa cara menyusun angka.'},
+      {actors: {siputHijau: 80}, who: 'kiki', text: 'Susun satuan di bawah satuan, puluhan di bawah puluhan. Jangan lupa menyimpan!'}
+    ],
+    'k2susun-shard': [
+      {bg: 'hutan', actors: {hero: 30, rajaSiput: 72}, who: 'rajaSiput', text: 'Pelan-pelan tapi pasti... kamu menang. Ambil angka 2.'},
+      {actors: {rajaSiput: null, robo: 60, shard: 78}, fx: 'sparkle', who: 'robo', text: 'Angka 2 kembali! Jarum jamnya mulai bergerak sedikit!'}
+    ],
+    'k2kurang-intro': [
+      {bg: 'danau', actors: {hero: 30, kiki: 55}, who: 'kiki', text: 'Brr, hujan terus di danau ini! Awan-awan jadi nakal.'},
+      {actors: {awanHujan: 80}, who: 'robo', text: 'Kalau angka atas lebih kecil, pinjam dulu dari puluhan. Bip!'}
+    ],
+    'k2kurang-shard': [
+      {bg: 'danau', actors: {hero: 30, rajaAwan: 72}, who: 'rajaAwan', text: 'Huuu... hujanku berhenti. Ini angka 3.'},
+      {actors: {rajaAwan: null, robo: 60, shard: 78}, fx: 'sparkle', who: 'robo', text: 'Angka 3! Lihat, matahari muncul lagi!'}
+    ],
+    'k2ukur-intro': [
+      {bg: 'lembah', actors: {hero: 30, robo: 55}, who: 'robo', text: 'Di Lembah Ukur, robot meteran mengukur sembarangan.'},
+      {actors: {rajaJamurKayu: 80}, who: 'kiki', text: 'Eh, itu Raja Jamur Kayu! Penyihir membawanya ke sini juga.'},
+      {who: 'kiki', text: 'Ingat: 1 meter sama dengan 100 sentimeter. Ukur dengan teliti!'}
+    ],
+    'k2ukur-shard': [
+      {bg: 'lembah', actors: {hero: 30, rajaJamurKayu: 72}, who: 'rajaJamurKayu', text: 'Krek... Kamu masih jago mengukur. Ambil angka 4.'},
+      {actors: {rajaJamurKayu: null, robo: 60, shard: 78}, fx: 'sparkle', who: 'robo', text: 'Angka 4 kembali! Kita sudah hampir setengah jalan!'}
+    ],
+    'k2waktu-intro': [
+      {bg: 'menara', actors: {hero: 30, robo: 55}, who: 'robo', text: 'Pasar kota jadi kacau. Tidak ada yang tahu jam berapa sekarang!'},
+      {actors: {robotJam: 80}, who: 'kiki', text: 'Jarum pendek menunjuk jam, jarum panjang menunjuk menit. Ayo bantu!'}
+    ],
+    'k2waktu-shard': [
+      {bg: 'menara', actors: {hero: 30, rajaMalam: 72}, who: 'rajaMalam', text: 'Hmm, kamu tepat waktu sekali. Ini angka 5.'},
+      {actors: {rajaMalam: null, robo: 60, shard: 78}, fx: 'sparkle', who: 'robo', text: 'Angka 5! Jam Besar berdetak sebentar. Tik... tok...'}
+    ],
+    'k2kali1-intro': [
+      {bg: 'padang', actors: {hero: 30, kiki: 55}, who: 'kiki', text: 'Di sini kita belajar perkalian. Perkalian itu penjumlahan berulang!'},
+      {actors: {siputKali: 80}, who: 'robo', text: '3 kali 4 artinya 3 kelompok, isinya masing-masing 4. Bip!'}
+    ],
+    'k2kali1-shard': [
+      {bg: 'padang', actors: {hero: 30, rajaRobotEmas: 72}, fx: 'shake', who: 'rajaRobotEmas', text: 'Mesinku kalah cepat dari perkalianmu! Ambil angka 6.'},
+      {actors: {rajaRobotEmas: null, robo: 60, shard: 78}, fx: 'sparkle', who: 'robo', text: 'Angka 6 kembali! Kamu hebat, {nama}!'}
+    ],
+    'k2kali2-intro': [
+      {bg: 'gua', actors: {hero: 30, robo: 55}, fx: 'flash', who: 'robo', text: 'Awas, petir! Awan petir menyambar di mana-mana.'},
+      {actors: {awanPetir: 80}, who: 'kiki', text: 'Sekarang perkalian 6, 7, 8, dan 9. Kalau lupa, lihat polanya, ya!'}
+    ],
+    'k2kali2-shard': [
+      {bg: 'gua', actors: {hero: 30, rajaPetir: 72}, fx: 'flash', who: 'rajaPetir', text: 'Duaar! Kamu lebih cepat dari petir. Ini angka 7.'},
+      {actors: {rajaPetir: null, robo: 60, shard: 78}, fx: 'sparkle', who: 'robo', text: 'Angka 7! Tinggal dua lagi!'}
+    ],
+    'k2bangun-intro': [
+      {bg: 'bukit', actors: {hero: 30, kiki: 55}, who: 'kiki', text: 'Bukit ini penuh bangun: segitiga, persegi, kubus, dan balok.'},
+      {actors: {rajaBatu: 80}, fx: 'shake', who: 'kiki', text: 'Raja Batu! Kamu juga ikut Penyihir? Hitung sisi dan sudutnya!'}
+    ],
+    'k2bangun-shard': [
+      {bg: 'bukit', actors: {hero: 30, rajaBatu: 72}, fx: 'shake', who: 'rajaBatu', text: 'Dug... dug... Kamu kenal semua bangun. Ambil angka 8.'},
+      {actors: {rajaBatu: null, robo: 60, shard: 78}, fx: 'sparkle', who: 'robo', text: 'Angka 8 kembali! Tinggal satu angka lagi!'}
+    ],
+    'k2pecahan-intro': [
+      {bg: 'malam', actors: {hero: 30, robo: 55}, who: 'robo', text: 'Ini tempat terakhir. Angkanya sampai sepuluh ribu!'},
+      {actors: {rajaTinta: 80}, who: 'kiki', text: 'Raja Tinta membagi kue sembarangan. Bagian yang sama besar itu namanya pecahan!'}
+    ],
+    'k2pecahan-shard': [
+      {bg: 'malam', actors: {hero: 30, rajaTinta: 72}, who: 'rajaTinta', text: 'Baiklah, baiklah. Ini angka 9, yang terakhir.'},
+      {actors: {rajaTinta: null, robo: 55, shard: 75}, fx: 'sparkle', who: 'robo', text: 'Kesembilan angka sudah kembali! Bip-bip-bip!'},
+      {actors: {penyihir: 80, shard: null}, fx: 'flash', music: 'csVillain', who: 'penyihir', text: 'Grr! Lagi-lagi kamu! Tapi Jam Besar belum menyala!'},
+      {who: 'penyihir', text: 'Datanglah ke Istana Ujian. Raja Naga sudah memakai baju besi!'},
+      {actors: {penyihir: null}, music: 'map', who: 'kiki', text: 'Ayo ke Istana Ujian! Kalau terasa sulit, berlatih dulu di peta dan dungeon.'}
+    ],
+    'k2kastil-intro': [
+      {bg: 'kastil', actors: {hero: 25, robo: 45, penyihir: 80}, fx: 'dark', who: 'penyihir', text: 'Kamu datang juga, {nama}! Ini ujian Kelas 2!'},
+      {actors: {naga: 70, penyihir: 90}, fx: 'shake', music: 'boss', who: 'penyihir', text: 'Raja Naga, uji anak itu dengan soal dari semua peta!'},
+      {who: 'robo', text: 'Jawab dengan tenang. Di ujian, musuh tidak menyerang. Kamu pasti bisa!'}
+    ],
+    ending2: [
+      {bg: 'kastil', actors: {hero: 25, robo: 45, naga: 70, penyihir: 90}, fx: 'shake', music: 'csVillain', who: 'penyihir', text: 'Tidaaak! Kamu lulus lagi!'},
+      {actors: {naga: null}, who: 'penyihir', text: 'Awas, ya! Tunggu aku di Kelas 3!'},
+      {actors: {penyihir: null}, fx: 'flash', music: 'csWin', who: 'narator', text: 'Penyihir Kusut kabur lagi. Angka 1 sampai 9 bersinar di Jam Besar...'},
+      {bg: 'desa', actors: {robo: 40, hero: 70, kiki: 55}, fx: 'sparkle', who: 'robo', text: 'Tik-tok, tik-tok! Jam Besar berdetak lagi! Terima kasih, {nama}!'},
+      {actors: {kakek: 20}, who: 'kakek', text: 'Kamu lulus Kelas 2! Desa Bilangan dan Kota Seribu bangga padamu.'},
+      {who: 'kiki', text: 'Kuk-kuk! Petualangan Kelas 3 menunggu kita...'},
+      {music: 'csCalm', who: 'narator', text: 'Bersambung...'}
+    ],
+
+    /* ===== Dungeon Kelas 2 ===== */
+    'k2pabrik-intro': [
+      {bg: 'gua', actors: {hero: 25, kiki: 45, robo: 75}, music: 'csSad', who: 'robo', text: 'Teman-temanku tersangkut di mesin Pabrik Angka!'},
+      {who: 'robo', text: 'Mesinnya hanya mau berhenti kalau angkanya disusun dengan benar.'},
+      {music: 'dungeon', who: 'kiki', text: 'Ingat, HP tidak pulih di dalam pabrik. Bawa ramuan!'}
+    ],
+    'k2pabrik-key': [
+      {bg: 'gua', actors: {hero: 25, siputMadu: 72}, who: 'siputMadu', text: 'Maaf, maduku membuat mesinnya lengket...'},
+      {actors: {siputMadu: null, robo: 72}, who: 'robo', text: 'Mesinnya melambat! Ayo ke ruang kendali!'}
+    ],
+    'k2pabrik-end': [
+      {bg: 'gua', actors: {hero: 25, robo: 60}, fx: 'sparkle', who: 'robo', text: 'Mesinnya berhenti! Teman-temanku bebas! Bip-bip!'},
+      {who: 'robo', text: 'Ini roda gigi dari pabrik untukmu, {nama}.'}
+    ],
+    'k2menaraJam-intro': [
+      {bg: 'menara', actors: {hero: 25, kiki: 45, robo: 75}, who: 'robo', text: 'Di dalam Menara Jam ada roda-roda besar. Semuanya macet!'},
+      {music: 'dungeon', who: 'kiki', text: 'Ayo naik ke atas. Hitung panjang, air, waktu, dan uang dengan teliti!'}
+    ],
+    'k2menaraJam-key': [
+      {bg: 'menara', actors: {hero: 25, awanHujan: 72}, who: 'awanHujan', text: 'Huuu... aku cuma ingin berteduh di menara.'},
+      {actors: {awanHujan: null, robo: 72}, who: 'robo', text: 'Roda pertama berputar lagi! Ayo ke puncak!'}
+    ],
+    'k2menaraJam-end': [
+      {bg: 'menara', actors: {hero: 25, robo: 60}, fx: 'sparkle', who: 'robo', text: 'Tik-tok! Roda-roda Menara Jam berputar semua!'},
+      {who: 'robo', text: 'Ambil pasir waktu ini. Terima kasih, {nama}!'}
+    ],
+    'k2guaPetir-intro': [
+      {bg: 'gua', actors: {hero: 25, kiki: 45, robo: 75}, fx: 'flash', who: 'robo', text: 'Bip... baterai... habis... Aku perlu tenaga petir...'},
+      {music: 'dungeon', who: 'kiki', text: 'Di Gua Petir, kalahkan musuh dengan perkalian. Ayo isi baterai Robo!'}
+    ],
+    'k2guaPetir-key': [
+      {bg: 'gua', actors: {hero: 25, rajaSiput: 72}, who: 'rajaSiput', text: 'Kamu cepat sekali berhitung... untuk ukuran siput.'},
+      {actors: {rajaSiput: null, robo: 72}, fx: 'flash', who: 'robo', text: 'Baterai setengah penuh! Sedikit lagi!'}
+    ],
+    'k2guaPetir-end': [
+      {bg: 'gua', actors: {hero: 25, robo: 60}, fx: 'flash', who: 'robo', text: 'BIP! Baterai penuh! Aku kuat lagi!'},
+      {who: 'robo', text: 'Kristal petir ini untukmu, {nama}.'}
+    ],
+    'k2istanaSalju-intro': [
+      {bg: 'kastil', actors: {hero: 25, kiki: 45, robo: 75}, who: 'robo', text: 'Air mancur Kota Seribu membeku jadi Istana Salju!'},
+      {music: 'dungeon', who: 'kiki', text: 'Brr, dingin! Kenali bangun dan pecahan untuk mencairkan esnya.'}
+    ],
+    'k2istanaSalju-key': [
+      {bg: 'kastil', actors: {hero: 25, robotBatu: 72}, fx: 'shake', who: 'robotBatu', text: 'Krak! Badan batuku retak...'},
+      {actors: {robotBatu: null, robo: 72}, who: 'robo', text: 'Esnya mulai mencair! Penjaganya ada di ruang terakhir.'}
+    ],
+    'k2istanaSalju-end': [
+      {bg: 'kastil', actors: {hero: 25, robo: 60}, fx: 'sparkle', who: 'robo', text: 'Air mancurnya mengalir lagi! Kota Seribu segar kembali!'},
+      {who: 'robo', text: 'Es abadi ini untukmu. Kamu pahlawan Kota Seribu!'}
     ]
   };
 
