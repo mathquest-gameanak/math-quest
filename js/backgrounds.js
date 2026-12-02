@@ -32,6 +32,11 @@ MQ.Backdrops = (() => {
   function num(H, value, x, y, c) {
     [...String(value)].forEach((d, i) => FONT[+d].forEach((row, j) => [...row].forEach((ch, k) => ch === '#' && H.R(c, x + i * 4 + k, y + j, 1, 1))));
   }
+  /** Roda gigi berputar (pusat cx, cy; jari-jari r; sudut a). */
+  function gear(H, cx, cy, r, c, a) {
+    for (let i = 0; i < 8; i++) { const t = a + i * Math.PI / 4; H.R(H.K, Math.round(cx + Math.cos(t) * (r + 1)) - 2, Math.round(cy + Math.sin(t) * (r + 1)) - 2, 5, 5); H.R(c, Math.round(cx + Math.cos(t) * (r + 1)) - 1, Math.round(cy + Math.sin(t) * (r + 1)) - 1, 3, 3); }
+    H.circle(cx, cy, r, H.K); H.circle(cx, cy, r - 1, c); H.circle(cx, cy, Math.max(2, Math.round(r / 3)), H.K);
+  }
   /** Rumput (warna tema) + jalan batu menuju kota. snow = salju di tepi jalan. */
   function stoneRoad(H, snow) {
     for (let sx = 0; sx < H.VW; sx++) {
@@ -74,6 +79,109 @@ MQ.Backdrops = (() => {
   }
 
   return {
+    /* ===== Dungeon Kelas 2 (2026-12-02) ===== */
+    /* Pabrik Angka: dinding pabrik, roda gigi berputar, ban berjalan membawa kotak ratusan */
+    k2pabrik: {
+      far(H) {
+        H.R('#2f3647', 0, 0, H.VW, H.VH);
+        H.each(6, 0.25, (sx, k) => H.R('#29303f', sx, (k % 2) * 3, 1, H.VH), 10);
+        for (let y = 4; y < H.GY; y += 6) H.R('#29303f', 0, y, H.VW, 1);
+        H.each(64, 0.25, (sx, k) => { // jendela menyala & pipa
+          H.R(H.K, sx - 1, H.ST + 9, 16, 12); H.R(Math.floor(H.t * 0.8 + k) % 6 ? '#ffcd75' : '#ef7d57', sx, H.ST + 10, 14, 10); H.R('#2f3647', sx + 6, H.ST + 10, 2, 10);
+          H.R('#566c86', sx + 28, 0, 3, H.GY); H.R('#94b0c2', sx + 28, 0, 1, H.GY);
+        });
+        H.each(90, 0.35, (sx, k) => gear(H, sx, H.GY - 40, 9, '#566c86', H.t * (k % 2 ? 0.8 : -0.8)));
+      },
+      noMidHills: true,
+      mid(H) { // ban berjalan + kotak 100, 200, ...
+        const y = H.GY - 20;
+        H.R(H.K, 0, y + 6, H.VW, 5); H.R('#566c86', 0, y + 7, H.VW, 3);
+        H.each(6, 0.6, (sx, k) => H.R('#333c57', sx + (H.t * 6) % 6, y + 8, 2, 1), 10);
+        H.each(34, 0.6, (sx, k) => {
+          const x = sx + (H.t * 6) % 34, v = ((k % 9) + 9) % 9 + 1;
+          H.R(H.K, x - 1, y - 6, 17, 13); H.R('#d4a373', x, y - 5, 15, 11); H.R('#ab5236', x, y + 4, 15, 1); num(H, v * 100, x + 2, y - 3, '#3b2a17');
+        }, 40);
+      },
+      floor(H) { flatFloor(H, '#94b0c2', '#566c86', '#333c57', 8); }
+    },
+
+    /* Menara Jam: di dalam Jam Besar, jam raksasa (jarum bergerak, 12-3-6-9), roda gigi, bandul */
+    k2menaraJam: {
+      far(H) {
+        H.R('#4a3420', 0, 0, H.VW, H.VH);
+        for (let y = 3; y < H.GY; y += 5) H.each(10, 0.25, (sx, k) => H.R('#3b2a17', sx + (y % 10 ? 5 : 0), y, 1, 5), 10);
+        for (let y = 3; y < H.GY; y += 5) H.R('#3b2a17', 0, y, H.VW, 1);
+        H.each(150, 0.3, (sx) => { // jam raksasa
+          const cx = sx + 40, cy = H.ST + 28, r = 20;
+          H.circle(cx, cy, r + 2, H.K); H.circle(cx, cy, r, '#fff3b0'); H.circle(cx, cy, r - 2, '#ffe4c4');
+          num(H, 12, cx - 3, cy - r + 3, '#5d3a28'); num(H, 3, cx + r - 6, cy - 2, '#5d3a28'); num(H, 6, cx - 1, cy + r - 8, '#5d3a28'); num(H, 9, cx - r + 3, cy - 2, '#5d3a28');
+          const m = H.t * 0.5, h = H.t * 0.04;
+          for (let i = 1; i < 15; i++) H.R('#3b2a17', Math.round(cx + Math.sin(m) * i), Math.round(cy - Math.cos(m) * i), 1, 1);
+          for (let i = 1; i < 10; i++) H.R('#b13e53', Math.round(cx + Math.sin(h) * i), Math.round(cy - Math.cos(h) * i), 2, 2);
+          H.circle(cx, cy, 2, '#3b2a17');
+          gear(H, sx + 95, H.GY - 40, 12, '#ab5236', H.t * 0.5); gear(H, sx + 114, H.GY - 52, 8, '#d4a373', -H.t * 0.75);
+        });
+      },
+      noMidHills: true,
+      mid(H) { // bandul berayun
+        H.each(110, 0.55, (sx) => {
+          const a = Math.sin(H.t * 1.6) * 0.45, L = H.GY - H.ST - 30, x = sx + Math.sin(a) * L, y = H.ST + Math.cos(a) * L;
+          for (let i = 0; i < L; i += 2) H.R('#d4a373', Math.round(sx + Math.sin(a) * i), Math.round(H.ST + Math.cos(a) * i), 1, 2);
+          H.circle(Math.round(x), Math.round(y), 5, H.K); H.circle(Math.round(x), Math.round(y), 4, '#ffcd75');
+        });
+      },
+      floor(H) { flatFloor(H, '#d4a373', '#ab5236', '#8a4b2a', 12); }
+    },
+
+    /* Gua Petir: gua gelap, kristal petir tersusun baris × kolom yang berkedip */
+    k2guaPetir: {
+      far(H) {
+        H.R('#1c1f30', 0, 0, H.VW, H.VH);
+        H.each(9, 0.25, (sx, k) => { H.R('#24283c', sx, H.hash(k) * 60, 5, 3); H.R('#2c3148', sx + 2, 20 + H.hash(k + 1) * 50, 4, 2); }, 10);
+        H.each(17, 0.3, (sx, k) => { // urat kristal petir di dinding, berkedip
+          if (H.hash(k + 300) < 0.45) return;
+          const y = H.ST + 8 + H.hash(k + 301) * (H.GY - H.ST - 40), on = Math.floor(H.t * 2 + k) % 6 === 0;
+          H.R(H.K, sx - 1, y - 1, 4, 6); H.R(on ? '#fff3b0' : '#ffcd75', sx, y, 2, 4); H.R('#ef7d57', sx + 1, y + 2, 1, 2);
+          if (on) H.R('#fff3b026', sx - 4, y - 4, 10, 12);
+        }, 10);
+      },
+      mid(H) {
+        H.each(70, 0.55, (sx, k) => {
+          const rows = 2 + (((k % 3) + 3) % 3), cols = 3 + (((k % 2) + 2) % 2), y = H.midY(sx + H.camX * 0.55) - rows * 3 - 4, w = cols * 3 + 3;
+          H.R(H.K, sx - 1, y - 1, w + 2, rows * 3 + 5); H.R('#333c57', sx, y, w, rows * 3 + 3);
+          const on = Math.floor(H.t * 3 + k) % 5 === 0;
+          for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) H.R(on ? '#fff3b0' : '#ffcd75', sx + 2 + c * 3, y + 2 + r * 3, 2, 2);
+          if (on) H.R('#fff3b033', sx - 3, y - 3, w + 6, rows * 3 + 9);
+        });
+      },
+      front(H) { H.each(13, 1.1, (sx, k) => { const h = 4 + H.hash(k) * 10; for (let i = 0; i < h; i++) H.R(i < 1 ? H.K : '#333c57', sx + i * 0.25, i, Math.max(1, 4 - i * 0.35), 1); }, 10); }
+    },
+
+    /* Istana Salju: dinding balok es, jendela es terbagi 2 & 4 bagian, tiang es, lantai es mengilap */
+    k2istanaSalju: {
+      far(H) {
+        H.R('#8fc8e6', 0, 0, H.VW, H.VH);
+        for (let y = 2; y < H.GY; y += 7) { H.R('#a9d8ef', 0, y, H.VW, 1); H.each(14, 0.25, (sx) => H.R('#a9d8ef', sx + (y % 14 ? 7 : 0), y, 1, 7), 10); }
+        H.each(60, 0.25, (sx, k) => {
+          const y = H.ST + 10, parts = k % 2 ? 4 : 2;
+          H.R('#41a6f6', sx - 1, y - 1, 18, 20); H.R('#c7f0ff', sx, y, 16, 18); H.R('#e3f6ff', sx + 1, y + 1, 5, 4);
+          H.R('#41a6f6', sx + 8, y, 1, 18); if (parts === 4) H.R('#41a6f6', sx, y + 9, 16, 1);
+          H.R('#73eff7', sx, y, 8, parts === 4 ? 9 : 18); // satu bagian berwarna (1/2 atau 1/4)
+        });
+      },
+      noMidHills: true,
+      mid(H) {
+        H.each(46, 0.55, (sx) => { H.R('#41a6f6', sx - 1, H.ST, 8, H.GY); H.R('#c7f0ff', sx, H.ST, 6, H.GY); H.R('#f4f4f4', sx + 1, H.ST, 1, H.GY); H.R('#e3f6ff', sx - 2, H.GY - 14, 10, 3); });
+      },
+      floor(H) {
+        flatFloor(H, '#f4f4f4', '#c7f0ff', '#94c8e0', 10);
+        H.each(23, 1, (sx, k) => H.R('#ffffff', sx + (Math.floor(H.t + k) % 3), H.GY + 1 + (k % 3) * 3, 3, 1), 10);
+      },
+      front(H) {
+        for (let i = 0; i < 18; i++) { const x = (H.hash(i) * H.VW * 1.2 + Math.sin(H.t + i) * 4) % (H.VW + 10) - 5, y = (H.hash(i + 30) * H.VH + H.t * (8 + (i % 4) * 3)) % H.VH; H.R('#f4f4f4', x, y, i % 3 ? 1 : 2, i % 3 ? 1 : 2); }
+      }
+    },
+
     /* ===== Kelas 2 (2026-12-02): palet tenang, dekorasi sedikit, benda yang mengajarkan materi peta ===== */
     /* Padang Seribu: kota & Menara Jam di kejauhan, tugu ratusan 100–1.000 di pinggir jalan batu */
     k2ribu: {

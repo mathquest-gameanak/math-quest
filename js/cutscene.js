@@ -47,7 +47,8 @@ MQ.Cutscene = (() => {
   const BGMAP = {desa: 'desa', malam: 'malam', padang: 'padang', hutan: 'hutan', bukit: 'bukit', danau: 'danau', lembah: 'lembah',
                  menara: 'menara', kastil: 'kastil', gua: 'guaPola', kapal: 'kapalKaram', perpus: 'perpustakaan',
                  seribu: 'k2ribu', k2susun: 'k2susun', k2kurang: 'k2kurang', k2ukur: 'k2ukur', k2waktu: 'k2waktu', // Kelas 2: latar cerita = latar pertarungan petanya
-                 k2kali1: 'k2kali1', k2kali2: 'k2kali2', k2bangun: 'k2bangun', k2pecahan: 'k2pecahan'};
+                 k2kali1: 'k2kali1', k2kali2: 'k2kali2', k2bangun: 'k2bangun', k2pecahan: 'k2pecahan',
+                 k2pabrik: 'k2pabrik', k2menaraJam: 'k2menaraJam', k2guaPetir: 'k2guaPetir', k2istanaSalju: 'k2istanaSalju'};
   let bgT0 = 0, lastBg = 0;
   const csScale = () => Math.max(3, Math.min(6, Math.round(els.stage.clientWidth / 110)));
   function paintBg(ms) {

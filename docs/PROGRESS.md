@@ -488,5 +488,9 @@ Baca file ini + `GDD.md` di awal setiap sesi kerja. Perbarui setelah setiap taha
 - Laporan orang tua: karakter Lv 47 merasa Pahlawan & Legenda Kelas 2 masih gampang. Hitungan: anak sesuai alur pun menang ±1,7 pukulan dan tahan ±29 pukulan, karena soal Kelas 2 hampir semua soal pikir (damage musuh dibagi waktu berpikir) dan Pertahanan.
 - `balance.js kelasMul[2]`: Pahlawan HP ×2 / damage ×2,2, Legenda HP ×2,8 / damage ×2,8 (menggantikan pengali Kelas 1 hanya di Kelas 2; `Calc.modeCfg`). 4 baris baru di Atur Angka. SW `mq-v88`.
 
+### 2026-12-02 — Latar 4 dungeon Kelas 2
+- Pabrik Angka: dinding pabrik, jendela menyala, pipa, roda gigi berputar (`gear`), ban berjalan membawa kotak 100–900. Menara Jam: dinding bata, jam raksasa (angka 12/3/6/9, jarum bergerak), roda gigi, bandul berayun, lantai kayu. Gua Petir: gua gelap, urat kristal berkedip, kristal tersusun baris × kolom, langit-langit + kilat sesekali (`skyart over`). Istana Salju: dinding balok es, jendela es terbagi 2/4 bagian (satu bagian berwarna), tiang es, lantai es mengilap, salju turun.
+- Tema dungeon Kelas 2 tidak lagi meminjam tema Kelas 1 (`scene.js THEMES`). Adegan cerita dungeon Kelas 2 memakai latar dungeonnya (`BGMAP`). SW `mq-v89`.
+
 ## Catatan dari anak (isi setelah anak bermain)
 - 2026-11-24: terasa kurang menantang → ditambah HP & serangan musuh berwaktu.

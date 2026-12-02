@@ -67,8 +67,17 @@ MQ.Scene = (() => {
     k2pecahan: T({sky: ['#1a1c2c', '#222a44', '#29366f', '#333c57', '#3b4a73'], sun: null, clouds: false, stars: true, far: ['#29366f', '#3b5dc9'], mid: ['#c7d3de', '#f4f4f4'],
                   tree: ['#1a4c4f', '#257179', '#5d4128'], trees: 0.3, grass: ['#e3eef4', '#f4f4f4'], path: ['#94b0c2', '#c7d3de', '#566c86'], deco: 'rocks', sign: '#c7d3de'})
   });
-  // Dungeon Kelas 2 memakai suasana dungeon Kelas 1 yang mirip
-  Object.assign(THEMES, {k2pabrik: THEMES.guaPola, k2menaraJam: THEMES.perpustakaan, k2guaPetir: THEMES.guaPola, k2istanaSalju: THEMES.kapalKaram});
+  // Dungeon Kelas 2 (2026-12-02): latar sendiri (backgrounds.js / skyart.js); palet di sini untuk rumput, jalan & hiasan
+  Object.assign(THEMES, {
+    k2pabrik: T({sky: ['#1a1c2c', '#222533', '#2a2f40', '#2f3647', '#333c57'], sun: null, clouds: false, far: ['#333c57', '#566c86'], mid: ['#333c57', '#566c86'],
+                 tree: null, grass: ['#566c86', '#94b0c2'], path: ['#566c86', '#94b0c2', '#333c57'], deco: 'rocks', sign: '#ffcd75'}),
+    k2menaraJam: T({sky: ['#3b2a17', '#4a3420', '#5d4128', '#6d4b27', '#7a5a3a'], sun: null, clouds: false, far: ['#5d3a28', '#7a5a3a'], mid: ['#6d4b27', '#a3703a'],
+                    tree: null, grass: ['#8a4b2a', '#ab5236'], path: ['#ab5236', '#d4a373', '#5d275d'], deco: 'logs', sign: '#ffcd75'}),
+    k2guaPetir: T({sky: ['#1a1c2c', '#1c1f30', '#222533', '#2a2f40', '#333c57'], sun: null, clouds: false, far: ['#24283c', '#333c57'], mid: ['#2c3148', '#3f4f6a'],
+                   tree: ['#24283c', '#333c57', '#1a1c2c'], treeShape: 'rock', trees: 0.5, grass: ['#2c3148', '#566c86'], path: ['#333c57', '#566c86', '#24283c'], deco: 'crystals', sign: '#ffcd75'}),
+    k2istanaSalju: T({sky: ['#73b8e0', '#7fc0e4', '#8fc8e6', '#a0d0ea', '#b0d8ee'], sun: null, clouds: false, far: ['#a9d8ef', '#c7f0ff'], mid: ['#a9d8ef', '#c7f0ff'],
+                      tree: null, grass: ['#e3f6ff', '#f4f4f4'], path: ['#c7f0ff', '#f4f4f4', '#94c8e0'], deco: 'rocks', sign: '#c7f0ff'})
+  });
 
   /* ===== Ukuran ===== */
   let sc = 4; // skala tetap selama satu pertarungan, supaya tokoh tidak berubah ukuran saat tinggi arena berubah

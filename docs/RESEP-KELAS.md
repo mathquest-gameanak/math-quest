@@ -65,6 +65,7 @@ Tahap 0 (rancangan) sebaiknya selesai & disetujui dulu, supaya tahap berikutnya 
 - Latar pertarungan = tema di `backgrounds.js` (`far`, `mid`, `floor`, `front`), didaftarkan dengan id peta. Gaya: palet disatukan, sedikit dekorasi, tidak ramai di belakang monster.
 - Cutscene memakai mesin latar yang sama lewat `cutscene.js BGMAP` (nama latar cerita → id tema) + entri cadangan di `story.js BG`.
 - Satu latar = 4 tempat dengan id peta yang sama: palet `scene.js THEMES`, lapisan `backgrounds.js`, langit `skyart.js`, nama latar cerita `cutscene.js BGMAP`.
+- Dungeon (ruang dalam): `far` = dinding (isi penuh), `noMidHills: true`, `floor` = `flatFloor(...)`, langit-langit di `skyart.js over`. Contoh: `k2pabrik` (ban berjalan kotak ratusan, `gear`), `k2menaraJam` (jam raksasa, bandul), `k2guaPetir`, `k2istanaSalju`.
 - Contoh gaya: `k2ribu` (Padang Seribu): kota & Menara Jam jauh (`cityFar`), tugu 100–1.000 di bukit tengah (`num` = angka 3×5), jalan batu, langit awan + burung saja. Benda yang mengajarkan materi diletakkan **jauh di belakang** tokoh, jangan di garis tanah.
 
 ## Setiap kali selesai satu tahap

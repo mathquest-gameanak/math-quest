@@ -248,52 +248,52 @@ MQ.Story = (() => {
 
     /* ===== Dungeon Kelas 2 ===== */
     'k2pabrik-intro': [
-      {bg: 'gua', actors: {hero: 25, kiki: 45, robo: 75}, music: 'csSad', who: 'robo', text: 'Teman-temanku tersangkut di mesin Pabrik Angka!'},
+      {bg: 'k2pabrik', actors: {hero: 25, kiki: 45, robo: 75}, music: 'csSad', who: 'robo', text: 'Teman-temanku tersangkut di mesin Pabrik Angka!'},
       {who: 'robo', text: 'Mesinnya hanya mau berhenti kalau angkanya disusun dengan benar.'},
       {music: 'dungeon', who: 'kiki', text: 'Ingat, HP tidak pulih di dalam pabrik. Bawa ramuan!'}
     ],
     'k2pabrik-key': [
-      {bg: 'gua', actors: {hero: 25, siputMadu: 72}, who: 'siputMadu', text: 'Maaf, maduku membuat mesinnya lengket...'},
+      {bg: 'k2pabrik', actors: {hero: 25, siputMadu: 72}, who: 'siputMadu', text: 'Maaf, maduku membuat mesinnya lengket...'},
       {actors: {siputMadu: null, robo: 72}, who: 'robo', text: 'Mesinnya melambat! Ayo ke ruang kendali!'}
     ],
     'k2pabrik-end': [
-      {bg: 'gua', actors: {hero: 25, robo: 60}, fx: 'sparkle', who: 'robo', text: 'Mesinnya berhenti! Teman-temanku bebas! Bip-bip!'},
+      {bg: 'k2pabrik', actors: {hero: 25, robo: 60}, fx: 'sparkle', who: 'robo', text: 'Mesinnya berhenti! Teman-temanku bebas! Bip-bip!'},
       {who: 'robo', text: 'Ini roda gigi dari pabrik untukmu, {nama}.'}
     ],
     'k2menaraJam-intro': [
-      {bg: 'menara', actors: {hero: 25, kiki: 45, robo: 75}, who: 'robo', text: 'Di dalam Menara Jam ada roda-roda besar. Semuanya macet!'},
+      {bg: 'k2menaraJam', actors: {hero: 25, kiki: 45, robo: 75}, who: 'robo', text: 'Di dalam Menara Jam ada roda-roda besar. Semuanya macet!'},
       {music: 'dungeon', who: 'kiki', text: 'Ayo naik ke atas. Hitung panjang, air, waktu, dan uang dengan teliti!'}
     ],
     'k2menaraJam-key': [
-      {bg: 'menara', actors: {hero: 25, awanHujan: 72}, who: 'awanHujan', text: 'Huuu... aku cuma ingin berteduh di menara.'},
+      {bg: 'k2menaraJam', actors: {hero: 25, awanHujan: 72}, who: 'awanHujan', text: 'Huuu... aku cuma ingin berteduh di menara.'},
       {actors: {awanHujan: null, robo: 72}, who: 'robo', text: 'Roda pertama berputar lagi! Ayo ke puncak!'}
     ],
     'k2menaraJam-end': [
-      {bg: 'menara', actors: {hero: 25, robo: 60}, fx: 'sparkle', who: 'robo', text: 'Tik-tok! Roda-roda Menara Jam berputar semua!'},
+      {bg: 'k2menaraJam', actors: {hero: 25, robo: 60}, fx: 'sparkle', who: 'robo', text: 'Tik-tok! Roda-roda Menara Jam berputar semua!'},
       {who: 'robo', text: 'Ambil pasir waktu ini. Terima kasih, {nama}!'}
     ],
     'k2guaPetir-intro': [
-      {bg: 'gua', actors: {hero: 25, kiki: 45, robo: 75}, fx: 'flash', who: 'robo', text: 'Bip... baterai... habis... Aku perlu tenaga petir...'},
+      {bg: 'k2guaPetir', actors: {hero: 25, kiki: 45, robo: 75}, fx: 'flash', who: 'robo', text: 'Bip... baterai... habis... Aku perlu tenaga petir...'},
       {music: 'dungeon', who: 'kiki', text: 'Di Gua Petir, kalahkan musuh dengan perkalian. Ayo isi baterai Robo!'}
     ],
     'k2guaPetir-key': [
-      {bg: 'gua', actors: {hero: 25, rajaSiput: 72}, who: 'rajaSiput', text: 'Kamu cepat sekali berhitung... untuk ukuran siput.'},
+      {bg: 'k2guaPetir', actors: {hero: 25, rajaSiput: 72}, who: 'rajaSiput', text: 'Kamu cepat sekali berhitung... untuk ukuran siput.'},
       {actors: {rajaSiput: null, robo: 72}, fx: 'flash', who: 'robo', text: 'Baterai setengah penuh! Sedikit lagi!'}
     ],
     'k2guaPetir-end': [
-      {bg: 'gua', actors: {hero: 25, robo: 60}, fx: 'flash', who: 'robo', text: 'BIP! Baterai penuh! Aku kuat lagi!'},
+      {bg: 'k2guaPetir', actors: {hero: 25, robo: 60}, fx: 'flash', who: 'robo', text: 'BIP! Baterai penuh! Aku kuat lagi!'},
       {who: 'robo', text: 'Kristal petir ini untukmu, {nama}.'}
     ],
     'k2istanaSalju-intro': [
-      {bg: 'kastil', actors: {hero: 25, kiki: 45, robo: 75}, who: 'robo', text: 'Air mancur Kota Seribu membeku jadi Istana Salju!'},
+      {bg: 'k2istanaSalju', actors: {hero: 25, kiki: 45, robo: 75}, who: 'robo', text: 'Air mancur Kota Seribu membeku jadi Istana Salju!'},
       {music: 'dungeon', who: 'kiki', text: 'Brr, dingin! Kenali bangun dan pecahan untuk mencairkan esnya.'}
     ],
     'k2istanaSalju-key': [
-      {bg: 'kastil', actors: {hero: 25, robotBatu: 72}, fx: 'shake', who: 'robotBatu', text: 'Krak! Badan batuku retak...'},
+      {bg: 'k2istanaSalju', actors: {hero: 25, robotBatu: 72}, fx: 'shake', who: 'robotBatu', text: 'Krak! Badan batuku retak...'},
       {actors: {robotBatu: null, robo: 72}, who: 'robo', text: 'Esnya mulai mencair! Penjaganya ada di ruang terakhir.'}
     ],
     'k2istanaSalju-end': [
-      {bg: 'kastil', actors: {hero: 25, robo: 60}, fx: 'sparkle', who: 'robo', text: 'Air mancurnya mengalir lagi! Kota Seribu segar kembali!'},
+      {bg: 'k2istanaSalju', actors: {hero: 25, robo: 60}, fx: 'sparkle', who: 'robo', text: 'Air mancurnya mengalir lagi! Kota Seribu segar kembali!'},
       {who: 'robo', text: 'Es abadi ini untukmu. Kamu pahlawan Kota Seribu!'}
     ]
   };
@@ -315,7 +315,7 @@ MQ.Story = (() => {
     seribu: {sky: ['#41a6f6', '#73eff7', '#a6f4f9'], ground: '#38b764', deco: 'flowers'}
   };
   // Kelas 2: cadangan latar sederhana (bila mesin latar pertarungan tidak ada) = latar Kelas 1 yang mirip
-  BG.k2susun = BG.hutan; BG.k2kurang = BG.danau; BG.k2ukur = BG.lembah; BG.k2waktu = BG.desa; BG.k2kali1 = BG.padang; BG.k2kali2 = BG.gua; BG.k2bangun = BG.bukit; BG.k2pecahan = BG.malam;
+  BG.k2susun = BG.hutan; BG.k2kurang = BG.danau; BG.k2ukur = BG.lembah; BG.k2waktu = BG.desa; BG.k2kali1 = BG.padang; BG.k2kali2 = BG.gua; BG.k2bangun = BG.bukit; BG.k2pecahan = BG.malam; BG.k2pabrik = BG.gua; BG.k2menaraJam = BG.menara; BG.k2guaPetir = BG.gua; BG.k2istanaSalju = BG.kastil;
   function drawBg(canvas, kind) {
     // Kanvas tegak (160×230) agar pas di layar HP; pemandangan digambar di 96 baris bawah (OFF = geser ke bawah)
     const W = 160, H = 230, OFF = H - 96, SC = 4, b = BG[kind] || BG.desa;

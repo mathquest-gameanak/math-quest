@@ -48,6 +48,11 @@ MQ.SkyArt = (() => {
     k2ribu: { // langit tenang: awan & burung saja
       back(H) { clouds(H, H.ST, H.GY - 40, '#e8f4fa', '#f4f4f4', '#c7d3de', 2); birds(H, H.ST + 6, 3); }
     },
+    k2guaPetir: {over(H) { // langit-langit gua + kilat sesekali
+      H.R('#1a1c2c', 0, 0, H.VW, H.ST + 4);
+      H.each(9, 0.5, (sx, k) => { const L = 6 + H.hash(k + 210) * 14; for (let j = 0; j < L; j++) H.R(j < L * 0.3 ? '#333c57' : '#24283c', sx - (L - j) / L * 3, H.ST + 2 + j, Math.max(1, (L - j) / L * 6), 1); }, 10);
+      if (H.t % 4 < 0.2) { let x = H.VW * (0.2 + 0.6 * H.hash(Math.floor(H.t / 4))), y = H.ST + 4; while (y < H.ST + 34) { const nx = x + (H.hash(y + x) - 0.5) * 8; for (let i = 0; i < 6; i++) H.R('#fff3b0', Math.round(x + (nx - x) * i / 6), y + i, 1, 1); x = nx; y += 6; } }
+    }},
     k2susun: {back(H) { clouds(H, H.ST, H.GY - 44, '#e8f4fa', '#f4f4f4', '#c7d3de', 1); }},
     k2kurang: {back(H) { clouds(H, H.ST, H.GY - 40, '#c7d3de', '#d8e2ea', '#94b0c2', 4); }},
     k2ukur: {back(H) { clouds(H, H.ST, H.GY - 40, '#fbe9cc', '#fff3e0', '#f0c8a0', 2); birds(H, H.ST + 8, 3, '#5d3a28'); }},
