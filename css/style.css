@@ -1101,7 +1101,8 @@ svg.tally { height: 26px; width: auto; }
 .kikiPop { width: 96px; height: 96px; image-rendering: pixelated; }
 
 /* ===== 👗 Toko Fashion & uang saku (2026-11-26) ===== */
-.shopTabs { margin-bottom: 2px; }
+.shopTabs { margin-bottom: 2px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } /* Barang · Fashion · Bintang dalam satu baris */
+.shopTabs .sBtn { font-size: 14px; padding: 8px 4px; white-space: nowrap; }
 .fashionGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .fashionGrid[hidden] { display: none; }
 .fCard { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 6px; text-align: center; }
