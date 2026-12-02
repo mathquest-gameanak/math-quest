@@ -51,8 +51,8 @@ MQ.Balance = {
     firstClearFull: 1                     // 1 = XP selalu penuh di area yang belum ditamatkan (di tingkat itu); pengurangan hanya saat mengulang
   },
   monster: {
-    hpBase: 12, hpPerLevel: 3.5, bossHpMul: 1.5, keyHpMul: 1.3, // dengan hpGrowthPct 1: Lv 1 = 16, Lv 15 = 75, Lv 30 = 156, Lv 40 = 224, Lv 50 = 304
-    hpGrowthPct: 1,              // HP tambahan berlipat: × (1 + %/100) per level di atas 1 (2026-12-02: 0 → 1; Lv 15 ×1,15, Lv 30 ×1,33, Lv 50 ×1,63)
+    hpBase: 12, hpPerLevel: 3.5, bossHpMul: 1.5, keyHpMul: 1.3, // Lv 1 = 16, Lv 15 = 65, Lv 30 = 117, Lv 40 = 152, Lv 50 = 187
+    hpGrowthPct: 0,              // HP tambahan berlipat: × (1 + %/100) per level di atas 1 (0 = garis lurus; 1 = Lv 15 ×1,15, Lv 50 ×1,63, ditunda 2026-12-02)
     dmgBase: 2, dmgPerLevel: 0.55, bossDmgMul: 1.4,             // Lv 1 ≈ 3, Lv 15 ≈ 10, Lv 30 ≈ 19, Lv 40 ≈ 24
     dmgGrowthPct: 0,             // damage tambahan berlipat per level (0 = garis lurus)
     minDmgPct: 35,               // damage musuh paling kecil sekian % dari damage sebelum Pertahanan (2026-12-02: Pertahanan tinggi tidak membuat kebal)
