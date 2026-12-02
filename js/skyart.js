@@ -48,6 +48,23 @@ MQ.SkyArt = (() => {
     k2ribu: { // langit tenang: awan & burung saja
       back(H) { clouds(H, H.ST, H.GY - 40, '#e8f4fa', '#f4f4f4', '#c7d3de', 2); birds(H, H.ST + 6, 3); }
     },
+    k2susun: {back(H) { clouds(H, H.ST, H.GY - 44, '#e8f4fa', '#f4f4f4', '#c7d3de', 1); }},
+    k2kurang: {back(H) { clouds(H, H.ST, H.GY - 40, '#c7d3de', '#d8e2ea', '#94b0c2', 4); }},
+    k2ukur: {back(H) { clouds(H, H.ST, H.GY - 40, '#fbe9cc', '#fff3e0', '#f0c8a0', 2); birds(H, H.ST + 8, 3, '#5d3a28'); }},
+    k2waktu: {back(H) { clouds(H, H.ST, H.GY - 40, '#e8f4fa', '#f4f4f4', '#c7d3de', 2); }},
+    k2kali1: {back(H) { clouds(H, H.ST, H.GY - 40, '#e8f4fa', '#f4f4f4', '#c7d3de', 2); birds(H, H.ST + 6, 3); }},
+    k2kali2: {back(H) { // awan gelap + petir sesekali
+      clouds(H, H.ST, H.GY - 44, '#55547a', '#646388', '#3b3a5a', 3);
+      if (H.t % 5 < 0.25) {
+        let x = H.VW * (0.3 + 0.4 * H.hash(Math.floor(H.t / 5))), y = H.ST + 6;
+        while (y < H.GY - 30) { const nx = x + (H.hash(y + x) - 0.5) * 8; for (let i = 0; i < 6; i++) H.R('#fff3b0', Math.round(x + (nx - x) * i / 6), y + i, 1, 1); x = nx; y += 6; }
+      }
+    }},
+    k2bangun: {back(H) { clouds(H, H.ST, H.GY - 40, '#e8f4fa', '#f4f4f4', '#c7d3de', 2); birds(H, H.ST + 6, 3); }},
+    k2pecahan: {back(H) { // bulan separuh (1/2) + bintang
+      stars(H, H.ST, H.GY - 40, 18);
+      const x = H.VW - 24, y = H.ST + 14; H.circle(x, y, 8, '#f4f4f4'); H.R('#29366f', x - 9, y - 9, 9, 19); H.R('#c7d3de', x, y - 8, 1, 17);
+    }},
     padang: {
       back(H) {
         clouds(H, H.ST, H.GY - 36);

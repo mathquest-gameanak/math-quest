@@ -32,6 +32,15 @@ MQ.Backdrops = (() => {
   function num(H, value, x, y, c) {
     [...String(value)].forEach((d, i) => FONT[+d].forEach((row, j) => [...row].forEach((ch, k) => ch === '#' && H.R(c, x + i * 4 + k, y + j, 1, 1))));
   }
+  /** Rumput (warna tema) + jalan batu menuju kota. snow = salju di tepi jalan. */
+  function stoneRoad(H, snow) {
+    for (let sx = 0; sx < H.VW; sx++) {
+      const wx = sx + H.camX, top = H.GY - 7 + Math.round(1.5 * Math.sin(wx / 9));
+      H.R(H.theme.grass[0], sx, top, 1, H.VH - top); H.R(H.theme.grass[1], sx, top, 1, 1);
+    }
+    H.R('#94b0c2', 0, H.GY - 2, H.VW, 10); H.R(snow ? '#f4f4f4' : '#c7d3de', 0, H.GY - 2, H.VW, 1); H.R('#566c86', 0, H.GY + 8, H.VW, 1);
+    H.each(8, 1, (sx, k) => { H.R('#7f97ab', sx, H.GY - 1 + ((k & 1) ? 4 : 0), 1, 4); H.R('#7f97ab', sx - 4, H.GY + 3, 8, 1); }, 10);
+  }
   /** Siluet kota di kejauhan (Kota Seribu): gedung-gedung + Menara Jam Besar. Jarum jam berhenti (cerita Kelas 2). */
   function cityFar(H, wall, top, win, base) {
     H.each(170, 0.12, (sx) => {
@@ -82,15 +91,149 @@ MQ.Backdrops = (() => {
           num(H, v * 100, x + 2, y + 2, '#333c57');
         });
       },
-      floor(H) { // rumput + jalan batu menuju kota
-        for (let sx = 0; sx < H.VW; sx++) {
-          const wx = sx + H.camX, top = H.GY - 7 + Math.round(1.5 * Math.sin(wx / 9));
-          H.R(H.theme.grass[0], sx, top, 1, H.VH - top); H.R(H.theme.grass[1], sx, top, 1, 1);
-        }
-        H.R('#94b0c2', 0, H.GY - 2, H.VW, 10); H.R('#c7d3de', 0, H.GY - 2, H.VW, 1); H.R('#566c86', 0, H.GY + 8, H.VW, 1);
-        H.each(8, 1, (sx, k) => { H.R('#7f97ab', sx, H.GY - 1 + ((k & 1) ? 4 : 0), 1, 4); H.R('#7f97ab', sx - 4, H.GY + 3, 8, 1); }, 10);
+      floor(H) { stoneRoad(H); } // rumput + jalan batu menuju kota
+    },
+
+    /* Penjumlahan Bersusun: hutan teduh, ikat lidi puluhan & lidi satuan di bukit tengah (nilai tempat) */
+    k2susun: {
+      mid(H) {
+        H.each(74, 0.55, (sx, k) => {
+          const tens = 1 + (((k % 3) + 3) % 3), ones = (((k * 7) % 10) + 10) % 10, y = H.midY(sx + H.camX * 0.55) - 10;
+          let x = sx - (tens * 7 + ones * 2) / 2;
+          for (let i = 0; i < tens; i++, x += 7) { H.R(H.K, x - 1, y - 1, 7, 12); H.R('#e8c49a', x, y, 5, 10); for (let j = 1; j < 5; j += 2) H.R('#c9a46a', x + j, y, 1, 10); H.R('#e43b44', x, y + 4, 5, 2); }
+          for (let i = 0; i < ones; i++, x += 2) { H.R(H.K, x, y + 1, 1, 9); H.R('#e8c49a', x, y + 2, 1, 7); }
+        });
+      },
+      front(H) { // daun berguguran pelan
+        for (let i = 0; i < 3; i++) { const x = ((H.hash(i + 9) * 300 + H.t * (4 + i * 2)) % (H.VW + 20)) - 10, y = (H.ST + (H.t * (6 + i * 2) + i * 40) % (H.GY - H.ST)); H.R(['#a7f070', '#ffcd75', '#6cc07a'][i], x, y, 2, 1); H.R('#2f7466', x + 1, y + 1, 1, 1); }
       }
     },
+
+    /* Kurang Bersusun: danau berhujan, tiang dermaga 90, 80, ... 10 (menghitung mundur) */
+    k2kurang: {
+      far(H) {
+        for (let sx = 0; sx < H.VW; sx++) { const wx = sx + H.camX * 0.2, y = Math.round(H.GY - 36 + 4 * Math.sin(wx / 26)); H.R(H.theme.far[0], sx, y, 1, H.VH - y); H.R(H.theme.far[1], sx, y, 1, 1); }
+        H.R('#5b8fb5', 0, H.GY - 30, H.VW, H.VH); H.R('#7fa8c8', 0, H.GY - 30, H.VW, 1);
+        H.each(9, 0.3, (sx, k) => H.R('#8fb8d4', sx, H.GY - 27 + (k % 4) * 3 + (Math.floor(H.t + k) % 2), 3, 1));
+      },
+      noMidHills: true,
+      mid(H) {
+        H.each(52, 0.55, (sx, k) => {
+          const v = 90 - (((k % 9) + 9) % 9) * 10, y = H.GY - 26;
+          H.R(H.K, sx - 1, y, 3, 14); H.R('#8a6a4a', sx, y, 1, 14);
+          H.R(H.K, sx - 6, y - 8, 13, 9); H.R('#e8c49a', sx - 5, y - 7, 11, 7); num(H, v, sx - 3, y - 6, '#5d3a28');
+        });
+        H.R('#8a6a4a', 0, H.GY - 22, H.VW, 2); H.R('#5d3a28', 0, H.GY - 20, H.VW, 1); // papan dermaga
+      },
+      front(H) { // hujan ringan
+        for (let i = 0; i < 26; i++) { const x = (H.hash(i) * H.VW * 1.3 + H.t * 18) % (H.VW + 10) - 5, y = (H.hash(i + 50) * H.VH + H.t * 70) % H.VH; H.R('#c7dbe6', x, y, 1, 3); }
+      }
+    },
+
+    /* Ukur & Data: lembah senja, penggaris raksasa bertanda cm di bukit tengah */
+    k2ukur: {
+      mid(H) {
+        H.each(130, 0.55, (sx) => {
+          const y = H.midY(sx + H.camX * 0.55) - 9, L = 102;
+          H.R(H.K, sx - 1, y - 1, L + 2, 10); H.R('#ffcd75', sx, y, L, 8); H.R('#fff3b0', sx, y, L, 1); H.R('#d4a373', sx, y + 7, L, 1);
+          for (let i = 0; i <= 100; i += 5) H.R('#5d3a28', sx + 1 + i, y, 1, i % 10 ? 2 : 3);
+          for (let n = 0; n <= 9; n++) num(H, n, sx + n * 10, y + 3, '#5d3a28');
+          H.R('#5d3a28', sx + L - 9, y + 3, 1, 1); H.R('#5d3a28', sx + L - 8, y + 4, 3, 1); // "cm" kecil sebagai tanda
+        });
+      }
+    },
+
+    /* Waktu & Uang: pasar kota, Menara Jam dekat, kios berlabel harga */
+    k2waktu: {
+      far(H) {
+        cityFar(H, '#b7c9d8', '#d3e0ea', '#eef4f8', H.GY - 22);
+        for (let sx = 0; sx < H.VW; sx++) { const y = H.GY - 26; H.R(H.theme.far[0], sx, y, 1, H.VH - y); H.R(H.theme.far[1], sx, y, 1, 1); }
+      },
+      noMidHills: true,
+      mid(H) {
+        H.each(60, 0.6, (sx, k) => {
+          const y = H.GY - 30, c = ['#e43b44', '#41a6f6', '#38b764', '#b06fd0'][((k % 4) + 4) % 4], price = [500, 1000, 2000, 5000][((k % 4) + 4) % 4];
+          H.R(H.K, sx - 1, y - 1, 30, 24); H.R('#d4a373', sx, y + 8, 28, 14); H.R('#ab5236', sx, y + 13, 28, 1);
+          for (let i = 0; i < 28; i += 4) { H.R(c, sx + i, y, 2, 7); H.R('#f4f4f4', sx + i + 2, y, 2, 7); }
+          for (let i = 0; i < 4; i++) H.circle(sx + 5 + i * 6, y + 10, 2, ['#ef7d57', '#ffcd75', '#a7f070', '#e43b44'][(i + k) & 3]);
+          const tw = String(price).length * 4 + 1; H.R(H.K, sx + 14 - tw / 2 - 1, y + 15, tw + 2, 7); H.R('#f4f4f4', sx + 14 - tw / 2, y + 16, tw, 5); num(H, price, sx + 14 - tw / 2 + 1, y + 16, '#333c57');
+        });
+      },
+      floor(H) { stoneRoad(H); }
+    },
+
+    /* Perkalian 1: kebun, pot bunga berkelompok sama banyak (kelompok × isi) */
+    k2kali1: {
+      far(H) {
+        for (let sx = 0; sx < H.VW; sx++) { const wx = sx + H.camX * 0.25, y = Math.round(H.GY - 31 + 3 * Math.sin(wx / 25)); H.R(H.theme.far[0], sx, y, 1, H.VH - y); H.R(H.theme.far[1], sx, y, 1, 1); }
+        for (let r = 0; r < 3; r++) H.each(6, 0.25, (sx) => H.R('#8fc878', sx, H.GY - 26 + r * 3, 3, 1));
+      },
+      mid(H) {
+        H.each(80, 0.55, (sx, k) => {
+          const groups = 2 + (((k % 3) + 3) % 3), each = 3, y = H.midY(sx + H.camX * 0.55) - 7;
+          for (let g = 0; g < groups; g++) {
+            const x = sx - groups * 6 + g * 12;
+            H.R(H.K, x - 1, y + 2, 11, 6); H.R('#ab5236', x, y + 3, 9, 4); H.R('#d4a373', x, y + 3, 9, 1);
+            for (let f = 0; f < each; f++) { H.R('#38b764', x + 1 + f * 3, y - 1, 1, 3); H.R(['#e43b44', '#ffcd75', '#f4a3c8'][g % 3], x + f * 3, y - 2, 3, 2); }
+          }
+        });
+      }
+    },
+
+    /* Perkalian 2: lembah petir, kristal tersusun baris × kolom di batu */
+    k2kali2: {
+      far(H) { peaks(H, 0.2, H.GY - 26, '#4a4a6a', '#3b3a5a', false, 38, 30); },
+      mid(H) {
+        H.each(84, 0.55, (sx, k) => {
+          const rows = 2 + (((k % 3) + 3) % 3), cols = 3 + (((k % 2) + 2) % 2), y = H.midY(sx + H.camX * 0.55) - rows * 3 - 4, w = cols * 3 + 3;
+          H.R(H.K, sx - 1, y - 1, w + 2, rows * 3 + 5); H.R('#566c86', sx, y, w, rows * 3 + 3); H.R('#6f87a0', sx, y, w, 1);
+          for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) H.R(Math.floor(H.t * 2 + r + c) % 7 ? '#ffcd75' : '#fff3b0', sx + 2 + c * 3, y + 2 + r * 3, 2, 2);
+        });
+      },
+      front(H) {
+        for (let i = 0; i < 16; i++) { const x = (H.hash(i) * H.VW * 1.3 + H.t * 22) % (H.VW + 10) - 5, y = (H.hash(i + 50) * H.VH + H.t * 80) % H.VH; H.R('#9a9ac0', x, y, 1, 3); }
+      }
+    },
+
+    /* Bangun: bukit pastel, gunung segitiga, kubus/balok/limas raksasa */
+    k2bangun: {
+      far(H) { peaks(H, 0.18, H.GY - 26, '#b8c8e0', '#a0b4d0', false, 42, 28); },
+      mid(H) {
+        H.each(70, 0.55, (sx, k) => {
+          const kind = ((k % 3) + 3) % 3, y = H.midY(sx + H.camX * 0.55), c = ['#ffcd75', '#73eff7', '#f4a3c8'][kind], d = ['#ef7d57', '#41a6f6', '#b06fd0'][kind];
+          if (kind === 2) { for (let i = 0; i < 9; i++) { H.R(H.K, sx - i - 1, y - 9 + i, i * 2 + 3, 1); H.R(i < 1 ? H.K : c, sx - i, y - 9 + i, i + 1, 1); H.R(d, sx + 1, y - 9 + i, i, 1); } return; } // limas
+          const w = kind === 0 ? 8 : 14, h = 8;
+          H.R(H.K, sx - 1, y - h - 4, w + 6, h + 5); H.R(c, sx, y - h, w, h); H.R(d, sx + w, y - h - 2, 3, h + 1); // depan & samping
+          for (let i = 0; i < 3; i++) H.R('#f4f4f4', sx + 1 + i, y - h - 3 + i, w, 1); // atas
+        });
+      }
+    },
+
+    /* Bilangan 10.000 & Pecahan: kota malam bersalju, papan kue terbagi, bulan separuh */
+    k2pecahan: {
+      far(H) {
+        cityFar(H, '#29366f', '#3b5dc9', '#ffcd75', H.GY - 27);
+        for (let sx = 0; sx < H.VW; sx++) { const wx = sx + H.camX * 0.25, y = Math.round(H.GY - 30 + 3 * Math.sin(wx / 23)); H.R('#c7d3de', sx, y, 1, H.VH - y); H.R('#f4f4f4', sx, y, 1, 1); }
+      },
+      mid(H) {
+        H.each(78, 0.55, (sx, k) => {
+          const parts = [2, 4, 3, 8][((k % 4) + 4) % 4], y = H.midY(sx + H.camX * 0.55) - 14, cx = sx + 6, cy = y + 6;
+          H.R(H.K, sx + 5, y + 10, 2, 10); H.R('#8a6a4a', sx + 5, y + 11, 1, 9);
+          H.circle(cx, cy, 7, H.K); H.circle(cx, cy, 6, '#ffcd75');
+          for (let yy = -5; yy <= 5; yy++) for (let xx = -5; xx <= 5; xx++) { // satu bagian berwarna
+            if (xx * xx + yy * yy > 30) continue;
+            const a = (Math.atan2(yy, xx) + Math.PI * 2) % (Math.PI * 2);
+            if (a < Math.PI * 2 / parts) H.R('#e43b44', cx + xx, cy + yy, 1, 1);
+          }
+          for (let p = 0; p < parts; p++) { const a = p * Math.PI * 2 / parts; for (let r = 0; r <= 6; r++) H.R('#5d3a28', Math.round(cx + Math.cos(a) * r), Math.round(cy + Math.sin(a) * r), 1, 1); }
+        });
+      },
+      floor(H) { stoneRoad(H, true); },
+      front(H) { // salju turun
+        for (let i = 0; i < 22; i++) { const x = (H.hash(i) * H.VW * 1.2 + Math.sin(H.t + i) * 4 + H.t * 4) % (H.VW + 10) - 5, y = (H.hash(i + 30) * H.VH + H.t * (10 + (i % 4) * 3)) % H.VH; H.R('#f4f4f4', x, y, i % 3 ? 1 : 2, i % 3 ? 1 : 2); }
+      }
+    },
+
 
     /* Desa (cutscene) siang & malam */
     desa: {mid: H => houses(H, false)},

@@ -480,5 +480,9 @@ Baca file ini + `GDD.md` di awal setiap sesi kerja. Perbarui setelah setiap taha
 - `docs/RESEP-KELAS.md`: urutan tahap membuat kelas/peta/dungeon/monster/perlengkapan/cerita/latar, file per tahap, aturan gaya, cara uji, dan bagian kode yang masih khusus Kelas 2. Dirujuk dari CLAUDE.md.
 - Latar pertarungan **Padang Seribu** (`k2ribu`, contoh gaya baru: palet tenang, dekorasi sedikit): siluet Kota Seribu + Menara Jam Besar berjarum berhenti (`cityFar`), tugu batu 100–1.000 di bukit tengah (angka 3×5 `num`), jalan batu, langit awan & burung. Adegan cerita Padang Seribu memakai latar ini (`BGMAP.seribu`). SW `mq-v86`.
 
+### 2026-12-02 — Latar 8 peta Kelas 2
+- Gaya sama dengan Padang Seribu (palet tenang, dekorasi sedikit, benda pengajar jauh di belakang tokoh). Bersusun: hutan teduh + ikat lidi puluhan & lidi satuan. Kurang Bersusun: danau berhujan + tiang dermaga 90…10. Ukur & Data: lembah senja + penggaris raksasa cm. Waktu & Uang: pasar + Menara Jam dekat + kios berlabel harga 500–5000. Perkalian 1: kebun + pot bunga berkelompok sama banyak. Perkalian 2: lembah petir (kilat sesekali, hujan) + kristal baris × kolom. Bangun: bukit pastel + kubus, balok, limas. Pecahan: kota malam bersalju + papan kue 1/2, 1/4, 1/3, 1/8 + bulan separuh.
+- Helper baru di backgrounds.js: `stoneRoad` (jalan batu), `cityFar` (kota & Menara Jam), `num` (angka 3×5). Adegan cerita 9 peta memakai latar petanya (`BGMAP`, cadangan `story.js BG`). SW `mq-v87`.
+
 ## Catatan dari anak (isi setelah anak bermain)
 - 2026-11-24: terasa kurang menantang → ditambah HP & serangan musuh berwaktu.

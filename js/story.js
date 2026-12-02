@@ -164,68 +164,68 @@ MQ.Story = (() => {
       {actors: {rajaRobot: null, robo: 60, shard: 78}, fx: 'sparkle', who: 'robo', text: 'Angka 1 kembali ke Jam Besar! Tinggal 8 lagi. Bip!'}
     ],
     'k2susun-intro': [
-      {bg: 'hutan', actors: {hero: 30, robo: 55}, who: 'robo', text: 'Siput-siput di hutan ini tersesat. Mereka lupa cara menyusun angka.'},
+      {bg: 'k2susun', actors: {hero: 30, robo: 55}, who: 'robo', text: 'Siput-siput di hutan ini tersesat. Mereka lupa cara menyusun angka.'},
       {actors: {siputHijau: 80}, who: 'kiki', text: 'Susun satuan di bawah satuan, puluhan di bawah puluhan. Jangan lupa menyimpan!'}
     ],
     'k2susun-shard': [
-      {bg: 'hutan', actors: {hero: 30, rajaSiput: 72}, who: 'rajaSiput', text: 'Pelan-pelan tapi pasti... kamu menang. Ambil angka 2.'},
+      {bg: 'k2susun', actors: {hero: 30, rajaSiput: 72}, who: 'rajaSiput', text: 'Pelan-pelan tapi pasti... kamu menang. Ambil angka 2.'},
       {actors: {rajaSiput: null, robo: 60, shard: 78}, fx: 'sparkle', who: 'robo', text: 'Angka 2 kembali! Jarum jamnya mulai bergerak sedikit!'}
     ],
     'k2kurang-intro': [
-      {bg: 'danau', actors: {hero: 30, kiki: 55}, who: 'kiki', text: 'Brr, hujan terus di danau ini! Awan-awan jadi nakal.'},
+      {bg: 'k2kurang', actors: {hero: 30, kiki: 55}, who: 'kiki', text: 'Brr, hujan terus di danau ini! Awan-awan jadi nakal.'},
       {actors: {awanHujan: 80}, who: 'robo', text: 'Kalau angka atas lebih kecil, pinjam dulu dari puluhan. Bip!'}
     ],
     'k2kurang-shard': [
-      {bg: 'danau', actors: {hero: 30, rajaAwan: 72}, who: 'rajaAwan', text: 'Huuu... hujanku berhenti. Ini angka 3.'},
+      {bg: 'k2kurang', actors: {hero: 30, rajaAwan: 72}, who: 'rajaAwan', text: 'Huuu... hujanku berhenti. Ini angka 3.'},
       {actors: {rajaAwan: null, robo: 60, shard: 78}, fx: 'sparkle', who: 'robo', text: 'Angka 3! Lihat, matahari muncul lagi!'}
     ],
     'k2ukur-intro': [
-      {bg: 'lembah', actors: {hero: 30, robo: 55}, who: 'robo', text: 'Di Lembah Ukur, robot meteran mengukur sembarangan.'},
+      {bg: 'k2ukur', actors: {hero: 30, robo: 55}, who: 'robo', text: 'Di Lembah Ukur, robot meteran mengukur sembarangan.'},
       {actors: {rajaJamurKayu: 80}, who: 'kiki', text: 'Eh, itu Raja Jamur Kayu! Penyihir membawanya ke sini juga.'},
       {who: 'kiki', text: 'Ingat: 1 meter sama dengan 100 sentimeter. Ukur dengan teliti!'}
     ],
     'k2ukur-shard': [
-      {bg: 'lembah', actors: {hero: 30, rajaJamurKayu: 72}, who: 'rajaJamurKayu', text: 'Krek... Kamu masih jago mengukur. Ambil angka 4.'},
+      {bg: 'k2ukur', actors: {hero: 30, rajaJamurKayu: 72}, who: 'rajaJamurKayu', text: 'Krek... Kamu masih jago mengukur. Ambil angka 4.'},
       {actors: {rajaJamurKayu: null, robo: 60, shard: 78}, fx: 'sparkle', who: 'robo', text: 'Angka 4 kembali! Kita sudah hampir setengah jalan!'}
     ],
     'k2waktu-intro': [
-      {bg: 'menara', actors: {hero: 30, robo: 55}, who: 'robo', text: 'Pasar kota jadi kacau. Tidak ada yang tahu jam berapa sekarang!'},
+      {bg: 'k2waktu', actors: {hero: 30, robo: 55}, who: 'robo', text: 'Pasar kota jadi kacau. Tidak ada yang tahu jam berapa sekarang!'},
       {actors: {robotJam: 80}, who: 'kiki', text: 'Jarum pendek menunjuk jam, jarum panjang menunjuk menit. Ayo bantu!'}
     ],
     'k2waktu-shard': [
-      {bg: 'menara', actors: {hero: 30, rajaMalam: 72}, who: 'rajaMalam', text: 'Hmm, kamu tepat waktu sekali. Ini angka 5.'},
+      {bg: 'k2waktu', actors: {hero: 30, rajaMalam: 72}, who: 'rajaMalam', text: 'Hmm, kamu tepat waktu sekali. Ini angka 5.'},
       {actors: {rajaMalam: null, robo: 60, shard: 78}, fx: 'sparkle', who: 'robo', text: 'Angka 5! Jam Besar berdetak sebentar. Tik... tok...'}
     ],
     'k2kali1-intro': [
-      {bg: 'padang', actors: {hero: 30, kiki: 55}, who: 'kiki', text: 'Di sini kita belajar perkalian. Perkalian itu penjumlahan berulang!'},
+      {bg: 'k2kali1', actors: {hero: 30, kiki: 55}, who: 'kiki', text: 'Di sini kita belajar perkalian. Perkalian itu penjumlahan berulang!'},
       {actors: {siputKali: 80}, who: 'robo', text: '3 kali 4 artinya 3 kelompok, isinya masing-masing 4. Bip!'}
     ],
     'k2kali1-shard': [
-      {bg: 'padang', actors: {hero: 30, rajaRobotEmas: 72}, fx: 'shake', who: 'rajaRobotEmas', text: 'Mesinku kalah cepat dari perkalianmu! Ambil angka 6.'},
+      {bg: 'k2kali1', actors: {hero: 30, rajaRobotEmas: 72}, fx: 'shake', who: 'rajaRobotEmas', text: 'Mesinku kalah cepat dari perkalianmu! Ambil angka 6.'},
       {actors: {rajaRobotEmas: null, robo: 60, shard: 78}, fx: 'sparkle', who: 'robo', text: 'Angka 6 kembali! Kamu hebat, {nama}!'}
     ],
     'k2kali2-intro': [
-      {bg: 'gua', actors: {hero: 30, robo: 55}, fx: 'flash', who: 'robo', text: 'Awas, petir! Awan petir menyambar di mana-mana.'},
+      {bg: 'k2kali2', actors: {hero: 30, robo: 55}, fx: 'flash', who: 'robo', text: 'Awas, petir! Awan petir menyambar di mana-mana.'},
       {actors: {awanPetir: 80}, who: 'kiki', text: 'Sekarang perkalian 6, 7, 8, dan 9. Kalau lupa, lihat polanya, ya!'}
     ],
     'k2kali2-shard': [
-      {bg: 'gua', actors: {hero: 30, rajaPetir: 72}, fx: 'flash', who: 'rajaPetir', text: 'Duaar! Kamu lebih cepat dari petir. Ini angka 7.'},
+      {bg: 'k2kali2', actors: {hero: 30, rajaPetir: 72}, fx: 'flash', who: 'rajaPetir', text: 'Duaar! Kamu lebih cepat dari petir. Ini angka 7.'},
       {actors: {rajaPetir: null, robo: 60, shard: 78}, fx: 'sparkle', who: 'robo', text: 'Angka 7! Tinggal dua lagi!'}
     ],
     'k2bangun-intro': [
-      {bg: 'bukit', actors: {hero: 30, kiki: 55}, who: 'kiki', text: 'Bukit ini penuh bangun: segitiga, persegi, kubus, dan balok.'},
+      {bg: 'k2bangun', actors: {hero: 30, kiki: 55}, who: 'kiki', text: 'Bukit ini penuh bangun: segitiga, persegi, kubus, dan balok.'},
       {actors: {rajaBatu: 80}, fx: 'shake', who: 'kiki', text: 'Raja Batu! Kamu juga ikut Penyihir? Hitung sisi dan sudutnya!'}
     ],
     'k2bangun-shard': [
-      {bg: 'bukit', actors: {hero: 30, rajaBatu: 72}, fx: 'shake', who: 'rajaBatu', text: 'Dug... dug... Kamu kenal semua bangun. Ambil angka 8.'},
+      {bg: 'k2bangun', actors: {hero: 30, rajaBatu: 72}, fx: 'shake', who: 'rajaBatu', text: 'Dug... dug... Kamu kenal semua bangun. Ambil angka 8.'},
       {actors: {rajaBatu: null, robo: 60, shard: 78}, fx: 'sparkle', who: 'robo', text: 'Angka 8 kembali! Tinggal satu angka lagi!'}
     ],
     'k2pecahan-intro': [
-      {bg: 'malam', actors: {hero: 30, robo: 55}, who: 'robo', text: 'Ini tempat terakhir. Angkanya sampai sepuluh ribu!'},
+      {bg: 'k2pecahan', actors: {hero: 30, robo: 55}, who: 'robo', text: 'Ini tempat terakhir. Angkanya sampai sepuluh ribu!'},
       {actors: {rajaTinta: 80}, who: 'kiki', text: 'Raja Tinta membagi kue sembarangan. Bagian yang sama besar itu namanya pecahan!'}
     ],
     'k2pecahan-shard': [
-      {bg: 'malam', actors: {hero: 30, rajaTinta: 72}, who: 'rajaTinta', text: 'Baiklah, baiklah. Ini angka 9, yang terakhir.'},
+      {bg: 'k2pecahan', actors: {hero: 30, rajaTinta: 72}, who: 'rajaTinta', text: 'Baiklah, baiklah. Ini angka 9, yang terakhir.'},
       {actors: {rajaTinta: null, robo: 55, shard: 75}, fx: 'sparkle', who: 'robo', text: 'Kesembilan angka sudah kembali! Bip-bip-bip!'},
       {actors: {penyihir: 80, shard: null}, fx: 'flash', music: 'csVillain', who: 'penyihir', text: 'Grr! Lagi-lagi kamu! Tapi Jam Besar belum menyala!'},
       {who: 'penyihir', text: 'Datanglah ke Istana Ujian. Raja Naga sudah memakai baju besi!'},
@@ -314,6 +314,8 @@ MQ.Story = (() => {
     perpus: {sky: ['#5d275d', '#b13e53', '#ab5236'], ground: '#ab5236', deco: 'shelves', stars: true},
     seribu: {sky: ['#41a6f6', '#73eff7', '#a6f4f9'], ground: '#38b764', deco: 'flowers'}
   };
+  // Kelas 2: cadangan latar sederhana (bila mesin latar pertarungan tidak ada) = latar Kelas 1 yang mirip
+  BG.k2susun = BG.hutan; BG.k2kurang = BG.danau; BG.k2ukur = BG.lembah; BG.k2waktu = BG.desa; BG.k2kali1 = BG.padang; BG.k2kali2 = BG.gua; BG.k2bangun = BG.bukit; BG.k2pecahan = BG.malam;
   function drawBg(canvas, kind) {
     // Kanvas tegak (160×230) agar pas di layar HP; pemandangan digambar di 96 baris bawah (OFF = geser ke bawah)
     const W = 160, H = 230, OFF = H - 96, SC = 4, b = BG[kind] || BG.desa;

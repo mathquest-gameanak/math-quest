@@ -49,7 +49,23 @@ MQ.Scene = (() => {
   /* Kelas 2 (2026-12-02): palet lebih tenang, pohon lebih jarang. Lapisan gambar di backgrounds.js & skyart.js (id yang sama). */
   Object.assign(THEMES, {
     k2ribu: T({sky: ['#5ab4e6', '#6cc0ea', '#80cbee', '#97d7f1', '#b2e3f4'], far: ['#8fcfa8', '#b4e3c4'], mid: ['#5cb87a', '#86d48f'],
-               tree: ['#2e7d6b', '#4caf6e', '#5d4128'], trees: 0.3, grass: ['#4caf6e', '#8ed67a'], deco: 'flowers', sign: '#c7d3de'})
+               tree: ['#2e7d6b', '#4caf6e', '#5d4128'], trees: 0.3, grass: ['#4caf6e', '#8ed67a'], deco: 'flowers', sign: '#c7d3de'}),
+    k2susun: T({sky: ['#4ea8c8', '#5fb4cc', '#74c0d0', '#8dcdd4', '#a9dad8'], far: ['#3f8f7f', '#5aa58e'], mid: ['#2f7466', '#3f8f7f'],
+                tree: ['#1f5a50', '#2f7466', '#5d4128'], trees: 0.8, grass: ['#3f8f6a', '#6cc07a'], path: ['#c9a46a', '#e0c08a', '#8a6a3a'], deco: 'mushrooms', sign: '#e0c08a'}),
+    k2kurang: T({sky: ['#7d9bb5', '#8aa8c0', '#98b5ca', '#a8c2d4', '#bacfde'], sun: null, clouds: false, far: ['#6f8fa8', '#8aa8c0'], mid: ['#4f8a8a', '#6fa8a0'],
+                 tree: null, grass: ['#4f8a6a', '#7fb08a'], path: ['#94b0c2', '#c7d3de', '#566c86'], deco: 'reeds', sign: '#e8c49a'}),
+    k2ukur: T({sky: ['#f0b878', '#f4c48a', '#f7d09e', '#f9ddb6', '#fbe9cc'], sun: '#fff3b0', far: ['#d09a6a', '#e0b080'], mid: ['#b8784a', '#d09a6a'],
+               tree: ['#7a4a2a', '#b8784a', '#5d3a28'], treeShape: 'cliff', trees: 0.35, grass: ['#8fbf6a', '#b4d98a'], deco: 'logs', sign: '#ffcd75'}),
+    k2waktu: T({sky: ['#7ab8e0', '#8cc4e4', '#a2d0e8', '#bcdcec', '#d6e8ee'], far: ['#b8a07a', '#d0b890'], mid: ['#c9a46a', '#e0c08a'],
+                tree: null, grass: ['#b89a6a', '#d4b88a'], path: ['#94b0c2', '#c7d3de', '#566c86'], deco: 'rocks', sign: '#ffcd75'}),
+    k2kali1: T({sky: ['#5ab4e6', '#6cc0ea', '#80cbee', '#97d7f1', '#b2e3f4'], far: ['#a7d98a', '#c6e8a8'], mid: ['#6cc070', '#94d88a'],
+                tree: ['#2e7d6b', '#4caf6e', '#5d4128'], trees: 0.25, grass: ['#4caf6e', '#8ed67a'], deco: 'flowers', sign: '#e8c49a'}),
+    k2kali2: T({sky: ['#3b3a5a', '#47466a', '#55547a', '#646388', '#747396'], sun: null, clouds: false, far: ['#4a4a6a', '#5d5d80'], mid: ['#3f4f6a', '#566c86'],
+                tree: ['#333c57', '#566c86', '#1a1c2c'], treeShape: 'rock', trees: 0.45, grass: ['#4f6f6a', '#6f8f8a'], path: ['#566c86', '#94b0c2', '#333c57'], deco: 'crystals', sign: '#94b0c2'}),
+    k2bangun: T({sky: ['#6ab8e8', '#7cc2ea', '#92cdee', '#a9d9f1', '#c2e5f4'], far: ['#b8c8e0', '#c8d8ec'], mid: ['#8fbf6a', '#a7d98a'],
+                 tree: null, grass: ['#7fb85a', '#a7d98a'], deco: 'rocks', sign: '#ffcd75'}),
+    k2pecahan: T({sky: ['#1a1c2c', '#222a44', '#29366f', '#333c57', '#3b4a73'], sun: null, clouds: false, stars: true, far: ['#29366f', '#3b5dc9'], mid: ['#c7d3de', '#f4f4f4'],
+                  tree: ['#1a4c4f', '#257179', '#5d4128'], trees: 0.3, grass: ['#e3eef4', '#f4f4f4'], path: ['#94b0c2', '#c7d3de', '#566c86'], deco: 'rocks', sign: '#c7d3de'})
   });
   // Dungeon Kelas 2 memakai suasana dungeon Kelas 1 yang mirip
   Object.assign(THEMES, {k2pabrik: THEMES.guaPola, k2menaraJam: THEMES.perpustakaan, k2guaPetir: THEMES.guaPola, k2istanaSalju: THEMES.kapalKaram});
