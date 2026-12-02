@@ -1,6 +1,6 @@
 # Math Quest — Ringkasan Proyek (untuk memulai sesi baru)
 
-_Terakhir diperbarui: 2026-12-02 · versi `mq-v89`_
+_Terakhir diperbarui: 2026-12-02 · versi `mq-v90`_
 
 ## Inti
 Game RPG matematika pixel art 2D (PWA, Bahasa Indonesia) untuk anak SD, dimulai dari **Kelas 1**. Dibuat ayah untuk anaknya, kelak **dijual**.
@@ -30,7 +30,7 @@ Game RPG matematika pixel art 2D (PWA, Bahasa Indonesia) untuk anak SD, dimulai 
    - Pantau anak (Lv 47) dengan aturan baru; HP musuh berlipat (`hpGrowthPct`) masih cadangan bila Legenda tetap terlalu mudah.
    - Cerita Kelas 2 **sudah dibuat** (2026-12-02, "Jam Besar Kota Seribu", tokoh baru Robo, 32 adegan). Latar cutscene masih memakai latar Kelas 1.
    - Bug dilaporkan: tombol jawaban kiri atas sempat tidak bisa ditekan di pertarungan Perpustakaan Tua (iPad), belum bisa diulang.
-   - **Latar pertarungan khusus 9 peta Kelas 2 sudah** (2026-12-02, gaya baru: palet tenang + benda pengajar di latar). Latar 4 dungeon Kelas 2 juga sudah. Belum: musik per suasana Kelas 2.
+   - **Latar pertarungan khusus 9 peta Kelas 2 sudah** (2026-12-02, gaya baru: palet tenang + benda pengajar di latar). Latar 4 dungeon Kelas 2 dan 6 lagu suasana Kelas 2 juga sudah. Kelas 2 lengkap; tinggal dipantau saat anak bermain.
    - Teks HP/damage ratusan (GDD §14 "angka antar kelas") belum dipakai; putuskan perlu atau tidak.
    - Merapikan gaya visual (palet, dekorasi, UI minimal) sambil jalan; Desa yang bisa dijelajahi sesudahnya.
 2. **Persiapan jual:** versi gratis (2 area) + kode lisensi tanpa server, nama game final (sementara "Math Quest"), beberapa profil anak dalam satu HP, bahan iklan (rekaman layar).

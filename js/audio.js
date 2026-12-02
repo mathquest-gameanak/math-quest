@@ -198,7 +198,44 @@ MQ.Audio = (() => {
             'A4 . . . C5 . . . A#4 . . . D5 . . . C5 . . . E5 . . . F5 . . . . . . . ',
       bass: 'F2 . . . C3 . . . C3 . . . G2 . . . F2 . . . A2 . . . A#2 . . . C3 . . . ' +
             'F2 . . . C3 . . . A#2 . . . F2 . . . C3 . . . G2 . . . F2 . . . . . . . ',
-      drum: ''}
+      drum: ''},
+    /* ===== Kelas 2 (2026-12-02): suasana per peta/dungeon (data.js "music") ===== */
+    k2kota: {bpm: 136, // Kota Seribu: ramai & ceria, D mayor
+      lead: 'D5 F#5 A5 . F#5 . D5 . E5 G5 B5 . A5 . F#5 . G5 . E5 . C#5 . E5 . D5 . . . A4 . . . ' +
+            'D5 F#5 A5 . B5 . A5 . G5 . F#5 . E5 . D5 . E5 F#5 G5 . A5 . C#5 . D5 . . . - . - . ',
+      bass: 'D3 . A3 . D3 . A3 . G2 . D3 . G2 . D3 . E3 . B3 . A2 . E3 . D3 . A3 . A2 . C#3 . ' +
+            'D3 . A3 . G2 . D3 . E3 . B3 . A2 . E3 . G2 . D3 . A2 . E3 . D3 . A3 . D3 . - . ',
+      drum: 'k h s h k k s h'},
+    k2alam: {bpm: 116, // alam tenang, G mayor
+      lead: 'B4 . D5 . G5 . . . F#5 . E5 . D5 . . . C5 . E5 . A5 . . . G5 . F#5 . G5 . . . ' +
+            'B4 . D5 . G5 . A5 . B5 . . . A5 . G5 . E5 . . . F#5 . A5 . D5 . . . . . - . ',
+      bass: 'G2 . . . D3 . . . E3 . . . B2 . . . C3 . . . A2 . . . D3 . . . G2 . . . ' +
+            'G2 . . . D3 . . . E3 . . . C3 . . . A2 . . . D3 . . . D3 . . . D2 . . . ',
+      drum: 'k - h - s - h -'},
+    k2hujan: {bpm: 104, // hujan lembut, A minor
+      lead: 'A4 . C5 . E5 . . . D5 . C5 . B4 . . . C5 . A4 . G4 . . . A4 . . . - . - . ' +
+            'E5 . G5 . A5 . . . G5 . E5 . D5 . . . E5 . C5 . B4 . G#4 . A4 . . . - . - . ',
+      bass: 'A2 . E3 . A2 . E3 . G2 . D3 . G2 . D3 . F2 . C3 . F2 . C3 . E2 . B2 . E2 . B2 . ' +
+            'C3 . G3 . C3 . G3 . G2 . D3 . G2 . D3 . F2 . C3 . E2 . B2 . A2 . E3 . A2 . - . ',
+      drum: 'k - h h - - h -'},
+    k2petir: {bpm: 144, // badai menegangkan, D minor
+      lead: 'D5 . D5 F5 . D5 A5 . G5 . F5 . E5 . C5 . D5 . D5 F5 . D5 A#5 . A5 . G5 . F5 . E5 . ' +
+            'F5 . A5 . D6 . C6 . A#5 . A5 . G5 . A5 . F5 . E5 . D5 . C#5 . D5 . . . - . - . ',
+      bass: 'D2 D2 D3 D2 D2 D2 D3 D2 A#1 A#1 A#2 A#1 C2 C2 C3 C2 D2 D2 D3 D2 D2 D2 D3 D2 A#1 A#1 A#2 A#1 A1 A1 A2 A1 ' +
+            'F2 F2 F3 F2 C2 C2 C3 C2 A#1 A#1 A#2 A#1 A1 A1 A2 A1 D2 D2 D3 D2 D2 D2 D3 D2 A1 A1 A2 A1 D2 . . . ',
+      drum: 'k h s h k k s h'},
+    k2salju: {bpm: 100, // malam bersalju berkilau, E minor
+      lead: 'B5 . . . E6 . . . D6 . B5 . G5 . . . A5 . . . B5 . G5 . E5 . . . . . . . ' +
+            'G5 . . . B5 . . . A5 . F#5 . D5 . . . E5 . G5 . F#5 . D#5 . E5 . . . . . . . ',
+      bass: 'E2 . . . B2 . . . C3 . . . G2 . . . A2 . . . E2 . . . B2 . . . E2 . . . ' +
+            'C3 . . . G2 . . . D3 . . . A2 . . . A2 . . . B2 . . . E2 . . . . . . . ',
+      drum: 'k - - - h - - -'},
+    k2mesin: {bpm: 120, // mesin & tik-tok jam: not putus-putus, C mayor
+      lead: 'C5 - E5 - G5 - E5 - C5 - E5 - G5 - C6 - B5 - G5 - D5 - G5 - B5 - D6 - C6 . - . ' +
+            'A4 - C5 - F5 - A5 - G5 - E5 - C5 - E5 - F5 - D5 - B4 - D5 - C5 . . . - . - . ',
+      bass: 'C3 - G2 - C3 - G2 - C3 - G2 - C3 - G2 - G2 - D3 - G2 - D3 - G2 - D3 - C3 - G2 - ' +
+            'F2 - C3 - F2 - C3 - C3 - G2 - C3 - G2 - G2 - D3 - G2 - B2 - C3 - G2 - C3 - - - ',
+      drum: 'k h s h'}
   };
 
   const SEMI = {C: 0, 'C#': 1, D: 2, 'D#': 3, E: 4, F: 5, 'F#': 6, G: 7, 'G#': 8, A: 9, 'A#': 10, B: 11};

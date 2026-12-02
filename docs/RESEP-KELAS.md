@@ -19,7 +19,7 @@ Tahap 0 (rancangan) sebaiknya selesai & disetujui dulu, supaya tahap berikutnya 
 | 6. Perlengkapan | Bahan monster, bahan dungeon, Toko, Pandai Besi, fashion, ikon | `data.js items/shop/smith`, `itemart.js`, `hero.js COSTUMES` |
 | 7. Ujian | Istana/Kastil Ujian kelas itu | `data.js` (field `exam: true`) |
 | 8. Cerita | Intro & hadiah tiap peta, dungeon, ujian, ending | `story.js`, `battle.js endScene`, `cutscene.js` |
-| 9. Latar & musik | Latar pertarungan tiap peta, latar cutscene | `backgrounds.js`, `scene.js`, `cutscene.js BGMAP`, `audio.js` |
+| 9. Latar & musik | Latar pertarungan tiap peta, latar cutscene, lagu suasana | `backgrounds.js`, `scene.js`, `skyart.js`, `cutscene.js BGMAP`, `audio.js SONGS`, `data.js music` |
 | 10. Seimbangkan | Uji angka dengan simpanan tiruan | `balance.js`, 🧪 Atur Angka |
 
 ## Aturan & gaya per tahap
@@ -67,6 +67,11 @@ Tahap 0 (rancangan) sebaiknya selesai & disetujui dulu, supaya tahap berikutnya 
 - Satu latar = 4 tempat dengan id peta yang sama: palet `scene.js THEMES`, lapisan `backgrounds.js`, langit `skyart.js`, nama latar cerita `cutscene.js BGMAP`.
 - Dungeon (ruang dalam): `far` = dinding (isi penuh), `noMidHills: true`, `floor` = `flatFloor(...)`, langit-langit di `skyart.js over`. Contoh: `k2pabrik` (ban berjalan kotak ratusan, `gear`), `k2menaraJam` (jam raksasa, bandul), `k2guaPetir`, `k2istanaSalju`.
 - Contoh gaya: `k2ribu` (Padang Seribu): kota & Menara Jam jauh (`cityFar`), tugu 100–1.000 di bukit tengah (`num` = angka 3×5), jalan batu, langit awan + burung saja. Benda yang mengajarkan materi diletakkan **jauh di belakang** tokoh, jangan di garis tanah.
+
+**Musik**
+- Lagu = deretan not 1/8 di `audio.js SONGS` (`lead` & `bass` harus sama panjang, mis. 64 langkah; `.` tahan, `-` diam; hanya tanda #, tanpa b). Karya orisinal, 5–6 lagu per kelas cukup (dikelompokkan per suasana).
+- Pasang lewat `music: '<idLagu>'` di data peta/dungeon; bos & ujian tetap lagu `boss` / `exam`. Contoh Kelas 2: `k2kota`, `k2alam`, `k2hujan`, `k2petir`, `k2salju`, `k2mesin`.
+- Cek: panjang lead = bass, semua not terbaca, lalu putar tiap lagu di browser tanpa error.
 
 ## Setiap kali selesai satu tahap
 1. Naikkan `VERSION` di `sw.js` (+ file JS/CSS baru di `FILES`).

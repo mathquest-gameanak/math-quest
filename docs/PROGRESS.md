@@ -492,5 +492,9 @@ Baca file ini + `GDD.md` di awal setiap sesi kerja. Perbarui setelah setiap taha
 - Pabrik Angka: dinding pabrik, jendela menyala, pipa, roda gigi berputar (`gear`), ban berjalan membawa kotak 100–900. Menara Jam: dinding bata, jam raksasa (angka 12/3/6/9, jarum bergerak), roda gigi, bandul berayun, lantai kayu. Gua Petir: gua gelap, urat kristal berkedip, kristal tersusun baris × kolom, langit-langit + kilat sesekali (`skyart over`). Istana Salju: dinding balok es, jendela es terbagi 2/4 bagian (satu bagian berwarna), tiang es, lantai es mengilap, salju turun.
 - Tema dungeon Kelas 2 tidak lagi meminjam tema Kelas 1 (`scene.js THEMES`). Adegan cerita dungeon Kelas 2 memakai latar dungeonnya (`BGMAP`). SW `mq-v89`.
 
+### 2026-12-02 — Musik suasana Kelas 2
+- 6 lagu chiptune orisinal di `audio.js SONGS`: `k2kota` (ramai, D mayor; Padang Seribu, Waktu & Uang), `k2alam` (tenang, G mayor; Bersusun, Ukur, Perkalian 1, Bangun), `k2hujan` (lembut, A minor; Kurang Bersusun), `k2petir` (badai, D minor; Perkalian 2, Gua Petir), `k2salju` (malam berkilau, E minor; Pecahan, Istana Salju), `k2mesin` (tik-tok putus-putus; Pabrik Angka, Menara Jam).
+- `data.js` peta/dungeon Kelas 2 punya `music`; `battle.js` memakai `B.field.music` (bos & ujian tetap `boss` / `exam`; Kelas 1 tidak berubah). Diuji: semua lagu 64 langkah, not valid, diputar tanpa error. SW `mq-v90`.
+
 ## Catatan dari anak (isi setelah anak bermain)
 - 2026-11-24: terasa kurang menantang → ditambah HP & serangan musuh berwaktu.

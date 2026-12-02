@@ -158,7 +158,8 @@ MQ.Battle = (() => {
   function soundKind(M = B) { const m = Data.monsters[M.monId]; return style(M).power >= 1.4 && m.sprite !== 'dragon' ? 'rock' : m.sprite; }
   /** Musik sesuai situasi: ujian, bos, dungeon, atau area biasa. */
   function battleMusic() {
-    Audio.music.play(B.mode === 'exam' ? 'exam' : B.isBoss ? 'boss' : B.mode === 'dungeon' ? 'dungeon' : 'field');
+    // lagu suasana tempat (data.js "music", Kelas 2+); tanpa itu: lagu umum area / dungeon
+    Audio.music.play(B.mode === 'exam' ? 'exam' : B.isBoss ? 'boss' : B.field.music || (B.mode === 'dungeon' ? 'dungeon' : 'field'));
   }
   /** Waktu musuh berjalan hanya saat anak sedang menjawab. */
   const timerActive = () => els['scr-battle'].classList.contains('on') && els.overlay.hidden && !B.locked &&
