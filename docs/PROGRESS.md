@@ -552,5 +552,8 @@ Baca file ini + `GDD.md` di awal setiap sesi kerja. Perbarui setelah setiap taha
 - Kartu Menara di Dungeon memakai gaya kartu dungeon: `DungeonArt.outside('menara')` (menara batu malam, jendela berkedip, obor, bos mengintip, pahlawan di depan).
 - Layar Menara: peta menara (`tower.js` drawMap/mapHtml) hanya potongan 15 tingkat (1 blok di bawah tingkat mulai, 2 blok di atas), puncak tertutup awan "Tingkat N–1000…", bawah "▼ tingkat 1–x". Tingkat selesai ✔, pahlawan di tingkat mulai, 👑 + level di tiap bos, gambar bos berikutnya. Suasana per 100 tingkat (berulang): Menara Batu, Di Atas Awan, Langit Senja, Luar Angkasa. Diuji 375×812 di tingkat 51, 96 (pergantian zona), 306. SW `mq-v102`.
 
+### 2026-12-05 — Menara: ikon Kristal & Hadiah
+- Panel Kristal & "hadiah berikutnya" di bawah peta → dua ikon di atas peta: 💎 (angka Kristal, berkedip bila ada) membuka jendela status menara (+Serangan/+HP/+Pertahanan, Atur ulang); 🎁 membuka daftar semua 10 hadiah menara (kostum bergambar, ✔ / kemajuan rekor). Jendela `#towerModal` (gaya `.bookModal`). Rekor pindah ke baris zona. SW `mq-v103`.
+
 ## Catatan dari anak (isi setelah anak bermain)
 - 2026-11-24: terasa kurang menantang → ditambah HP & serangan musuh berwaktu.

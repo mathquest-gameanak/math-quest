@@ -1305,4 +1305,20 @@ svg.frac { width: 150px; height: auto; }
 .tmHero { position: absolute; left: 50%; transform: translateX(-80%); image-rendering: pixelated; }
 .tmBossImg { position: absolute; left: 56%; image-rendering: pixelated; }
 .tGoNote { display: block; text-align: center; font-size: 14px; color: #c7d3de; margin-top: -4px; }
+/* Menara: ikon Kristal & Hadiah di atas peta, jendela pop-up (2026-12-05) */
+.tmBar { align-items: center; }
+.tmZone { display: flex; flex-direction: column; }
+.tmZone small { font-size: 12px; color: #c7d3de; font-weight: 700; }
+.tmBtns { display: flex; gap: 6px; }
+.tIconBtn { position: relative; width: 48px; height: 44px; font-size: 24px; line-height: 1; background: #29366f; border: 3px solid var(--hitam); box-shadow: 0 3px 0 var(--hitam); }
+.tIconBtn b { position: absolute; right: -6px; top: -8px; min-width: 20px; padding: 1px 4px; font-size: 12px; background: #e43b44; color: #fff; border: 2px solid var(--hitam); border-radius: 10px; }
+.tIconBtn.glow { animation: tGlow 1.2s steps(2) infinite; }
+@keyframes tGlow { 50% { background: #3b5dc9; } }
+.tModal .tmH { font-size: 18px; color: var(--kuning); margin-bottom: 2px; }
+.tReset { display: block; margin: 8px 0 0 auto; }
+.tRew { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-top: 2px solid #0003; }
+.tRew.got { opacity: .7; }
+.tRewIcon { font-size: 24px; width: 30px; text-align: center; }
+.tRewImg { width: 28px; height: 28px; image-rendering: pixelated; vertical-align: middle; margin-right: 4px; }
+.tRewSt { font-style: normal; font-weight: 900; font-size: 13px; color: #a7f070; white-space: nowrap; }
 

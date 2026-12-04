@@ -92,7 +92,10 @@ MQ.Tower = (() => {
   }
   function mapHtml() {
     const {t, cur, lo, hi} = view(), z = zoneOf(cur), zs = Math.floor((cur - 1) / 100) * 100 + 1;
-    let h = `<div class="tmBar"><span>${z.icon} ${z.name} · ${zs}–${Math.min(zs + 99, T.floors)}</span><span>🏆 Rekor ${t.best}</span></div>` +
+    // ikon di atas peta: 💎 Kristal (jendela status) & 🎁 Hadiah (daftar hadiah menara)
+    let h = `<div class="tmBar"><span class="tmZone">${z.icon} ${z.name}<small>Tingkat ${zs}–${Math.min(zs + 99, T.floors)} · 🏆 Rekor ${t.best}</small></span>` +
+      `<span class="tmBtns"><button class="tIconBtn${t.cry ? ' glow' : ''}" id="tCryBtn" aria-label="Kristal Menara">💎<b>${t.cry}</b></button>` +
+      `<button class="tIconBtn" id="tRewBtn" aria-label="Hadiah menara">🎁</button></span></div>` +
       `<div class="panel tMap" style="aspect-ratio:${MW} / ${MH}"><canvas id="towerMap"></canvas>`;
     if (hi < T.floors) h += `<span class="tmTop">☁️ Tingkat ${hi + 1}–${T.floors} tertutup awan…</span>`;
     for (let f = lo; f <= hi; f++) {
@@ -135,37 +138,58 @@ MQ.Tower = (() => {
     }
     const done = t.at > T.floors, b = base(), add = buff(t);
     const bossF = Math.ceil(t.at / T.block) * T.block;
-    const next = towerMedals().find(m => !S.medals[m.id]);
-    const stats = STATS.map(([id, icon, name]) =>
-      `<div class="tStat"><span class="tIcon">${icon}</span><div class="tInfo"><b>${name}</b><small>${b[id]} <em>+${add[id]}</em> = ${b[id] + add[id]}</small></div>` +
-      `<button class="sBtn small tAdd" data-up="${id}"${t.cry ? '' : ' disabled'}>+${T.crystal[id]}<small>1 💎</small></button></div>`).join('');
     $('towerBody').innerHTML = mapHtml() +
       `<button class="dGo${done ? ' off' : ''}" id="towerGo">${done ? '🏆 Menara sudah ditaklukkan!' : `⚔️ Naik dari tingkat ${t.at}`}</button>` +
-      (done ? '' : `<small class="tGoNote">Musuh Lv ${lvAt(t.at)} · 👑 Bos di tingkat ${bossF}</small>`) +
-      `<div class="panel box towerCry"><div class="tCryHead"><b>💎 Kristal Menara: ${t.cry}</b>` +
-        `<button class="sBtn small" id="towerReset"${t.atk + t.hp + t.def ? '' : ' disabled'}>↺ Atur ulang</button></div>` +
-        `<small class="tNote">Status tambahan hanya berlaku di menara. Dapat 1 Kristal setiap mengalahkan bos & 1 Kristal setiap hari.</small>${stats}</div>` +
-      (next ? `<div class="panel box tNext"><span>${next.icon}</span><small>Hadiah berikutnya di <b>tingkat ${next.target}</b>: ` +
-        `${next.reward.costume ? 'Kostum ' + MQ.Hero.COSTUMES[next.reward.costume].name : next.reward.coins + ' koin'}</small></div>` : '');
+      (done ? '' : `<small class="tGoNote">Musuh Lv ${lvAt(t.at)} · 👑 Bos di tingkat ${bossF}</small>`);
     drawMap($('towerMap'), performance.now() / 1000);
+    if (!$('towerModal').hidden) (modal === 'cry' ? cryHtml : rewHtml)(); // jendela yang terbuka ikut diperbarui
   }
   UI.renderers.tower = render;
 
+  /* ===== Jendela pop-up: 💎 Kristal (status menara) & 🎁 Hadiah ===== */
+  let modal = '';
+  function cryHtml() {
+    const t = data(), b = base(), add = buff(t);
+    const stats = STATS.map(([id, icon, name]) =>
+      `<div class="tStat"><span class="tIcon">${icon}</span><div class="tInfo"><b>${name}</b><small>${b[id]} <em>+${add[id]}</em> = ${b[id] + add[id]}</small></div>` +
+      `<button class="sBtn small tAdd" data-up="${id}"${t.cry ? '' : ' disabled'}>+${T.crystal[id]}<small>1 💎</small></button></div>`).join('');
+    $('towerModalBody').innerHTML = `<h3 class="tmH">💎 Kristal Menara: ${t.cry}</h3>` +
+      `<small class="tNote">Status tambahan hanya berlaku di menara. Dapat 1 Kristal setiap mengalahkan bos & 1 Kristal setiap hari.</small>${stats}` +
+      `<button class="sBtn small tReset" id="towerReset"${t.atk + t.hp + t.def ? '' : ' disabled'}>↺ Atur ulang</button>`;
+  }
+  function rewHtml() {
+    const best = bestAll();
+    $('towerModalBody').innerHTML = `<h3 class="tmH">🎁 Hadiah Menara</h3><small class="tNote">Medali & hadiah dari rekor tingkat tertinggimu (${best}).</small>` +
+      towerMedals().map(m => {
+        const got = S.medals[m.id], r = m.reward;
+        const prize = r.costume ? `<img class="tRewImg" alt="" src="${MQ.Hero.url(Object.assign({}, S.hero, {costume: r.costume}), S.equip, 'happy')}">Kostum ${MQ.Hero.COSTUMES[r.costume].name}` : `🪙 ${r.coins} koin`;
+        return `<div class="tRew${got ? ' got' : ''}"><span class="tRewIcon">${m.icon}</span><div class="tInfo"><b>Tingkat ${m.target} · ${m.name}</b><small>${prize}</small></div>` +
+          `<em class="tRewSt">${got ? '✔' : `${Math.min(best, m.target)}/${m.target}`}</em></div>`;
+      }).join('');
+  }
+  function openModal(kind) { modal = kind; (kind === 'cry' ? cryHtml : rewHtml)(); $('towerModal').hidden = false; $('towerModalBody').scrollTop = 0; MQ.Audio.sfx.click(); }
+
   $('towerBody').addEventListener('click', e => {
+    const t = data();
+    if (e.target.closest('#tCryBtn')) return openModal('cry');
+    if (e.target.closest('#tRewBtn')) return openModal('rew');
+    if (e.target.closest('#towerGo') && isOpen() && t.at <= T.floors) MQ.Battle.start(place());
+  });
+  $('towerModal').addEventListener('click', e => {
     const t = data(), up = e.target.closest('[data-up]');
+    if (e.target.id === 'towerModal' || e.target.closest('#towerModalClose')) { MQ.Audio.sfx.back(); $('towerModal').hidden = true; return render(); }
     if (up && t.cry > 0) { t.cry--; t[up.dataset.up]++; State.save(); MQ.Audio.sfx.equip(); return render(); }
     if (e.target.closest('#towerReset')) {
       return UI.overlay({icon: '↺', title: 'Atur ulang status menara?', text: 'Semua Kristal yang sudah dipakai kembali, lalu bisa dibagi lagi.',
         btn: 'Atur ulang', cb: () => { t.cry += t.atk + t.hp + t.def; t.atk = t.hp = t.def = 0; State.save(); MQ.Audio.sfx.toggle(); render(); }, btn2: 'Batal'});
     }
-    if (e.target.closest('#towerGo') && isOpen() && t.at <= T.floors) MQ.Battle.start(place());
   });
   $('towerInfo').addEventListener('click', () => {
     MQ.Audio.sfx.click();
     UI.overlay({icon: '🗼', title: 'Menara Tanpa Akhir', text: `${T.floors} tingkat dengan soal campuran kelasmu. Setiap ${T.block} tingkat ada bos, lalu musuh naik ${T.lvPerBlock} level. ` +
       'Di menara tidak ada XP. Kalahkan bos untuk 💎 Kristal Menara, lalu tambah Serangan, HP, atau Pertahanan khusus di menara. Kalau HP habis, main lagi dari tingkat sesudah bos terakhir.'});
   });
-  $('towerBack').addEventListener('click', () => UI.show('dungeon'));
+  $('towerBack').addEventListener('click', () => { $('towerModal').hidden = true; UI.show('dungeon'); });
 
   return {data, isOpen, lvAt, coinsAt, buff, bestAll, place, floorDone, bossDone};
 })();
