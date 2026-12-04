@@ -72,7 +72,11 @@ MQ.Balance = {
     critMulMax: 2.5,
     potionLimit: 5,              // Ramuan Penyembuh paling banyak 5× per pertarungan (satu jalan area / dungeon / ujian)             // damage kritikal paling tinggi ×2,5 (walau equipment menambah lebih)
     comboLabel: 3,               // kombo beruntun mulai ditampilkan dengan 🔥 (hanya hiasan & misi)
-    healOnKillPct: 20            // HP pulih (%) setiap mengalahkan monster (bukan di dungeon)
+    healOnKillPct: 20,           // HP pulih (%) setiap mengalahkan monster (bukan di dungeon)
+    /* Ujian Pahlawan/Legenda (2026-12-05): naga selalu ≈ level anak + 4, dan ujian WAJIB 12 soal (tidak bisa menang lebih cepat),
+       jadi dulu kalah setelah ±5 serangan. Sekarang satu serangan naga paling besar sekian % HP maksimal (setelah Pertahanan):
+       Pahlawan 7% ≈ 14 serangan, Legenda 9% ≈ 11 serangan. Naikkan angkanya bila ujian terlalu mudah. */
+    examHitPct: {1: 7, 2: 9}
   },
   /* Tingkat dungeon ⭐/⭐⭐/⭐⭐⭐ dan Mode Pahlawan (petualangan utama setelah lulus ujian):
      lvAdd = level monster ditambah (HP, damage & XP ikut naik), hpMul / dmgMul = pengali HP & damage musuh,

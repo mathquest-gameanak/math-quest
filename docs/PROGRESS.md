@@ -567,5 +567,9 @@ Baca file ini + `GDD.md` di awal setiap sesi kerja. Perbarui setelah setiap taha
 ### 2026-12-05 — Latar pertarungan di dalam menara
 - Latar baru `dalamMenara0–3` (backgrounds.js `towerInside`, tema di scene.js), dipilih menurut zona tingkat mulai: dinding bata, jendela melengkung memperlihatkan langit luar (malam berbintang & bulan / langit biru berawan / senja & matahari / angkasa & planet), bendera, pilar batu ber-obor, lantai batu + karpet, debu/bintang melayang. Dulu memakai latar luar `kastil`. SW `mq-v106`.
 
+### 2026-12-05 — Ujian Pahlawan/Legenda lebih adil
+- Masalah (orang tua mencoba Ujian Legenda Kelas 1): naga ujian selalu ≈ level anak + 4 (lvFloor), ujian wajib 12 soal → kalah setelah ±5 serangan (HP 240, Pertahanan 29, damage ±51).
+- `balance.combat.examHitPct {1: 7, 2: 9}`: satu serangan naga di ujian Pahlawan/Legenda paling besar 7% / 9% HP maksimal (±14 / ±11 serangan). Diuji: Ujian Legenda Kelas 1, HP 240 → 22 per serangan. SW `mq-v107`.
+
 ## Catatan dari anak (isi setelah anak bermain)
 - 2026-11-24: terasa kurang menantang → ditambah HP & serangan musuh berwaktu.

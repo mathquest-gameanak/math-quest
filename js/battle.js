@@ -141,7 +141,9 @@ MQ.Battle = (() => {
   function enemyDamage(M = B) {
     const power = style(M).power * (M.isMini && !Data.monsters[M.monId].power ? 1.2 : 1); // mini bos sedikit lebih kuat
     const soft = 1 / Math.pow(qTime(), BAL.think.soft); // soal panjang: serangan musuh lebih lemah (bukan lebih lambat)
-    return MQ.Calc.hitDmg(Math.round(MQ.Calc.monsterDmg(M.mLv, power, M.isBoss) * (mods().dmgMul || 1) * soft), State.def());
+    const dmg = MQ.Calc.hitDmg(Math.round(MQ.Calc.monsterDmg(M.mLv, power, M.isBoss) * (mods().dmgMul || 1) * soft), State.def());
+    const cap = B.mode === 'exam' && (BAL.combat.examHitPct || {})[B.story]; // ujian 12 soal: serangan naga dibatasi % HP maksimal
+    return cap ? Math.min(dmg, Math.max(1, Math.ceil(State.maxHp() * cap / 100))) : dmg;
   }
   /** Level monster yang akan muncul (lihat rumus di balance.js):
       area  → titik 1 = level awal area, titik 4 = level akhir, bos = level akhir + bonus
