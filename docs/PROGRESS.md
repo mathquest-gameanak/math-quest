@@ -509,5 +509,9 @@ Baca file ini + `GDD.md` di awal setiap sesi kerja. Perbarui setelah setiap taha
 - Tas, Toko, Pandai Besi: kategori pindah ke kolom kiri (`.catLayout` + `.filterBar.side`, ikon di atas nama). Tas: tombol urut tetap di atas (kanan), kolom ikon menyesuaikan lebar (`auto-fill` min 46 px: HP 5 kolom, iPad ±8), ikon lebih kecil. Toko: ikon 40 px, kartu lebih rapat (juga Pandai Besi; bingkai kartu 8 px di skin).
 - Pandai Besi: tulisan "Kumpulkan bahan dari monster…" / keterangan Tingkatkan → tombol **i** di sebelah judul (`#smithInfo`). SW `mq-v92`.
 
-## Catatan dari anak (isi setelah anak bermain)
+### 2026-12-04 — Musik MP3 pertama (Ninja Adventure, CC0)
+- Lisensi dicek di sumber asli (pixel-boy.itch.io/ninja-adventure-asset-pack): CC0, boleh untuk game komersial, atribusi tidak wajib.
+- 4 lagu di `audio/musik/` (mono 64 kbps, total 2,8 MB): `desa` (Village → layar Desa), `boss` (Fight → semua boss), `cerita` (Story → cutscene tenang `csCalm`), `ending` (Credit Theme → adegan `ending*`).
+- `audio.js`: tabel `MP3` menimpa id lagu; diputar berulang lewat `musicBus` (volume musik tetap berlaku, masuk perlahan 0,6 dtk). Belum termuat/gagal → chiptune (`alt`). Kandidat lain: `docs/musik-kandidat.md`. SW `mq-v94`.
+ (isi setelah anak bermain)
 - 2026-11-24: terasa kurang menantang → ditambah HP & serangan musuh berwaktu.

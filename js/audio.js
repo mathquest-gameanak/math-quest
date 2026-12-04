@@ -1,6 +1,6 @@
 /* Math Quest — semua suara dibuat dari kode (Web Audio API), tanpa file suara.
    - MQ.Audio.sfx.*  : efek suara pendek
-   - MQ.Audio.music  : musik latar chiptune (lead kotak, bass segitiga, drum dari derau)
+   - MQ.Audio.music  : musik latar chiptune (lead kotak, bass segitiga, drum dari derau) + beberapa MP3 CC0 (lihat MP3)
    - MQ.Audio.speak  : membacakan soal (suara bawaan HP)
    Volume musik & efek terpisah (setVolumes), diatur di layar Orang Tua / tombol 🎵. */
 'use strict';
@@ -257,10 +257,35 @@ MQ.Audio = (() => {
     parsed[id] = {bpm: s.bpm, lead: lead.notes, bass: bass.notes, steps: lead.steps, drum: s.drum.trim().split(/\s+/).filter(Boolean)};
   }
 
+  /* ===== Musik MP3 (2026-12-04): Ninja Adventure oleh Pixel-Boy & AAA, CC0 (pixel-boy.itch.io/ninja-adventure-asset-pack).
+     File di audio/musik/ (mono 64 kbps). Belum termuat/gagal → lagu chiptune "alt" (atau id yang sama). */
+  const MP3 = {desa: {file: 'desa', alt: 'home'}, boss: {file: 'boss'}, csCalm: {file: 'cerita'}, ending: {file: 'ending', alt: 'csWin'}};
+  const MP3_GAIN = 0.9; // keras rata-rata MP3 (≈ -17 dB) setara chiptune
+  const mp3Buf = {}, mp3Load = {};
+  let src = null, chip = null;
+  function loadMp3(id) {
+    if (!ac || mp3Load[id]) return mp3Load[id];
+    return (mp3Load[id] = fetch(`audio/musik/${MP3[id].file}.mp3`).then(r => (r.ok ? r.arrayBuffer() : Promise.reject()))
+      .then(b => new Promise((ok, no) => ac.decodeAudioData(b, ok, no)))
+      .then(buf => (mp3Buf[id] = buf)).catch(() => { delete mp3Load[id]; return null; }));
+  }
+  function startMp3(id) {
+    try {
+      const g = ac.createGain(); g.gain.setValueAtTime(0, ac.currentTime); g.gain.linearRampToValueAtTime(MP3_GAIN, ac.currentTime + 0.6);
+      src = ac.createBufferSource(); src.buffer = mp3Buf[id]; src.loop = true;
+      src.connect(g); g.connect(musicBus); src.start();
+    } catch (e) { src = null; startChip(MP3[id].alt || id); }
+  }
+  function startChip(id) {
+    if (!parsed[id]) return;
+    chip = id; step = 0; nextT = ac.currentTime + 0.08;
+    timer = setInterval(schedule, 40);
+  }
+
   let wanted = null, current = null, timer = null, nextT = 0, step = 0;
   /** Jadwalkan not yang akan berbunyi sebentar lagi (cara standar agar tempo stabil). */
   function schedule() {
-    const song = parsed[current], st = 60 / song.bpm / 2; // durasi 1 langkah (not 1/8)
+    const song = parsed[chip], st = 60 / song.bpm / 2; // durasi 1 langkah (not 1/8)
     while (nextT < ac.currentTime + 0.15) {
       const delay = nextT - ac.currentTime;
       song.lead.filter(n => n.pos === step).forEach(n => tone(n.freq, n.len * st * 0.95, 'square', delay, 0.06, 0, musicBus));
@@ -280,11 +305,15 @@ MQ.Audio = (() => {
     play(id) {
       wanted = id;
       if (!ac || current === id) return;
-      this.stop(); wanted = id;
-      current = id; step = 0; nextT = ac.currentTime + 0.08;
-      timer = setInterval(schedule, 40);
+      this.stop(); wanted = id; current = id;
+      if (!MP3[id]) return startChip(id);
+      if (mp3Buf[id]) return startMp3(id);
+      loadMp3(id).then(buf => { if (current !== id) return; if (buf) startMp3(id); else startChip(MP3[id].alt || id); });
     },
-    stop() { clearInterval(timer); timer = null; current = null; },
+    stop() {
+      clearInterval(timer); timer = null; current = null; chip = null;
+      if (src) { try { src.stop(); } catch (e) { /* sudah berhenti */ } src = null; }
+    },
     get current() { return current; }
   };
 

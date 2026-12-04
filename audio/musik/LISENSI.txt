@@ -1,0 +1,9 @@
+Musik: Ninja Adventure Asset Pack oleh Pixel-Boy & AAA
+https://pixel-boy.itch.io/ninja-adventure-asset-pack
+Lisensi: CC0 (Creative Commons Zero), dicek 2026-12-04.
+
+desa.mp3   = 36 - Village
+boss.mp3   = 34 - Fight
+cerita.mp3 = 6 - Story
+ending.mp3 = 15 - Credit Theme
+(diubah ke mono 64 kbps)

@@ -37,7 +37,8 @@ MQ.Cutscene = (() => {
 
   /** Musik bawaan adegan sesuai suasananya; langkah cerita dengan "music" menggantinya di tengah adegan (story.js). */
   function sceneMusic(id) {
-    if (/-(shard|key|end)$/.test(id) || /^ending/.test(id)) return 'csWin';   // menang, kepingan, harta
+    if (/^ending/.test(id)) return 'ending';                                    // tamat kelas: MP3 Credit Theme
+    if (/-(shard|key|end)$/.test(id)) return 'csWin';   // menang, kepingan, harta
     if (/^(guaPola|kapalKaram|perpustakaan|k2pabrik|k2menaraJam|k2guaPetir|k2istanaSalju)-intro$/.test(id)) return 'dungeon'; // dungeon: misterius
     if (id === 'kastil-intro' || id === 'k2kastil-intro') return 'csVillain';
     return 'csCalm';                                                            // pembuka area, prolog
@@ -175,7 +176,7 @@ MQ.Cutscene = (() => {
     const cb = onDone; onDone = null;
     // kembalikan musik layar di belakang adegan (pertarungan mengatur musiknya sendiri)
     const scr = document.querySelector('.screen.on');
-    if (scr && scr.id !== 'scr-battle') Audio.music.play(scr.id === 'scr-map' ? 'map' : 'home');
+    if (scr && scr.id !== 'scr-battle') Audio.music.play(scr.id === 'scr-map' ? 'map' : scr.id === 'scr-desa' ? 'desa' : 'home');
     if (cb) cb();
   }
 
