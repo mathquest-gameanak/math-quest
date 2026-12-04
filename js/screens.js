@@ -35,6 +35,7 @@ MQ.UI = (() => {
     const n = MQ.Quests.claimable();
     $('questBadge').hidden = !n; $('questBadge').textContent = n;
     $('charBadge').hidden = !S.points; $('charBadge').textContent = S.points;
+    if (MQ.Tower) { $('homeTower').hidden = !MQ.Tower.isOpen(); $('towerBadge').hidden = !MQ.Tower.dailyReady(); } // 🗼 Kristal harian belum diambil
   }
 
   /** Gambar ikon item sebagai <img> (data dari data.js). */

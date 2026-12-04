@@ -247,6 +247,16 @@ MQ.Story = (() => {
     ],
 
     /* ===== Dungeon Kelas 2 ===== */
+    // 🗼 Menara Tanpa Akhir (2026-12-05): diputar sekali saat pertama kali naik menara
+    'menara-intro': [
+      {bg: 'kastil', actors: {hero: 25, kiki: 45}, who: 'kiki', text: 'Kuk-kuk! Lihat menara itu, {nama}! Tingginya sampai menembus awan!'},
+      {actors: {penyihir: 75}, fx: 'flash', music: 'csVillain', who: 'penyihir', text: 'Hihihi! Itu Menara Tanpa Akhir buatanku. Puncaknya TIDAK ADA!'},
+      {who: 'penyihir', text: 'Makin tinggi, monsternya makin kuat dan soalnya makin sulit. Kamu pasti menyerah!'},
+      {fx: 'shake', who: 'hero', text: 'Aku tidak takut! Aku akan naik setinggi-tingginya!'},
+      {actors: {penyihir: null}, fx: 'sparkle', music: 'map', who: 'kiki', text: 'Setiap mengalahkan bos, kita dapat Kristal Menara. Kristal membuatmu lebih kuat di dalam menara.'},
+      {who: 'kiki', text: 'Di menara tidak ada XP. Yang penting teliti menjawab. Ayo naik!'}
+    ],
+
     'k2pabrik-intro': [
       {bg: 'k2pabrik', actors: {hero: 25, kiki: 45, robo: 75}, music: 'csSad', who: 'robo', text: 'Teman-temanku tersangkut di mesin Pabrik Angka!'},
       {who: 'robo', text: 'Mesinnya hanya mau berhenti kalau angkanya disusun dengan benar.'},

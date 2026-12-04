@@ -162,6 +162,7 @@ MQ.Balance = {
     hpMul: 1, dmgMul: 1,                 // pengali musuh menara (untuk menyetel bila terlalu sulit/mudah)
     // Koin menara (2026-12-05: tanpa bahan & Mahkota; koin naik tiap blok). Monster: acak coins + coinsPerBlock × blok; bos: coinsBoss + bossPerBlock × blok.
     // Contoh: tingkat 1–5 = 2–4 / bos 15; tingkat 50 = 6–8 / bos 33; tingkat 100 = 11–13 / bos 53.
+    hardEvery: 50, hardMax: 4, hardWeight: 0.5, // soal makin sulit: tahap +1 tiap 50 tingkat; materi area akhir & soal pikir makin sering (tower.js spec)
     coins: [2, 4], coinsPerBlock: 0.5, coinsBoss: 15, bossPerBlock: 2
   },
   rewards: {

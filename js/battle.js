@@ -400,7 +400,7 @@ MQ.Battle = (() => {
     if (B.mode === 'exam') q = B.exam.qs[B.exam.i];
     else {
       // menara: materi gabungan = spec area acak dari kelas itu
-      const spec = B.field.specs ? B.field.specs[rand(0, B.field.specs.length - 1)] : B.field.spec || Questions.specForLevel(S.level, S.mode);
+      const spec = B.mode === 'tower' ? MQ.Tower.spec(floor()) : B.field.spec || Questions.specForLevel(S.level, S.mode); // menara: makin tinggi makin sulit
       const key = x => x.text + '|' + x.ans + '|' + (x.view || '');
       let tries = 0;
       do { q = Questions.make(spec); } while (B.q && key(q) === key(B.q) && ++tries < 5); // hindari soal kembar

@@ -31,6 +31,24 @@ MQ.Tower = (() => {
     return {id: 'menara' + K(), tower: true, scene: 'kastil', name: `🗼 Menara Kelas ${K()}`, music: 'tower', pace: T.pace,
             mobs, bosses, specs: fs.map(f => f.spec), from: data().at};
   }
+  /* Soal makin sulit (2026-12-05): tiap hardEvery tingkat naik 1 tahap (maks hardMax). Jenis soal dipilih berbobot:
+     (1 + urutan area 0..1) ^ tahap × (1 + hardWeight × tahap × (pengali waktu jenis − 1)) → materi area akhir
+     (perkalian, bangun, pecahan…) & soal pikir makin sering. Kelas 2 tahap 0 → 4: area akhir 30% → 59%, area awal 30% → 9%.
+     Kelas 1: soal tambah/kurang/isi/banding/urutan max 10 → 20 mulai tahap 1 (tetap materi Kelas 1). */
+  const hardAt = f => Math.min(T.hardMax, Math.floor((f - 1) / T.hardEvery));
+  const HARD_NAME = ['Biasa', 'Lebih sulit', 'Sulit', 'Sangat sulit', 'Super sulit'];
+  const BIG20 = ['tambah', 'kurang', 'isi', 'banding', 'urutan'];
+  function spec(f) {
+    const st = hardAt(f), TT = MQ.Balance.think.time, pairs = [];
+    const fs = Data.fields.filter(x => x.spec && !x.exam && x.id !== 'arena');
+    fs.forEach((x, i) => x.spec.kinds.forEach(k => pairs.push([x.spec, k, fs.length > 1 ? i / (fs.length - 1) : 0])));
+    const w = pairs.map(([, k, a]) => Math.pow(1 + a, st) * (1 + T.hardWeight * st * Math.max(0, (TT[k] || 1) - 1)));
+    let r = Math.random() * w.reduce((a, b) => a + b, 0), i = 0;
+    while (r >= w[i] && i < w.length - 1) r -= w[i++];
+    const [sp, k] = pairs[i], out = Object.assign({}, sp, {kinds: [k]});
+    if (st >= 1 && sp.max === 10 && BIG20.includes(k)) out.max = 20;
+    return out;
+  }
   /** Koin dari monster di tingkat f (bos: lebih banyak). Tanpa bahan di menara. */
   const coinsAt = (f, boss) => { const b = Math.floor((f - 1) / T.block);
     return Math.round(boss ? T.coinsBoss + T.bossPerBlock * b : MQ.rand(T.coins[0], T.coins[1]) + T.coinsPerBlock * b); };
@@ -140,7 +158,7 @@ MQ.Tower = (() => {
     const bossF = Math.ceil(t.at / T.block) * T.block;
     $('towerBody').innerHTML = mapHtml() +
       `<button class="dGo${done ? ' off' : ''}" id="towerGo">${done ? '🏆 Menara sudah ditaklukkan!' : `⚔️ Naik dari tingkat ${t.at}`}</button>` +
-      (done ? '' : `<small class="tGoNote">Musuh Lv ${lvAt(t.at)} · 👑 Bos di tingkat ${bossF}</small>`);
+      (done ? '' : `<small class="tGoNote">Musuh Lv ${lvAt(t.at)} · 👑 Bos di tingkat ${bossF} · 📘 Soal: ${HARD_NAME[hardAt(t.at)]}</small>`);
     drawMap($('towerMap'), performance.now() / 1000);
     if (!$('towerModal').hidden) (modal === 'cry' ? cryHtml : rewHtml)(); // jendela yang terbuka ikut diperbarui
   }
@@ -173,7 +191,7 @@ MQ.Tower = (() => {
     const t = data();
     if (e.target.closest('#tCryBtn')) return openModal('cry');
     if (e.target.closest('#tRewBtn')) return openModal('rew');
-    if (e.target.closest('#towerGo') && isOpen() && t.at <= T.floors) MQ.Battle.start(place());
+    if (e.target.closest('#towerGo') && isOpen() && t.at <= T.floors) MQ.Cutscene.playOnce('menara-intro', () => MQ.Battle.start(place())); // cerita pembuka sekali
   });
   $('towerModal').addEventListener('click', e => {
     const t = data(), up = e.target.closest('[data-up]');
@@ -192,5 +210,7 @@ MQ.Tower = (() => {
   });
   $('towerBack').addEventListener('click', () => { $('towerModal').hidden = true; UI.show('dungeon'); });
 
-  return {data, isOpen, lvAt, coinsAt, buff, bestAll, place, floorDone, bossDone};
+  /** Kristal harian belum diambil hari ini (tanda di Beranda & kartu Dungeon). */
+  const dailyReady = () => isOpen() && data().day !== State.today();
+  return {spec, hardAt, dailyReady, data, isOpen, lvAt, coinsAt, buff, bestAll, place, floorDone, bossDone};
 })();
