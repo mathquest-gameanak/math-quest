@@ -315,5 +315,19 @@ MQ.UI = (() => {
     });
   }
 
-  return {show, setReturn, overlay, quiz, fillXp, init, itemImg, itemDetail, renderers, filterBar};
+  /** Jawaban berupa kata (.ans.word): kecilkan huruf sampai tiap kata muat utuh di tombol (tombol HP sempit). */
+  function fitWords(box) {
+    requestAnimationFrame(() => {
+      const bs = [...box.querySelectorAll('.ans.word')];
+      let min = 99;
+      bs.forEach(b => {
+        b.style.fontSize = '';
+        let px = parseFloat(getComputedStyle(b).fontSize);
+        while (px > 11 && (b.scrollWidth > b.clientWidth + 1 || b.scrollHeight > b.clientHeight + 1)) b.style.fontSize = (px -= 1) + 'px';
+        min = Math.min(min, px);
+      });
+      bs.forEach(b => { b.style.fontSize = min + 'px'; }); // semua tombol kata sama besar
+    });
+  }
+  return {fitWords, show, setReturn, overlay, quiz, fillXp, init, itemImg, itemDetail, renderers, filterBar};
 })();

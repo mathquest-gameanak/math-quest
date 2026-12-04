@@ -533,5 +533,12 @@ Baca file ini + `GDD.md` di awal setiap sesi kerja. Perbarui setelah setiap taha
 - Bug: di HP lama hanya "terkena" yang berubah. Penyebab: pilihan Coba Suara lama tersimpan di localStorage (`mathQuest.sfxPick`) dan mengalahkan bawaan baru. Perbaikan sekali jalan (`mathQuest.sfxPickV` = 2): simpanan untuk benar, salah, serang, kritikal & terkena dihapus; efek lain tetap.
 - Layar Kelas (`learn`): lagu Sunny (Ninja Adventure, CC0), ceria & semangat; cadangan chiptune `home`. SW `mq-v98`.
 
+### 2026-12-05 — Jingle Ninja, musik Kelas 2, judul layar ikut, teks tidak keluar kotak
+- Bawaan baru: monster kalah `njBonus`, naik level `ninjaLevelUp1`, medali `ninjaSuccess3`, peti `ninjaSecret1`. Migrasi sekali `sfxPickV=3` menghapus pilihan tersimpan untuk 4 efek itu (pilihan lain tetap). Coba Suara: +4 pilihan Ninja untuk monster kalah (Bonus, Spirit, Fx, Magic1; dari 3D Valley, paket Ninja CC0, dikeraskan).
+- Medan Kelas 2 (k2kota/alam/hujan/petir/salju) → `battle.mp3` seperti Kelas 1; Pabrik Angka (k2mesin) → `dgMenara.mp3`. Chiptune k2* tetap cadangan. Simpanan MP3 kini per file (satu lagu tidak dimuat dua kali).
+- Semua `header.topbar` layar menempel di atas saat menggulir (`position: sticky`); kolom kategori Tas/Toko/Pandai Besi menempel di bawahnya.
+- Peta: tombol Kelas & Pahlawan boleh 2 baris, huruf 12 px → tidak keluar judul di HP 375 px.
+- Jawaban kata (≥7 huruf, mis. "Persegi panjang") → kelas `.word` + `MQ.UI.fitWords`: huruf dikecilkan sampai tiap kata muat utuh, semua tombol sama besar (pertarungan, Kelas, Kiki). SW `mq-v99`.
+
 ## Catatan dari anak (isi setelah anak bermain)
 - 2026-11-24: terasa kurang menantang → ditambah HP & serangan musuh berwaktu.

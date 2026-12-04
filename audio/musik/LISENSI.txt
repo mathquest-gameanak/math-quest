@@ -27,3 +27,4 @@ dgSalju.mp3 = Icy Realm (Seven and Eight)  https://opengameart.org/content/icy-r
 
 Efek suara audio/pilihan/nj*.mp3 = Ninja Adventure Sound Effects (Pixel-Boy & AAA), CC0, sepaket dengan musik di atas (dikeraskan).
 kelas.mp3 = 31 - Sunny (Ninja Adventure)
+njBonus/njSpirit/njFx/njMagic1 (audio/pilihan) = Ninja Adventure Sound Effects (Bonus, Spirit, Fx, Magic1), CC0, dikeraskan.

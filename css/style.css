@@ -1254,3 +1254,13 @@ svg.frac { width: 150px; height: auto; }
 .catMain .shopItem .sBody small { font-size: 12px; line-height: 1.25; }
 .catMain .shopItem .sBtn { min-width: 0; padding: 6px 8px; font-size: 14px; }
 .catMain .shopItem .sBtn:disabled { font-size: 11px; padding: 4px 6px; max-width: 64px; white-space: normal; line-height: 1.15; }
+
+/* ===== Judul layar ikut saat menggulir (2026-12-05): tombol ◀ selalu terlihat ===== */
+.screen > header.topbar { position: sticky; top: 3px; z-index: 6; }
+.filterBar.side { top: 70px; }
+/* Peta: tombol Kelas & Pahlawan tidak keluar dari judul di HP sempit (2026-12-05) */
+#scr-map .topbar { gap: 5px; padding: 6px; }
+#scr-map .topbar h2 { flex: none; }
+#scr-map .heroToggle { flex: 0 1 auto; min-width: 0; font-size: 12px; padding: 3px 6px; white-space: normal; line-height: 1.1; text-align: center; }
+/* Jawaban berupa kata panjang ("Persegi panjang", "Lingkaran") tidak keluar kotak (2026-12-05) */
+.ans.word, .learnAns .ans.word, #scr-battle #answers .ans.word, #ovChoices .ans.word { font-size: clamp(16px, 4.8vw, 22px); line-height: 1.1; padding: 4px 6px; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; text-align: center; min-width: 0; }

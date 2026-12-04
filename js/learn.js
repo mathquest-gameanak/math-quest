@@ -277,7 +277,7 @@ MQ.Learn = (() => {
     box.className = 'learnAns cols' + q.cols + (q.choices[0].html.startsWith('<svg') ? ' pics' : '');
     q.choices.forEach(c => {
       const b = document.createElement('button');
-      b.className = 'ans'; b.innerHTML = c.html;
+      b.className = 'ans' + (/^[^<]{7,}$/.test(c.html) ? ' word' : ''); /* kata panjang → huruf dikecilkan */ b.innerHTML = c.html;
       b.addEventListener('click', () => {
         if (b.disabled) return;
         const st = S.stats[q.kind] || (S.stats[q.kind] = {b: 0, s: 0});
@@ -297,6 +297,7 @@ MQ.Learn = (() => {
       });
       box.appendChild(b);
     });
+    MQ.UI.fitWords(box);
   }
   $('learnNext').addEventListener('click', () => {
     if (!L) return;

@@ -192,10 +192,11 @@ MQ.Kiki = (() => {
     box.className = 'learnAns cols' + q.cols; box.innerHTML = '';
     q.choices.forEach(c => {
       const b = document.createElement('button');
-      b.className = 'ans'; b.innerHTML = c.html;
+      b.className = 'ans' + (/^[^<]{7,}$/.test(c.html) ? ' word' : ''); /* kata panjang → huruf dikecilkan */ b.innerHTML = c.html;
       b.addEventListener('click', () => answer(b, c.v));
       box.appendChild(b);
     });
+    MQ.UI.fitWords(box);
   }
   function answer(btn, v) {
     if (btn.disabled) return;

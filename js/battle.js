@@ -404,11 +404,12 @@ MQ.Battle = (() => {
     els.answers.innerHTML = '';
     q.choices.forEach(c => {
       const b = document.createElement('button');
-      b.className = 'ans'; b.innerHTML = c.html; b.dataset.v = c.v;
+      b.className = 'ans' + (/^[^<]{7,}$/.test(c.html) ? ' word' : ''); /* kata panjang → huruf dikecilkan */ b.innerHTML = c.html; b.dataset.v = c.v;
       b.setAttribute('aria-label', c.v);
       b.addEventListener('click', () => answer(b, c.v));
       els.answers.appendChild(b);
     });
+    MQ.UI.fitWords(els.answers);
     updateHud();
     B.locked = false;
     if (S.settings.autoSpeak || (q.story && BAL.think.storySpeak)) Audio.speak(q.speak); // pengaturan orang tua: bacakan setiap soal

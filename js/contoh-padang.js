@@ -177,7 +177,7 @@
     box.innerHTML = '';
     q.choices.forEach(c => {
       const b = document.createElement('button');
-      b.className = 'ans'; b.innerHTML = c.html; b.dataset.v = c.v;
+      b.className = 'ans' + (/^[^<]{7,}$/.test(c.html) ? ' word' : ''); /* kata panjang → huruf dikecilkan */ b.innerHTML = c.html; b.dataset.v = c.v;
       b.addEventListener('click', () => answer(b, c.v));
       box.appendChild(b);
     });

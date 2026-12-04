@@ -259,7 +259,7 @@ MQ.Audio = (() => {
 
   /* ===== Musik MP3 (2026-12-04): Ninja Adventure oleh Pixel-Boy & AAA, CC0 (pixel-boy.itch.io/ninja-adventure-asset-pack).
      File di audio/musik/ (mono 64 kbps). Belum termuat/gagal, atau Orang Tua mematikan "Musik baru" → chiptune "alt" (atau id yang sama).
-     g = penyeimbang keras per lagu (target rata-rata ≈ -17 dB, setara chiptune). Kelas 2 (k2*) tetap chiptune. */
+     g = penyeimbang keras per lagu (target rata-rata ≈ -17 dB, setara chiptune). Kelas 2 (k2*) memakai MP3 juga sejak 2026-12-05; chiptune k2* tetap jadi cadangan. */
   const MP3 = {
     home: {file: 'beranda', g: 1.29}, map: {file: 'peta', g: 0.63}, field: {file: 'battle', g: 0.78}, // field = pertarungan biasa (Battle Theme B, The Cynic Project, CC0)
     dungeon: {file: 'dungeon', g: 0.95}, boss: {file: 'boss', g: 0.91}, exam: {file: 'ujian', g: 0.72},
@@ -269,21 +269,25 @@ MQ.Audio = (() => {
     // dungeon = layar menu Dungeon (+ cadangan); tiap dungeon punya lagu sendiri (data.js "music")
     dgGua: {file: 'dgGua', alt: 'dungeon', g: 0.69}, dgKapal: {file: 'dgKapal', alt: 'dungeon', g: 1.8}, dgPerpus: {file: 'dgPerpus', alt: 'dungeon', g: 0.73},
     dgMenara: {file: 'dgMenara', alt: 'k2mesin', g: 1.8}, dgPetir: {file: 'dgPetir', alt: 'k2petir', g: 0.68},
-    dgSalju: {file: 'dgSalju', alt: 'k2salju', g: 0.79}}; // Icy Realm (The Cynic Project, CC0); Pabrik Angka tetap chiptune mesin k2mesin
+    dgSalju: {file: 'dgSalju', alt: 'k2salju', g: 0.79},
+    // 2026-12-05: medan Kelas 2 → lagu pertarungan yang sama dengan Kelas 1; Pabrik Angka → lagu Menara Jam (sama-sama mesin)
+    k2kota: {file: 'battle', g: 0.78}, k2alam: {file: 'battle', g: 0.78}, k2hujan: {file: 'battle', g: 0.78},
+    k2petir: {file: 'battle', g: 0.78}, k2salju: {file: 'battle', g: 0.78}, k2mesin: {file: 'dgMenara', g: 1.8}}; // Icy Realm (The Cynic Project, CC0); Pabrik Angka tetap chiptune mesin k2mesin
   const MP3_GAIN = 0.9;
   let useMp3 = true;
   const mp3Buf = {}, mp3Load = {};
   let src = null, chip = null;
   function loadMp3(id) {
-    if (!ac || mp3Load[id]) return mp3Load[id];
-    return (mp3Load[id] = fetch(`audio/musik/${MP3[id].file}.mp3`).then(r => (r.ok ? r.arrayBuffer() : Promise.reject()))
+    const f = MP3[id].file; // simpanan per file: beberapa id bisa memakai lagu yang sama
+    if (!ac || mp3Load[f]) return mp3Load[f];
+    return (mp3Load[f] = fetch(`audio/musik/${f}.mp3`).then(r => (r.ok ? r.arrayBuffer() : Promise.reject()))
       .then(b => new Promise((ok, no) => ac.decodeAudioData(b, ok, no)))
-      .then(buf => (mp3Buf[id] = buf)).catch(() => { delete mp3Load[id]; return null; }));
+      .then(buf => (mp3Buf[f] = buf)).catch(() => { delete mp3Load[f]; return null; }));
   }
   function startMp3(id) {
     try {
       const g = ac.createGain(); g.gain.setValueAtTime(0, ac.currentTime); g.gain.linearRampToValueAtTime(MP3_GAIN * (MP3[id].g || 1), ac.currentTime + 0.6);
-      src = ac.createBufferSource(); src.buffer = mp3Buf[id]; src.loop = true;
+      src = ac.createBufferSource(); src.buffer = mp3Buf[MP3[id].file]; src.loop = true;
       src.connect(g); g.connect(musicBus); src.start();
     } catch (e) { src = null; startChip(MP3[id].alt || id); }
   }
@@ -318,7 +322,7 @@ MQ.Audio = (() => {
       if (!ac || current === id) return;
       this.stop(); wanted = id; current = id;
       if (!MP3[id] || !useMp3) return startChip(MP3[id] ? MP3[id].alt || id : id);
-      if (mp3Buf[id]) return startMp3(id);
+      if (mp3Buf[MP3[id].file]) return startMp3(id);
       loadMp3(id).then(buf => { if (current !== id) return; if (buf) startMp3(id); else startChip(MP3[id].alt || id); });
     },
     stop() {
@@ -353,8 +357,9 @@ MQ.Audio = (() => {
      DEFAULT_PICKS = pilihan bawaan (dipilih orang tua 2026-11-25); file di audio/pilihan/<id>.mp3.
      HP ini bisa menimpa per efek (localStorage); '-' = pakai suara lama (buatan kode / rekaman di atas). */
   // 2026-12-04: serang, kritikal, benar, salah & terkena → efek Ninja Adventure (CC0, sepaket dengan musik). Pilihan lama tetap ada di Coba Suara.
-  const DEFAULT_PICKS = {correct: 'ninjaSuccess1', wrong: 'njCancel2', slash: 'njSlash', crit: 'njExplosion', hurt: 'njHit5', defeat: 'nes07',
-    levelUp: 'nes00', click: 'uiRoll1', potion: 'phaserUp3'};
+  const DEFAULT_PICKS = {correct: 'ninjaSuccess1', wrong: 'njCancel2', slash: 'njSlash', crit: 'njExplosion', hurt: 'njHit5',
+    // 2026-12-05: monster kalah, naik level, medali & peti → jingle Ninja juga (sepaket dengan musik baru)
+    defeat: 'njBonus', levelUp: 'ninjaLevelUp1', fanfare: 'ninjaSuccess3', chest: 'ninjaSecret1', click: 'uiRoll1', potion: 'phaserUp3'};
   const PICK_KEY = 'mathQuest.sfxPick';
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(PICK_KEY) || '{}') || {}; } catch (e) { saved = {}; }
@@ -365,6 +370,12 @@ MQ.Audio = (() => {
       ['correct', 'wrong', 'slash', 'crit', 'hurt'].forEach(k => delete saved[k]); // orang tua minta 5 efek ini memakai Ninja
       localStorage.setItem(PICK_KEY, JSON.stringify(saved));
       localStorage.setItem(PICK_KEY + 'V', '2');
+    }
+    // Sekali lagi (2026-12-05): jingle monster kalah, naik level, medali & peti → bawaan Ninja
+    if (localStorage.getItem(PICK_KEY + 'V') !== '3') {
+      ['defeat', 'levelUp', 'fanfare', 'chest'].forEach(k => delete saved[k]);
+      localStorage.setItem(PICK_KEY, JSON.stringify(saved));
+      localStorage.setItem(PICK_KEY + 'V', '3');
     }
   } catch (e) { /* abaikan */ }
   let picks = {};
