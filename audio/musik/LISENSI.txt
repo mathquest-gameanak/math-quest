@@ -7,3 +7,11 @@ boss.mp3   = 34 - Fight
 cerita.mp3 = 6 - Story
 ending.mp3 = 15 - Credit Theme
 (diubah ke mono 64 kbps)
+beranda.mp3 = 33 - Calm Village
+peta.mp3 = 1 - Adventure Begin
+lapangan.mp3 = 35 - Adventure
+dungeon.mp3 = 21 - Dungeon
+ujian.mp3 = 5 - Peaceful
+penjahat.mp3 = 14 - Curse
+sedih.mp3 = 7 - Sad Theme
+gembira.mp3 = 20 - Good Time

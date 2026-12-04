@@ -16,6 +16,7 @@ MQ.UI = (() => {
   let ret = null;
   const setReturn = n => { ret = n; };
   function show(name) {
+    if (MQ.needReload && name !== 'battle') { MQ.State.save(); location.reload(); return; } // versi baru (main.js)
     if (name === 'home' && ret) name = ret;
     if (name === ret || name === 'desa') ret = null;
     document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === 'scr-' + name));

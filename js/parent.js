@@ -80,6 +80,7 @@ MQ.Parent = (() => {
   /* ===== Pengaturan ===== */
   const SETTINGS = [
     ['santai', 'Mode Santai', 'Musuh tidak menyerang berwaktu. Cocok saat anak lelah atau belajar materi baru.'],
+    ['mp3Music', 'Musik baru', 'Lagu petualangan baru (Ninja Adventure, CC0). Matikan untuk kembali ke musik retro buatan Math Quest.'],
     ['autoSpeak', 'Bacakan soal otomatis', 'Setiap soal langsung dibacakan (untuk anak yang belum lancar membaca).'],
     ['skin', 'Tampilan Petualangan', 'Panel perkamen, bilah kayu & tombol berbingkai. Matikan untuk kembali ke tampilan lama (biru). Hanya mengubah tampilan.']
   ];
@@ -149,6 +150,7 @@ MQ.Parent = (() => {
     const k = b.dataset.set;
     if (k === 'skin') MQ.Skin.set(!MQ.Skin.get());
     else S.settings[k] = !S.settings[k];
+    if (k === 'mp3Music') MQ.Audio.music.setMp3(S.settings.mp3Music);
     MQ.Audio.sfx.toggle(); State.save(); renderSettings();
   });
 

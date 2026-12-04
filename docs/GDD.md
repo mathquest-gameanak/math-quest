@@ -172,6 +172,7 @@ Lingkaran yang diharapkan membuat anak terus main dan belajar: **dungeon lebih s
 - Latar digambar di kanvas resolusi rendah lalu diperbesar tanpa blur.
 - **Teks dan angka tetap pakai font tebal yang mudah dibaca**, bukan font pixel kecil (pembacanya anak 6 tahun).
 - Suara: efek chiptune dengan Web Audio API. Musik chiptune orisinal (audio.js SONGS): menu ceria, **Peta Petualangan mars bersemangat**, pertarungan/bos/dungeon/ujian, dan **musik cutscene per suasana** (tenang, Penyihir licik, sedih, menang) yang bisa berganti di tengah adegan.
+- Musik MP3 (2026-12-04): lagu Ninja Adventure (CC0) menggantikan chiptune Kelas 1, Desa, dungeon, boss, ujian & cutscene; Kelas 2 tetap chiptune per peta. Orang Tua → **Musik baru** (Nyala/Mati); mati = semua kembali ke chiptune buatan sendiri.
 
 ## 10. Teknis
 

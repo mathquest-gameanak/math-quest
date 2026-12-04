@@ -1,6 +1,7 @@
 /* Math Quest — titik mulai. */
 'use strict';
 MQ.Audio.setVolumes(MQ.State.S.settings.music, MQ.State.S.settings.sfx);
+MQ.Audio.music.setMp3(MQ.State.S.settings.mp3Music !== false);
 /* Tampilan "Petualangan" (ubin Kenney) = bawaan. Tampilan lama (biru) bisa dipilih di Orang Tua → Pengaturan,
    atau lewat alamat: ?skin=k (Petualangan) / ?skin=0 (lama). Disimpan 'lama' hanya bila memilih tampilan lama. */
 MQ.Skin = (() => {
@@ -20,4 +21,12 @@ else MQ.Create.open('home');
    Di tempat yang tidak mengizinkan (mis. pratinjau artifact), gagal diam-diam: game tetap jalan online. */
 if ('serviceWorker' in navigator && window.isSecureContext) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
+  // Versi baru terpasang → muat ulang sekali agar langsung dipakai (tidak perlu buka aplikasi dua kali).
+  // Sedang bertarung / menonton cerita → tunggu sampai pindah layar (screens.js memeriksa MQ.needReload).
+  if (navigator.serviceWorker.controller) {
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      const busy = document.querySelector('#scr-battle.on') || !document.getElementById('cutscene').hidden;
+      if (busy) MQ.needReload = true; else location.reload();
+    }, {once: true});
+  }
 }

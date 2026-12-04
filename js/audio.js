@@ -258,9 +258,15 @@ MQ.Audio = (() => {
   }
 
   /* ===== Musik MP3 (2026-12-04): Ninja Adventure oleh Pixel-Boy & AAA, CC0 (pixel-boy.itch.io/ninja-adventure-asset-pack).
-     File di audio/musik/ (mono 64 kbps). Belum termuat/gagal → lagu chiptune "alt" (atau id yang sama). */
-  const MP3 = {desa: {file: 'desa', alt: 'home'}, boss: {file: 'boss'}, csCalm: {file: 'cerita'}, ending: {file: 'ending', alt: 'csWin'}};
-  const MP3_GAIN = 0.9; // keras rata-rata MP3 (≈ -17 dB) setara chiptune
+     File di audio/musik/ (mono 64 kbps). Belum termuat/gagal, atau Orang Tua mematikan "Musik baru" → chiptune "alt" (atau id yang sama).
+     g = penyeimbang keras per lagu (target rata-rata ≈ -17 dB, setara chiptune). Kelas 2 (k2*) tetap chiptune. */
+  const MP3 = {
+    home: {file: 'beranda', g: 1.29}, map: {file: 'peta', g: 0.63}, field: {file: 'lapangan', g: 0.99},
+    dungeon: {file: 'dungeon', g: 0.95}, boss: {file: 'boss', g: 0.91}, exam: {file: 'ujian', g: 0.72},
+    desa: {file: 'desa', alt: 'home', g: 1.23}, csCalm: {file: 'cerita', g: 0.88}, csVillain: {file: 'penjahat', g: 0.65},
+    csSad: {file: 'sedih', g: 1.8}, csWin: {file: 'gembira', g: 1.45}, ending: {file: 'ending', alt: 'csWin', g: 1.12}};
+  const MP3_GAIN = 0.9;
+  let useMp3 = true;
   const mp3Buf = {}, mp3Load = {};
   let src = null, chip = null;
   function loadMp3(id) {
@@ -271,7 +277,7 @@ MQ.Audio = (() => {
   }
   function startMp3(id) {
     try {
-      const g = ac.createGain(); g.gain.setValueAtTime(0, ac.currentTime); g.gain.linearRampToValueAtTime(MP3_GAIN, ac.currentTime + 0.6);
+      const g = ac.createGain(); g.gain.setValueAtTime(0, ac.currentTime); g.gain.linearRampToValueAtTime(MP3_GAIN * (MP3[id].g || 1), ac.currentTime + 0.6);
       src = ac.createBufferSource(); src.buffer = mp3Buf[id]; src.loop = true;
       src.connect(g); g.connect(musicBus); src.start();
     } catch (e) { src = null; startChip(MP3[id].alt || id); }
@@ -306,13 +312,20 @@ MQ.Audio = (() => {
       wanted = id;
       if (!ac || current === id) return;
       this.stop(); wanted = id; current = id;
-      if (!MP3[id]) return startChip(id);
+      if (!MP3[id] || !useMp3) return startChip(MP3[id] ? MP3[id].alt || id : id);
       if (mp3Buf[id]) return startMp3(id);
       loadMp3(id).then(buf => { if (current !== id) return; if (buf) startMp3(id); else startChip(MP3[id].alt || id); });
     },
     stop() {
       clearInterval(timer); timer = null; current = null; chip = null;
       if (src) { try { src.stop(); } catch (e) { /* sudah berhenti */ } src = null; }
+    },
+    /** Orang Tua → "Musik baru": false = semua musik chiptune buatan sendiri. Lagu yang sedang main diganti. */
+    setMp3(on) {
+      if (useMp3 === !!on) return;
+      useMp3 = !!on;
+      const c = current || wanted;
+      if (ac && c) { this.stop(); this.play(c); }
     },
     get current() { return current; }
   };

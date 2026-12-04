@@ -513,5 +513,11 @@ Baca file ini + `GDD.md` di awal setiap sesi kerja. Perbarui setelah setiap taha
 - Lisensi dicek di sumber asli (pixel-boy.itch.io/ninja-adventure-asset-pack): CC0, boleh untuk game komersial, atribusi tidak wajib.
 - 4 lagu di `audio/musik/` (mono 64 kbps, total 2,8 MB): `desa` (Village → layar Desa), `boss` (Fight → semua boss), `cerita` (Story → cutscene tenang `csCalm`), `ending` (Credit Theme → adegan `ending*`).
 - `audio.js`: tabel `MP3` menimpa id lagu; diputar berulang lewat `musicBus` (volume musik tetap berlaku, masuk perlahan 0,6 dtk). Belum termuat/gagal → chiptune (`alt`). Kandidat lain: `docs/musik-kandidat.md`. SW `mq-v94`.
- (isi setelah anak bermain)
+### 2026-12-04 — Musik MP3 tambahan, tombol Musik baru, muat ulang otomatis
+- +8 lagu Ninja Adventure (total 12, 6,9 MB): `beranda` (Calm Village → menu), `peta` (Adventure Begin → Peta), `lapangan` (Adventure → pertarungan Kelas 1), `dungeon` (Dungeon), `ujian` (Peaceful), `penjahat` (Curse → csVillain), `sedih` (Sad Theme → csSad), `gembira` (Good Time → csWin). Kelas 2 (k2*) tetap chiptune.
+- Keras tiap lagu disamakan (`g` di tabel `MP3`, target ≈ -17 dB).
+- Orang Tua → **Musik baru** (`settings.mp3Music`, bawaan Nyala). Mati = semua chiptune; lagu yang sedang main langsung berganti.
+- `main.js`: versi baru (SW `controllerchange`) → halaman dimuat ulang sekali; bila sedang bertarung/cutscene, ditunda sampai pindah layar (`MQ.needReload` di `UI.show`). SW `mq-v95`.
+
+## Catatan dari anak (isi setelah anak bermain)
 - 2026-11-24: terasa kurang menantang → ditambah HP & serangan musuh berwaktu.
