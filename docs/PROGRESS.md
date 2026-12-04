@@ -548,5 +548,9 @@ Baca file ini + `GDD.md` di awal setiap sesi kerja. Perbarui setelah setiap taha
 ### 2026-12-05 — Menara: tanpa bahan, koin naik per blok
 - Monster & bos menara tidak menjatuhkan bahan. Koin `MQ.Tower.coinsAt`: monster 2–4 + 0,5/blok, bos 15 + 2/blok (tingkat 50: bos 33). Angka di `balance.js → tower`. SW `mq-v101`.
 
+### 2026-12-05 — Menara: gambar kartu & peta menara
+- Kartu Menara di Dungeon memakai gaya kartu dungeon: `DungeonArt.outside('menara')` (menara batu malam, jendela berkedip, obor, bos mengintip, pahlawan di depan).
+- Layar Menara: peta menara (`tower.js` drawMap/mapHtml) hanya potongan 15 tingkat (1 blok di bawah tingkat mulai, 2 blok di atas), puncak tertutup awan "Tingkat N–1000…", bawah "▼ tingkat 1–x". Tingkat selesai ✔, pahlawan di tingkat mulai, 👑 + level di tiap bos, gambar bos berikutnya. Suasana per 100 tingkat (berulang): Menara Batu, Di Atas Awan, Langit Senja, Luar Angkasa. Diuji 375×812 di tingkat 51, 96 (pergantian zona), 306. SW `mq-v102`.
+
 ## Catatan dari anak (isi setelah anak bermain)
 - 2026-11-24: terasa kurang menantang → ditambah HP & serangan musuh berwaktu.

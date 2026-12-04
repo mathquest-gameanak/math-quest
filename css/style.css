@@ -1266,14 +1266,7 @@ svg.frac { width: 150px; height: auto; }
 .ans.word, .learnAns .ans.word, #scr-battle #answers .ans.word, #ovChoices .ans.word { font-size: clamp(16px, 4.8vw, 22px); line-height: 1.1; padding: 4px 6px; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; text-align: center; min-width: 0; }
 
 /* ===== 🗼 Menara Tanpa Akhir (2026-12-05) ===== */
-.towerCard { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; margin-bottom: 10px; text-align: left; color: inherit;
-  background: linear-gradient(135deg, #29366f, #5d275d); }
-.towerCard.lock { filter: grayscale(.6); }
-.tcIcon { font-size: 38px; }
-.tcText { flex: 1; display: flex; flex-direction: column; gap: 2px; }
-.tcText b { font-size: 18px; color: var(--kuning); }
-.tcText small { font-size: 13px; color: #c7d3de; }
-.tcGo { font-size: 20px; color: var(--kuning); }
+.towerCard.lock .dScene { filter: grayscale(.6); }
 .towerBody { display: flex; flex-direction: column; gap: 10px; }
 .towerArt { font-size: 52px; line-height: 1; }
 .towerHead { display: flex; align-items: center; gap: 12px; }
@@ -1296,4 +1289,20 @@ svg.frac { width: 150px; height: auto; }
 .tNext { display: flex; align-items: center; gap: 10px; }
 .tNext span { font-size: 28px; }
 .tNext small { font-size: 14px; }
+/* Peta menara (2026-12-05) */
+.tmBar { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; font-weight: 900; color: var(--kuning); padding: 0 2px; }
+.tMap { position: relative; width: 100%; padding: 0; overflow: hidden; }
+.tMap canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+.tmF, .tmBoss, .tmTop, .tmLow { position: absolute; transform: translateY(-50%); font-weight: 900; font-size: 13px; line-height: 1; padding: 2px 5px;
+  background: #1a1c2ccc; color: #c7d3de; border-radius: 4px; white-space: nowrap; }
+.tmF { left: 3px; }
+.tmF.done { color: #a7f070; }
+.tmF.now { color: #1a1c2c; background: #ffcd75; font-size: 15px; }
+.tmBoss { right: 3px; color: #ffcd75; }
+.tmBoss.done { color: #a7f070; }
+.tmTop { top: 4%; left: 50%; transform: translateX(-50%); font-size: 12px; }
+.tmLow { bottom: 0; left: 50%; transform: translateX(-50%); font-size: 12px; }
+.tmHero { position: absolute; left: 50%; transform: translateX(-80%); image-rendering: pixelated; }
+.tmBossImg { position: absolute; left: 56%; image-rendering: pixelated; }
+.tGoNote { display: block; text-align: center; font-size: 14px; color: #c7d3de; margin-top: -4px; }
 

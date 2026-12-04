@@ -226,7 +226,26 @@ MQ.DungeonArt = (() => {
     sprite(d.mobs[0], 30, 90 + Math.round(Math.sin(t * 2) * 2));
   }
 
-  const OUT = {guaPola: guaPolaOut, kapalKaram: kapalKaramOut, perpustakaan: perpustakaanOut};
+  /** 🗼 Menara Tanpa Akhir (2026-12-05): menara batu menembus awan malam, jendela berkedip, bos mengintip dari jendela tengah. */
+  function towerOut(t) {
+    bands(['#1a1c2c', '#222a44', '#29366f', '#333c57', '#3b4a73'], 84);
+    for (let i = 0; i < 26; i++) if (Math.floor(t * 2 + i) % 5) R(i % 3 ? '#f4f4f4' : '#ffcd75', hash(i) * W, hash(i + 9) * 60, 1, 1); // bintang
+    R('#257179', 0, 84, W, 12); R('#38b764', 0, 84, W, 2); R(K, 0, 84, W, 1);
+    const x0 = 62, w = 36;
+    R(K, x0 - 1, 0, w + 2, 85);
+    for (let y = 0; y < 84; y += 6) { R(y % 12 ? '#566c86' : '#4a5a73', x0, y, w, 6); R('#333c57', x0, y + 5, w, 1); for (let x = x0 + (y % 12 ? 3 : 9); x < x0 + w; x += 12) R('#333c57', x, y, 1, 5); }
+    R('#333c57', x0 + w - 8, 0, 8, 84);
+    for (let y = 12; y < 78; y += 14) [x0 + 6, x0 + w - 12].forEach((x, i) => { R(K, x - 1, y - 1, 6, 9); R(blink(t, y + i) ? '#ffcd75' : '#ef7d57', x, y, 4, 7); });
+    R(K, x0 - 4, 52, w + 8, 4); R('#94b0c2', x0 - 3, 53, w + 6, 2);                       // balkon
+    [x0 - 6, x0 + w + 4].forEach((x, i) => { R('#ab5236', x, 44, 2, 10); ell(x + 1, 42, 1, 2 + (blink(t * 3, i) ? 1 : 0), '#ffcd75'); }); // obor
+    ell(x0 + w / 2, 86, 7, 12, K, 0, 84); ell(x0 + w / 2, 87, 5, 10, '#1a1c2c', 0, 84);   // pintu
+    for (let i = 0; i < 9; i++) { const x = ((hash(i) * 220 + t * (6 + i)) % 220) - 30; ell(x, 6 + (i % 3) * 5, 14, 3, i % 2 ? '#c7d3de' : '#f4f4f4'); } // awan di puncak
+    const bossId = MQ.Tower ? MQ.Tower.place().bosses[0] : null, a = peek(t, 7);
+    if (bossId) inRect(x0 + 6, 26, 24, 12, () => sprite(bossId, x0 + 18, 50 - a * 12, {scale: 0.5}));
+    if (MQ.Hero && MQ.State && MQ.State.S.hero) ctx.drawImage(MQ.Hero.canvas(MQ.State.S.hero, MQ.State.S.equip, 'idle'), 34, 52 + (Math.floor(t * 2) % 2), 32, 32); // pahlawan di depan menara (Hero.canvas sudah menyimpan)
+  }
+
+  const OUT = {menara: towerOut, guaPola: guaPolaOut, kapalKaram: kapalKaramOut, perpustakaan: perpustakaanOut};
   function prep(cv) {
     if (cv.width !== W) { cv.width = W; cv.height = H; }
     ctx = cv.getContext('2d'); ctx.imageSmoothingEnabled = false;

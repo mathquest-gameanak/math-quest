@@ -42,8 +42,11 @@ MQ.Dungeon = (() => {
     $('dungeonList').hidden = false; $('dungeonDetail').hidden = true;
     // 🗼 Menara Tanpa Akhir (tower.js) di atas daftar dungeon
     const tw = MQ.Tower, t = tw.data(), open = tw.isOpen();
-    const towerCard = `<button class="panel towerCard${open ? '' : ' lock'}"><span class="tcIcon">🗼</span><span class="tcText"><b>Menara Tanpa Akhir</b>` +
-      `<small>${open ? `Rekor tingkat ${t.best} · 💎 ${t.cry}` : `🔒 Lulus Ujian Legenda Kelas ${S.kelas} dulu`}</small></span><span class="tcGo">▶</span></button>`;
+    const towerCard = `<div class="dCard panel towerCard${open ? '' : ' lock'}" role="button">` +
+      `<div class="dArt"><canvas class="dScene" data-out="menara"></canvas><span class="dName">🗼 Menara Tanpa Akhir</span>` +
+      (open ? '<span class="dEnter">Masuk ▶</span>' : `<span class="dLockTag">🔒 Lulus Ujian Legenda Kelas ${S.kelas} dulu</span>`) + `</div>` +
+      `<div class="dInfo"><p class="dStory">${MQ.Balance.tower.floors} tingkat, musuh makin kuat. Tanpa XP: kumpulkan 💎 Kristal Menara!</p>` +
+      `<div class="dChips"><span>🏆 Rekor ${t.best}</span><span>💎 ${t.cry}</span><span>⚔️ Lv ${tw.lvAt(Math.min(t.at, MQ.Balance.tower.floors))}</span></div></div></div>`;
     $('dungeonList').innerHTML = towerCard + Data.dungeons.map(card).join('');
     draw(performance.now() / 1000);
   }

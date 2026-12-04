@@ -42,6 +42,79 @@ MQ.Tower = (() => {
     t.at = Math.max(t.at, f + 1); t.cry++; // koin bos diberikan battle.js
   }
 
+  /* ===== Peta menara (2026-12-05): hanya potongan SHOW tingkat di sekitar tingkat mulai (1 blok di bawah, 2 blok di atas),
+     jadi gambar tidak memanjang walau menaranya 1000 tingkat. Suasana berganti tiap 100 tingkat (ZONES, berulang).
+     Kanvas piksel MW × MH diperbesar CSS; angka tingkat, pahlawan & bos = elemen DOM di atasnya (huruf tebal, bukan piksel). */
+  const MW = 160, FH = 14, SHOW = 15, TOP = 24, BOT = 14, MH = TOP + SHOW * FH + BOT, KK = '#1a1c2c';
+  const ZONES = [
+    {icon: '🏰', name: 'Menara Batu', sky: ['#1a1c2c', '#222a44', '#29366f', '#333c57'], wall: '#566c86', wall2: '#333c57', hi: '#94b0c2', stars: 1, torch: 1},
+    {icon: '☁️', name: 'Di Atas Awan', sky: ['#41a6f6', '#5ab4f0', '#73c7f7', '#a8e1ff'], wall: '#c7d3de', wall2: '#94b0c2', hi: '#f4f4f4', clouds: 1},
+    {icon: '🌇', name: 'Langit Senja', sky: ['#5d275d', '#b13e53', '#ef7d57', '#ffcd75'], wall: '#d4a373', wall2: '#ab5236', hi: '#fff3b0', clouds: 1},
+    {icon: '🌌', name: 'Luar Angkasa', sky: ['#0b0c16', '#1a1c2c', '#222a44', '#29366f'], wall: '#3b5dc9', wall2: '#29366f', hi: '#73eff7', stars: 1, planet: 1}];
+  const zoneOf = f => ZONES[Math.floor((f - 1) / 100) % ZONES.length];
+  const hash = n => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
+  function view() {
+    const t = data(), cur = Math.min(t.at, T.floors);
+    let lo = Math.max(1, cur - T.block), hi = lo + SHOW - 1;
+    if (hi > T.floors) { hi = T.floors; lo = Math.max(1, hi - SHOW + 1); }
+    return {t, cur, lo, hi};
+  }
+  const yOf = (f, hi) => TOP + (hi - f) * FH; // atas pita tingkat f
+  const pct = v => (v / MH * 100).toFixed(2) + '%';
+  function drawMap(cv, time) {
+    const {t, cur, lo, hi} = view(), z0 = zoneOf(cur);
+    if (cv.width !== MW) { cv.width = MW; cv.height = MH; }
+    const c = cv.getContext('2d'); c.imageSmoothingEnabled = false;
+    const R = (col, x, y, w, h) => { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
+    const ell = (cx, cy, rx, ry, col) => { for (let dy = -ry; dy <= ry; dy++) { const w = Math.round(rx * Math.sqrt(Math.max(0, 1 - dy * dy / (ry * ry)))); R(col, cx - w, cy + dy, w * 2 + 1, 1); } };
+    const bh = Math.ceil(MH / z0.sky.length); z0.sky.forEach((col, i) => R(col, 0, i * bh, MW, bh + 1));
+    if (z0.stars) for (let i = 0; i < 40; i++) if (Math.floor(time * 2 + i * 3) % 6) R(i % 4 ? '#f4f4f4' : '#ffcd75', hash(i) * MW, hash(i + 7) * MH, 1, 1);
+    if (z0.planet) { ell(132, 60, 9, 9, '#b06fd0'); R('#ffcd75', 118, 60, 29, 1); R('#5d275d', 136, 54, 4, 3); }
+    if (z0.clouds) for (let i = 0; i < 7; i++) { const x = ((hash(i) * 240 + time * (3 + i)) % 240) - 40; ell(x, 40 + hash(i + 3) * (MH - 80), 14, 3, i % 2 ? '#f4f4f4' : '#dfe8f0'); }
+    const X0 = 44, TW = 72;
+    R(z0.wall, X0, 0, TW, TOP); R(z0.wall2, X0 + TW - 8, 0, 8, TOP); R(KK, X0 - 1, 0, 1, MH); R(KK, X0 + TW, 0, 1, MH);
+    for (let f = lo; f <= hi; f++) {
+      const z = zoneOf(f), y = yOf(f, hi), done = f <= t.best, now = f === cur, boss = f % T.block === 0;
+      R(z.wall, X0, y, TW, FH); R(z.wall2, X0, y + 6, TW, 1);
+      for (let x = X0 + (f % 2 ? 4 : 10); x < X0 + TW; x += 12) { R(z.wall2, x, y, 1, 6); R(z.wall2, x + 6, y + 7, 1, 5); }
+      R(z.wall2, X0 + TW - 8, y, 8, FH);
+      [X0 + 8, X0 + TW - 16].forEach((x, i) => { R(KK, x - 1, y + 2, 6, 9);
+        R(done ? (Math.floor(time * 1.3 + f + i) % 5 ? '#ffcd75' : '#ef7d57') : now ? '#fff3b0' : '#29366f', x, y + 3, 4, 7); });
+      if (boss) { R(KK, X0 + 31, y + 1, 10, 11); R(done ? '#38b764' : '#e43b44', X0 + 32, y + 2, 8, 9); R('#ffcd75', X0 + 34, y + 4, 4, 2); R('#ffcd75', X0 + 34, y + 3, 1, 1); R('#ffcd75', X0 + 37, y + 3, 1, 1); }
+      if (z.torch && now) [X0 - 4, X0 + TW + 2].forEach((x, i) => { R('#ab5236', x, y + 5, 2, 6); R(Math.floor(time * 6 + i) % 2 ? '#ffcd75' : '#ef7d57', x, y + 2, 2, 3); });
+      R(KK, X0 - 4, y + FH - 2, TW + 8, 2); R(boss ? '#ffcd75' : z.hi, X0 - 3, y + FH - 2, TW + 6, 1);
+      if (now) { R('#fff3b0', X0 - 3, y, 1, FH - 2); R('#fff3b0', X0 + TW + 2, y, 1, FH - 2); }
+    }
+    for (let i = 0; i < 9; i++) { const x = ((hash(i + 20) * 230 + time * (5 + i)) % 230) - 35; ell(x, 4 + (i % 3) * 6, 18, 4, i % 2 ? '#c7d3de' : '#f4f4f4'); } // awan menutupi puncak
+    const yb = TOP + SHOW * FH;
+    if (lo === 1) { R('#257179', 0, yb, MW, BOT); R('#38b764', 0, yb, MW, 2); R(KK, 0, yb, MW, 1); ell(X0 + TW / 2, yb + 4, 6, 9, KK); }
+    else { R(z0.wall, X0, yb, TW, BOT); for (let k = 0; k < 6; k++) R('#1a1c2c55', 0, yb + k * 2, MW, 2); }
+  }
+  function mapHtml() {
+    const {t, cur, lo, hi} = view(), z = zoneOf(cur), zs = Math.floor((cur - 1) / 100) * 100 + 1;
+    let h = `<div class="tmBar"><span>${z.icon} ${z.name} · ${zs}–${Math.min(zs + 99, T.floors)}</span><span>🏆 Rekor ${t.best}</span></div>` +
+      `<div class="panel tMap" style="aspect-ratio:${MW} / ${MH}"><canvas id="towerMap"></canvas>`;
+    if (hi < T.floors) h += `<span class="tmTop">☁️ Tingkat ${hi + 1}–${T.floors} tertutup awan…</span>`;
+    for (let f = lo; f <= hi; f++) {
+      const cls = f <= t.best ? 'done' : f === cur ? 'now' : '', y = pct(yOf(f, hi) + FH / 2);
+      h += `<span class="tmF ${cls}" style="top:${y}">${f <= t.best ? '✔ ' : ''}${f}</span>`;
+      if (f % T.block === 0) h += `<span class="tmBoss${f <= t.best ? ' done' : ''}" style="top:${y}">👑 Lv ${lvAt(f)}</span>`;
+    }
+    const hy = yOf(cur, hi) + FH - 2, HH = 24;
+    if (S.hero) h += `<img class="tmHero" alt="" src="${MQ.Hero.url(S.hero, S.equip, 'idle')}" style="top:${pct(hy - HH)};height:${pct(HH)}">`;
+    const bf = Math.ceil(cur / T.block) * T.block, ids = place().bosses;
+    if (bf <= hi && ids.length) { const id = ids[(bf / T.block) % ids.length];
+      if (MQ.Pix.has(id)) h += `<img class="tmBossImg" alt="" src="${MQ.Pix.url(id, 2)}" style="top:${pct(yOf(bf, hi) + FH - 2 - 20)};height:${pct(20)}">`; }
+    if (lo > 1) h += `<span class="tmLow">▼ tingkat 1–${lo - 1}</span>`;
+    return h + '</div>';
+  }
+  let last = 0;
+  (function loop(ms) {
+    requestAnimationFrame(loop);
+    if (ms - last < 80 || document.hidden || !$('scr-tower').classList.contains('on')) return;
+    const cv = $('towerMap'); if (cv) { last = ms; drawMap(cv, ms / 1000); }
+  })(0);
+
   /* ===== Layar Menara ===== */
   const STATS = [['atk', '⚔️', 'Serangan'], ['hp', '❤️', 'HP'], ['def', '🛡️', 'Pertahanan']];
   const base = () => { State.setTowerBuff(null); return {atk: State.atk()[0], hp: State.maxHp(), def: State.def()}; };
@@ -66,17 +139,15 @@ MQ.Tower = (() => {
     const stats = STATS.map(([id, icon, name]) =>
       `<div class="tStat"><span class="tIcon">${icon}</span><div class="tInfo"><b>${name}</b><small>${b[id]} <em>+${add[id]}</em> = ${b[id] + add[id]}</small></div>` +
       `<button class="sBtn small tAdd" data-up="${id}"${t.cry ? '' : ' disabled'}>+${T.crystal[id]}<small>1 💎</small></button></div>`).join('');
-    $('towerBody').innerHTML =
-      `<div class="panel box towerHead"><div class="towerArt">🗼</div><div>` +
-        `<b>${done ? 'Menara sudah ditaklukkan!' : `Mulai dari tingkat ${t.at}`}</b>` +
-        `<small>${done ? '' : `Musuh Lv ${lvAt(t.at)} · 👑 Bos di tingkat ${bossF}`}</small>` +
-        `<small>🏆 Rekor: tingkat ${t.best} dari ${T.floors}</small></div></div>` +
+    $('towerBody').innerHTML = mapHtml() +
+      `<button class="dGo${done ? ' off' : ''}" id="towerGo">${done ? '🏆 Menara sudah ditaklukkan!' : `⚔️ Naik dari tingkat ${t.at}`}</button>` +
+      (done ? '' : `<small class="tGoNote">Musuh Lv ${lvAt(t.at)} · 👑 Bos di tingkat ${bossF}</small>`) +
       `<div class="panel box towerCry"><div class="tCryHead"><b>💎 Kristal Menara: ${t.cry}</b>` +
         `<button class="sBtn small" id="towerReset"${t.atk + t.hp + t.def ? '' : ' disabled'}>↺ Atur ulang</button></div>` +
         `<small class="tNote">Status tambahan hanya berlaku di menara. Dapat 1 Kristal setiap mengalahkan bos & 1 Kristal setiap hari.</small>${stats}</div>` +
       (next ? `<div class="panel box tNext"><span>${next.icon}</span><small>Hadiah berikutnya di <b>tingkat ${next.target}</b>: ` +
-        `${next.reward.costume ? 'Kostum ' + MQ.Hero.COSTUMES[next.reward.costume].name : next.reward.coins + ' koin'}</small></div>` : '') +
-      `<button class="dGo${done ? ' off' : ''}" id="towerGo">${done ? '🏆 Selesai' : `⚔️ Naik dari tingkat ${t.at}`}</button>`;
+        `${next.reward.costume ? 'Kostum ' + MQ.Hero.COSTUMES[next.reward.costume].name : next.reward.coins + ' koin'}</small></div>` : '');
+    drawMap($('towerMap'), performance.now() / 1000);
   }
   UI.renderers.tower = render;
 
