@@ -22,7 +22,7 @@ MQ.Dungeon = (() => {
   const specialMat = d => Object.keys(d.reward.items).find(id => Data.items[id].from);
   const TIER_NAME = ['Mudah', 'Sulit', 'Sangat Sulit'];
 
-  let open = null, pick = 0; // dungeon yang sedang dibuka & tingkat terpilih
+  let open = null, pick = 0, foesHtml = ''; // dungeon yang sedang dibuka & tingkat terpilih
 
   /* ===== 1. Daftar dungeon ===== */
   function card(d) {
@@ -40,6 +40,7 @@ MQ.Dungeon = (() => {
   }
   function renderList() {
     $('dungeonList').hidden = false; $('dungeonDetail').hidden = true;
+    $('scr-dungeon').classList.remove('detailOn');
     // 🗼 Menara Tanpa Akhir (tower.js) di atas daftar dungeon
     const tw = MQ.Tower, t = tw.data(), open = tw.isOpen();
     const towerCard = `<div class="dCard panel towerCard${open ? '' : ' lock'}" role="button">` +
@@ -55,6 +56,7 @@ MQ.Dungeon = (() => {
   function renderDetail() {
     const d = open, T = TIERS(), got = best(d);
     $('dungeonList').hidden = true; $('dungeonDetail').hidden = false;
+    $('scr-dungeon').classList.add('detailOn'); // detail = 1 layar tanpa gulir (2026-12-05)
     const foes = [...new Set(d.mobs)].map(id => `<span class="dFoe"><img src="${monImg(id)}" alt=""><small>${Data.monsters[id].name}</small></span>`).join('') +
       `<span class="dFoe key"><img src="${monImg(d.key)}" alt=""><small>⭐ ${Data.monsters[d.key].name}</small></span>` +
       `<span class="dFoe boss"><img src="${monImg(d.boss)}" alt=""><small>👑 ${Data.monsters[d.boss].name}</small></span>`;
@@ -69,13 +71,14 @@ MQ.Dungeon = (() => {
     const note = pick === 0 ? 'Musuh biasa. Cocok untuk pertama kali.'
       : pick === 1 ? 'Musuh lebih kuat & lebih cepat, kadang DUA monster sekaligus.'
       : 'Musuh paling kuat & paling cepat. Hadiah paling banyak!';
+    foesHtml = foes;
     $('dungeonDetail').innerHTML =
-      `<div class="dArt big"><canvas class="dScene" data-in="${d.id}"></canvas><span class="dName">${d.icon} ${d.name}</span></div>` +
-      `<p class="dStory">${d.desc}</p>` +
-      `<div class="dChips"><span>📘 ${d.topic}</span><span>🚪 ${d.rooms} ruang</span><span>❤️ HP tidak pulih</span></div>` +
-      `<h3 class="dSub">Penghuni</h3><div class="dFoes">${foes}</div>` +
-      `<h3 class="dSub">Pilih tingkat</h3><div class="dTiers">${tiers}</div>` +
-      `<div class="panel dPick"><b>${d.name} ${stars(pick + 1)} · ${lvText(d, pick)}</b><small>${note}</small>` +
+      `<div class="dArt big"><canvas class="dScene" data-in="${d.id}"></canvas><span class="dName">${d.icon} ${d.name}</span><p class="dArtStory">${d.desc}</p></div>` +
+      // Penghuni → tombol + jendela, judul "Pilih tingkat" dihapus: gambar dungeon lebih besar (2026-12-05)
+      `<div class="dChips"><span>📘 ${d.topic}</span><span>🚪 ${d.rooms}</span><span>❤️ Tidak pulih</span>` +
+        `<button class="dFoeBtn" id="dFoeBtn">👾 Penghuni</button></div>` +
+      `<div class="dTiers">${tiers}</div>` +
+      `<div class="panel dPick"><small>${note}</small>` +
         `<div class="dLoots"><span class="dLootT">🎁 Peti harta:</span>${loot}</div></div>` +
       `<button class="dGo${locked ? ' off' : ''}" id="dGo">${locked ? `🔒 Selesaikan ${stars(pick)} dulu` : `⚔️ Masuk ${stars(pick + 1)}`}</button>`;
     draw(performance.now() / 1000);
@@ -107,6 +110,12 @@ MQ.Dungeon = (() => {
   $('dungeonDetail').addEventListener('click', e => {
     const tb = e.target.closest('.dTier');
     if (tb) { pick = Number(tb.dataset.t); MQ.Audio.sfx.click(); return renderDetail(); }
+    if (e.target.closest('#dFoeBtn')) { // daftar penghuni dalam jendela
+      MQ.Audio.sfx.click();
+      UI.overlay({icon: '👾', title: 'Penghuni', text: `Monster di ${open.name}. ⭐ monster kunci, 👑 bos.`});
+      $('ovChoices').innerHTML = `<div class="dFoes pop">${foesHtml}</div>`; $('ovChoices').hidden = false;
+      return;
+    }
     if (!e.target.closest('#dGo')) return;
     const d = open, t = pick;
     if (t > best(d)) return UI.overlay({icon: '🔒', title: `${stars(t + 1)} masih terkunci`, text: `Selesaikan ${d.name} ${stars(t)} dulu.`});

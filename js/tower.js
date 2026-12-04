@@ -64,7 +64,17 @@ MQ.Tower = (() => {
   /* ===== Peta menara (2026-12-05): hanya potongan SHOW tingkat di sekitar tingkat mulai (1 blok di bawah, 2 blok di atas),
      jadi gambar tidak memanjang walau menaranya 1000 tingkat. Suasana berganti tiap 100 tingkat (ZONES, berulang).
      Kanvas piksel MW × MH diperbesar CSS; angka tingkat, pahlawan & bos = elemen DOM di atasnya (huruf tebal, bukan piksel). */
-  const MW = 160, FH = 14, SHOW = 15, TOP = 24, BOT = 14, MH = TOP + SHOW * FH + BOT, KK = '#1a1c2c';
+  const MW = 160, FH = 14, KK = '#1a1c2c';
+  let SHOW = 15, TOP = 24, BOT = 14, MH = TOP + SHOW * FH + BOT;
+  /** Peta penuh layar (2026-12-05): kanvas mengikuti ukuran kotak peta (lebar tetap MW piksel), jumlah lantai yang tampil
+      menyesuaikan tingginya; `under` = tinggi tombol di bawah peta (px) yang tidak boleh menutupi lantai. Mengembalikan true bila berubah. */
+  function fitMap(w, h, under) {
+    const sc = w / MW, mh = Math.max(160, Math.round(h / sc)), bot = Math.ceil(under / sc) + 4;
+    const show = Math.max(6, Math.floor((mh - 30 - bot) / FH));
+    if (mh === MH && bot === BOT && show === SHOW) return false;
+    MH = mh; BOT = bot; SHOW = show; TOP = MH - BOT - SHOW * FH;
+    return true;
+  }
   const ZONES = [
     {icon: '🏰', name: 'Menara Batu', sky: ['#1a1c2c', '#222a44', '#29366f', '#333c57'], wall: '#566c86', wall2: '#333c57', hi: '#94b0c2', stars: 1, torch: 1},
     {icon: '☁️', name: 'Di Atas Awan', sky: ['#41a6f6', '#5ab4f0', '#73c7f7', '#a8e1ff'], wall: '#c7d3de', wall2: '#94b0c2', hi: '#f4f4f4', clouds: 1},
@@ -82,7 +92,7 @@ MQ.Tower = (() => {
   const pct = v => (v / MH * 100).toFixed(2) + '%';
   function drawMap(cv, time) {
     const {t, cur, lo, hi} = view(), z0 = zoneOf(cur);
-    if (cv.width !== MW) { cv.width = MW; cv.height = MH; }
+    if (cv.width !== MW || cv.height !== MH) { cv.width = MW; cv.height = MH; }
     const c = cv.getContext('2d'); c.imageSmoothingEnabled = false;
     const R = (col, x, y, w, h) => { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
     const ell = (cx, cy, rx, ry, col) => { for (let dy = -ry; dy <= ry; dy++) { const w = Math.round(rx * Math.sqrt(Math.max(0, 1 - dy * dy / (ry * ry)))); R(col, cx - w, cy + dy, w * 2 + 1, 1); } };
@@ -109,14 +119,14 @@ MQ.Tower = (() => {
     if (lo === 1) { R('#257179', 0, yb, MW, BOT); R('#38b764', 0, yb, MW, 2); R(KK, 0, yb, MW, 1); ell(X0 + TW / 2, yb + 4, 6, 9, KK); }
     else { R(z0.wall, X0, yb, TW, BOT); for (let k = 0; k < 6; k++) R('#1a1c2c55', 0, yb + k * 2, MW, 2); }
   }
-  function mapHtml() {
+  function mapHtml(extra = '') {
     const {t, cur, lo, hi} = view(), z = zoneOf(cur), zs = Math.floor((cur - 1) / 100) * 100 + 1;
     // ikon di atas peta: 💎 Kristal (jendela status) & 🎁 Hadiah (daftar hadiah menara)
-    let h = `<div class="tmBar"><span class="tmZone">${z.icon} ${z.name}<small>Tingkat ${zs}–${Math.min(zs + 99, T.floors)} · 🏆 Rekor ${t.best}</small></span>` +
+    // info ringkas & ikon menempel di atas peta (zona + rekor kiri, 💎 🎁 kanan)
+    let h = `<div class="panel tMap"><canvas id="towerMap"></canvas>` +
+      `<div class="tmHud"><span class="tmZone" title="Tingkat ${zs}–${Math.min(zs + 99, T.floors)}">${z.icon} ${z.name}<br>🏆 Rekor ${t.best}</span>` +
       `<span class="tmBtns"><button class="tIconBtn${t.cry ? ' glow' : ''}" id="tCryBtn" aria-label="Kristal Menara">💎<b>${t.cry}</b></button>` +
-      `<button class="tIconBtn" id="tRewBtn" aria-label="Hadiah menara">🎁</button></span></div>` +
-      `<div class="panel tMap" style="aspect-ratio:${MW} / ${MH}"><canvas id="towerMap"></canvas>`;
-    if (hi < T.floors) h += `<span class="tmTop">☁️ Tingkat ${hi + 1}–${T.floors} tertutup awan…</span>`;
+      `<button class="tIconBtn" id="tRewBtn" aria-label="Hadiah menara">🎁</button></span></div>`;
     for (let f = lo; f <= hi; f++) {
       const cls = f <= t.best ? 'done' : f === cur ? 'now' : '', y = pct(yOf(f, hi) + FH / 2);
       h += `<span class="tmF ${cls}" style="top:${y}">${f <= t.best ? '✔ ' : ''}${f}</span>`;
@@ -127,8 +137,7 @@ MQ.Tower = (() => {
     const bf = Math.ceil(cur / T.block) * T.block, ids = place().bosses;
     if (bf <= hi && ids.length) { const id = ids[(bf / T.block) % ids.length];
       if (MQ.Pix.has(id)) h += `<img class="tmBossImg" alt="" src="${MQ.Pix.url(id, 2)}" style="top:${pct(yOf(bf, hi) + FH - 2 - 20)};height:${pct(20)}">`; }
-    if (lo > 1) h += `<span class="tmLow">▼ tingkat 1–${lo - 1}</span>`;
-    return h + '</div>';
+    return h + extra + '</div>';
   }
   let last = 0;
   (function loop(ms) {
@@ -156,14 +165,18 @@ MQ.Tower = (() => {
       setTimeout(() => UI.overlay({icon: '💎', title: 'Kristal Harian!', text: `Kamu mendapat ${T.daily} Kristal Menara hari ini. Pakai untuk menambah status di menara!`}), 300);
     }
     const done = t.at > T.floors, b = base(), add = buff(t);
-    const bossF = Math.ceil(t.at / T.block) * T.block;
-    $('towerBody').innerHTML = mapHtml() +
-      `<button class="dGo${done ? ' off' : ''}" id="towerGo">${done ? '🏆 Menara sudah ditaklukkan!' : `⚔️ Naik dari tingkat ${t.at}`}</button>` +
-      (done ? '' : `<small class="tGoNote">Musuh Lv ${lvAt(t.at)} · 👑 Bos di tingkat ${bossF} · 📘 Soal: ${HARD_NAME[hardAt(t.at)]}</small>`);
+    // tombol naik menempel di bawah peta; baris kecil = gambaran pertarungan berikutnya (level musuh & tingkat soal)
+    const go = `<div class="tmGo"><button class="dGo${done ? ' off' : ''}" id="towerGo">${done ? '🏆 Menara sudah ditaklukkan!' : `⚔️ Naik dari tingkat ${t.at}`}` +
+      (done ? '' : `<small>Musuh Lv ${lvAt(t.at)} · 📘 Soal ${HARD_NAME[hardAt(t.at)]}</small>`) + `</button></div>`;
+    $('towerBody').innerHTML = mapHtml(go);
+    const box = $('towerBody').querySelector('.tMap'), r = box.getBoundingClientRect();
+    if (r.width && fitMap(r.width, r.height, box.querySelector('.tmGo').offsetHeight + 10)) $('towerBody').innerHTML = mapHtml(go);
     drawMap($('towerMap'), performance.now() / 1000);
     if (!$('towerModal').hidden) (modal === 'cry' ? cryHtml : rewHtml)(); // jendela yang terbuka ikut diperbarui
   }
   UI.renderers.tower = render;
+  // ukuran layar berubah (HP diputar, jendela diubah): peta menara dihitung ulang
+  window.addEventListener('resize', () => { if ($('scr-tower').classList.contains('on') && isOpen()) render(); });
 
   /* ===== Jendela pop-up: 💎 Kristal (status menara) & 🎁 Hadiah ===== */
   let modal = '';
