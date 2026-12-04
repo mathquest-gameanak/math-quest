@@ -437,31 +437,36 @@ MQ.WorldMap = (() => {
   });
 
   /* Pilih peta Kelas 1–6. Kelas atas boleh diintip; tempatnya baru bisa dimainkan setelah lulus kelas sebelumnya (state.js unlocked). */
-  function renderKelasMenu() {
-    $('kelasMenu').innerHTML = [1, 2, 3, 4, 5, 6].map(k => {
+  function renderKelasMenu(menuId = 'kelasMenu') {
+    $(menuId).innerHTML = [1, 2, 3, 4, 5, 6].map(k => {
       const ada = !!Data.byKelas[k], sub = !ada ? '🚧 Segera' : S.grade >= k ? 'Bisa dimainkan' : `👀 Intip · lulus Kelas ${k - 1} untuk mulai`;
       return `<button class="modeOpt${k === S.kelas ? ' on' : ''}${ada ? '' : ' locked'}" data-k="${k}"><b>🎒 Kelas ${k}</b><small>${sub}</small></button>`;
     }).join('');
   }
-  $('btnKelas').addEventListener('click', e => {
-    e.stopPropagation();
-    const menu = $('kelasMenu');
-    if (menu.hidden) renderKelasMenu();
-    menu.hidden = !menu.hidden;
-    $('modeMenu').hidden = true;
-  });
-  document.addEventListener('click', e => { if (!e.target.closest('#kelasMenu')) $('kelasMenu').hidden = true; });
-  $('kelasMenu').addEventListener('click', e => {
-    const b = e.target.closest('.modeOpt');
-    if (!b) return;
-    const k = +b.dataset.k;
-    $('kelasMenu').hidden = true;
-    if (!Data.byKelas[k]) return UI.overlay({icon: '🚧', title: `Kelas ${k}`, text: 'Petualangan kelas ini sedang dibuat. Segera hadir!'});
-    if (k === S.kelas) return;
-    S.kelas = k; State.save();
-    MQ.Audio.sfx.toggle();
-    UI.renderers.map();
-  });
+  /* Tombol 🎒 Kelas: di Peta dan di Dungeon (2026-12-05), menu yang sama; setelah ganti, layar itu digambar ulang */
+  function kelasPicker(btnId, menuId, redraw) {
+    $(btnId).addEventListener('click', e => {
+      e.stopPropagation();
+      const menu = $(menuId);
+      if (menu.hidden) renderKelasMenu(menuId);
+      menu.hidden = !menu.hidden;
+      if (menuId === 'kelasMenu') $('modeMenu').hidden = true;
+    });
+    document.addEventListener('click', e => { if (!e.target.closest('#' + menuId)) $(menuId).hidden = true; });
+    $(menuId).addEventListener('click', e => {
+      const b = e.target.closest('.modeOpt');
+      if (!b) return;
+      const k = +b.dataset.k;
+      $(menuId).hidden = true;
+      if (!Data.byKelas[k]) return UI.overlay({icon: '🚧', title: `Kelas ${k}`, text: 'Petualangan kelas ini sedang dibuat. Segera hadir!'});
+      if (k === S.kelas) return;
+      S.kelas = k; setWorld(); State.save(); // data peta & dungeon ikut kelas baru
+      MQ.Audio.sfx.toggle();
+      redraw();
+    });
+  }
+  kelasPicker('btnKelas', 'kelasMenu', () => UI.renderers.map());
+  kelasPicker('dgKelas', 'dgKelasMenu', () => UI.renderers.dungeon());
 
   /* Pilihan tingkat kesulitan (dropdown): tingkat yang belum terbuka tetap terlihat dengan gembok & syaratnya */
   const LOCK_TEXT = ['', 'Lulus Ujian Naik Kelas (Normal) dulu', 'Lulus Ujian Pahlawan dulu'];

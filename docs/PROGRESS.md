@@ -571,5 +571,10 @@ Baca file ini + `GDD.md` di awal setiap sesi kerja. Perbarui setelah setiap taha
 - Masalah (orang tua mencoba Ujian Legenda Kelas 1): naga ujian selalu ≈ level anak + 4 (lvFloor), ujian wajib 12 soal → kalah setelah ±5 serangan (HP 240, Pertahanan 29, damage ±51).
 - `balance.combat.examHitPct {1: 7, 2: 9}`: satu serangan naga di ujian Pahlawan/Legenda paling besar 7% / 9% HP maksimal (±14 / ±11 serangan). Diuji: Ujian Legenda Kelas 1, HP 240 → 22 per serangan. SW `mq-v107`.
 
+### 2026-12-05 — Simulasi Menara & tombol Kelas di Dungeon
+- Simulasi Menara Kelas 2 (karakter Lv 49, equipment +10, semua benar, 2 dtk/soal, kristal dibagi rata): macet ±tingkat 200 tanpa KILAT, ±tingkat 350 bila selalu KILAT. Setelah macet, kristal harian (+3 ATK) tetap memberi ±2–4 tingkat per hari. Angka balance belum diubah (keputusan user).
+- Tombol 🎒 Kelas juga di judul layar Dungeon (`#dgKelas`/`#dgKelasMenu`); menu sama dengan Peta (`kelasPicker` di map.js, memanggil `setWorld()` agar daftar dungeon & menara ikut kelas). SW `mq-v108`.
+- Pending (user): suara pujian Kiki dari ElevenLabs, daftar kalimat di `docs/SUARA-PUJIAN.md`.
+
 ## Catatan dari anak (isi setelah anak bermain)
 - 2026-11-24: terasa kurang menantang → ditambah HP & serangan musuh berwaktu.

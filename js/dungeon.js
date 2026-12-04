@@ -81,7 +81,7 @@ MQ.Dungeon = (() => {
     draw(performance.now() / 1000);
   }
 
-  function render() { if (open) renderDetail(); else renderList(); }
+  function render() { $('dgKelas').textContent = `🎒 Kelas ${S.kelas}`; if (open) renderDetail(); else renderList(); }
   UI.renderers.dungeon = () => { open = null; render(); };
 
   $('dungeonList').addEventListener('click', e => {
