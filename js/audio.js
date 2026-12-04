@@ -261,10 +261,14 @@ MQ.Audio = (() => {
      File di audio/musik/ (mono 64 kbps). Belum termuat/gagal, atau Orang Tua mematikan "Musik baru" → chiptune "alt" (atau id yang sama).
      g = penyeimbang keras per lagu (target rata-rata ≈ -17 dB, setara chiptune). Kelas 2 (k2*) tetap chiptune. */
   const MP3 = {
-    home: {file: 'beranda', g: 1.29}, map: {file: 'peta', g: 0.63}, field: {file: 'lapangan', g: 0.99},
+    home: {file: 'beranda', g: 1.29}, map: {file: 'peta', g: 0.63}, field: {file: 'battle', g: 0.78}, // field = pertarungan biasa (Battle Theme B, The Cynic Project, CC0)
     dungeon: {file: 'dungeon', g: 0.95}, boss: {file: 'boss', g: 0.91}, exam: {file: 'ujian', g: 0.72},
     desa: {file: 'desa', alt: 'home', g: 1.23}, csCalm: {file: 'cerita', g: 0.88}, csVillain: {file: 'penjahat', g: 0.65},
-    csSad: {file: 'sedih', g: 1.8}, csWin: {file: 'gembira', g: 1.45}, ending: {file: 'ending', alt: 'csWin', g: 1.12}};
+    csSad: {file: 'sedih', g: 1.8}, csWin: {file: 'gembira', g: 1.45}, ending: {file: 'ending', alt: 'csWin', g: 1.12},
+    // dungeon = layar menu Dungeon (+ cadangan); tiap dungeon punya lagu sendiri (data.js "music")
+    dgGua: {file: 'dgGua', alt: 'dungeon', g: 0.69}, dgKapal: {file: 'dgKapal', alt: 'dungeon', g: 1.8}, dgPerpus: {file: 'dgPerpus', alt: 'dungeon', g: 0.73},
+    dgMenara: {file: 'dgMenara', alt: 'k2mesin', g: 1.8}, dgPetir: {file: 'dgPetir', alt: 'k2petir', g: 0.68},
+    dgSalju: {file: 'dgSalju', alt: 'k2salju', g: 0.79}}; // Icy Realm (The Cynic Project, CC0); Pabrik Angka tetap chiptune mesin k2mesin
   const MP3_GAIN = 0.9;
   let useMp3 = true;
   const mp3Buf = {}, mp3Load = {};

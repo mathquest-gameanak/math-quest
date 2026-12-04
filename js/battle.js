@@ -294,7 +294,14 @@ MQ.Battle = (() => {
     State.save();
     UI.show(B.mode === 'dungeon' ? 'dungeon' : 'map');
   }
-  els.btnExit.addEventListener('click', exit);
+  // ◀ Keluar/Peta: tanya dulu (dulu langsung keluar; mudah tertekan tidak sengaja). Waktu musuh berhenti selama pesan terbuka.
+  els.btnExit.addEventListener('click', () => {
+    if (!els['scr-battle'].classList.contains('on') || !els.overlay.hidden) return;
+    els['scr-battle'].classList.add('paused'); sfx.click();
+    UI.overlay({icon: '🚪', title: B.mode === 'dungeon' ? 'Keluar dari dungeon?' : 'Kembali ke peta?', text: 'Pertarungan ini akan berhenti.',
+      btn: '▶ Lanjut main', cb: () => els['scr-battle'].classList.remove('paused'),
+      btn2: 'Keluar', cb2: () => { els['scr-battle'].classList.remove('paused'); exit(); }});
+  });
   /* Jeda: memakai jendela pesan (waktu musuh & KILAT otomatis berhenti selama pesan terbuka); soal & jawaban diburamkan
      supaya tidak bisa dipikirkan diam-diam saat jeda. */
   document.getElementById('btnPause').addEventListener('click', () => {

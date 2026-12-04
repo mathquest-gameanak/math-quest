@@ -9,9 +9,18 @@ ending.mp3 = 15 - Credit Theme
 (diubah ke mono 64 kbps)
 beranda.mp3 = 33 - Calm Village
 peta.mp3 = 1 - Adventure Begin
-lapangan.mp3 = 35 - Adventure
 dungeon.mp3 = 21 - Dungeon
 ujian.mp3 = 5 - Peaceful
 penjahat.mp3 = 14 - Curse
 sedih.mp3 = 7 - Sad Theme
 gembira.mp3 = 20 - Good Time
+dgGua.mp3 = 2 - The Cave
+dgKapal.mp3 = 18 - Aquatic
+dgPerpus.mp3 = 32 - Manor
+dgMenara.mp3 = 19 - Ascension
+dgPetir.mp3 = 13 - Mystical
+audio/pilihan/ninja*.mp3 = jingle LevelUp, Success, Secret dari paket yang sama
+
+Musik: The Cynic Project (cynicmusic), OpenGameArt, lisensi CC0 (dicek 2026-12-04)
+battle.mp3  = Battle Theme B for RPG  https://opengameart.org/content/battle-theme-b-for-rpg
+dgSalju.mp3 = Icy Realm (Seven and Eight)  https://opengameart.org/content/icy-realm-seven-and-eight

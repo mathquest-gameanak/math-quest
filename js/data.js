@@ -240,15 +240,15 @@ MQ.Data = {
      dungeon: true, desc: 'Mesin angka rusak! Bantu menyusun bilangan lagi.', topic: 'Bilangan 1.000, tambah & kurang bersusun',
      spec: {kinds: ['ratusan', 'nilai', 'lompat', 'bersusun', 'kurangSusun'], max: 100}, mobs: ['robotKecil', 'siputHijau'], boss: 'rajaRobot',
      reward: {coins: 30, items: {ramuan: 2, mahkota: 1, rodaGigi: 2}}},
-    {id: 'k2menaraJam', kelas: 2, music: 'k2mesin', pace: 1.5, name: 'Menara Jam', icon: '🕰️', req: 'k2waktu', lv: [22, 25], rooms: 6, keyRoom: 3, key: 'awanHujan',
+    {id: 'k2menaraJam', kelas: 2, music: 'dgMenara', pace: 1.5, name: 'Menara Jam', icon: '🕰️', req: 'k2waktu', lv: [22, 25], rooms: 6, keyRoom: 3, key: 'awanHujan',
      dungeon: true, desc: 'Jam raksasa berhenti berdetak. Perbaiki waktunya!', topic: 'Panjang, air, waktu & uang',
      spec: {kinds: ['cm', 'air', 'jam', 'durasi', 'uang']}, mobs: ['robotMeteran', 'robotJam'], boss: 'rajaAwan',
      reward: {coins: 40, items: {ramuan: 2, mahkota: 2, pasirWaktu: 2}}},
-    {id: 'k2guaPetir', kelas: 2, music: 'k2petir', pace: 1.3, name: 'Gua Petir', icon: '⚡', req: 'k2kali2', lv: [26, 28], rooms: 7, keyRoom: 4, key: 'rajaSiput',
+    {id: 'k2guaPetir', kelas: 2, music: 'dgPetir', pace: 1.3, name: 'Gua Petir', icon: '⚡', req: 'k2kali2', lv: [26, 28], rooms: 7, keyRoom: 4, key: 'rajaSiput',
      dungeon: true, desc: 'Petir menyambar di dalam gua. Kalahkan dengan perkalian!', topic: 'Perkalian 1–9',
      spec: {kinds: ['kaliTabel', 'kaliTabel', 'kaliPola', 'kaliCerita', 'kaliArti']}, mobs: ['siputKali', 'awanPetir'], boss: 'rajaPetir',
      reward: {coins: 50, items: {ramuan: 2, mahkota: 2, kristalPetir: 2}}},
-    {id: 'k2istanaSalju', kelas: 2, music: 'k2salju', pace: 1.4, name: 'Istana Salju', icon: '❄️', req: 'k2pecahan', lv: [29, 31], rooms: 7, keyRoom: 4, key: 'robotBatu',
+    {id: 'k2istanaSalju', kelas: 2, music: 'dgSalju', pace: 1.4, name: 'Istana Salju', icon: '❄️', req: 'k2pecahan', lv: [29, 31], rooms: 7, keyRoom: 4, key: 'robotBatu',
      dungeon: true, desc: 'Istana es penuh bangun dan pecahan. Siapa penjaganya?', topic: 'Bangun, bilangan 10.000 & pecahan',
      spec: {kinds: ['segi', 'kotak', 'ribuan', 'pecahan']}, mobs: ['awanSalju', 'siputKali'], boss: 'rajaRobotEmas',
      reward: {coins: 60, items: {ramuan: 3, mahkota: 2, esAbadi: 2}}}
@@ -258,15 +258,15 @@ MQ.Data = {
      rooms ruang beruntun, HP tidak pulih; ruang keyRoom = monster kunci (key), ruang terakhir = bos, lalu peti.
      Cerita: adegan "<id>-intro", "<id>-key", "<id>-end" di story.js (tampil sekali). Bisa diulang untuk latihan & XP. */
   dungeons: [
-    {id: 'guaPola', pace: 1.3, name: 'Gua Pola', icon: '🕳️', req: 'bukit', lv: [5, 8], rooms: 5, keyRoom: 3, key: 'penjagaPola',
+    {id: 'guaPola', music: 'dgGua', pace: 1.3, name: 'Gua Pola', icon: '🕳️', req: 'bukit', lv: [5, 8], rooms: 5, keyRoom: 3, key: 'penjagaPola',
      dungeon: true, desc: 'Bantu Momo menyelamatkan keluarganya.', topic: 'Pola & bentuk',
      spec: {kinds: ['pola', 'bentuk', 'kelompok', 'susun']}, mobs: ['lendirBatu', 'jamurBatu', 'kelelawar'], boss: 'rajaBatu',
      reward: {coins: 15, items: {ramuan: 1, mahkota: 1, kristalPola: 2}}},
-    {id: 'kapalKaram', pace: 1.2, name: 'Kapal Karam', icon: '⛵', req: 'danau', lv: [7, 10], rooms: 6, keyRoom: 3, key: 'kepitingBesar',
+    {id: 'kapalKaram', music: 'dgKapal', pace: 1.2, name: 'Kapal Karam', icon: '⛵', req: 'danau', lv: [7, 10], rooms: 6, keyRoom: 3, key: 'kepitingBesar',
      dungeon: true, desc: 'Bantu Kapten Kumis mencari hartanya.', topic: 'Tambah & kurang sampai 20',
      spec: {kinds: ['tambah', 'kurang', 'isi', 'hitung', 'cerita'], max: 20}, mobs: ['kepiting', 'lendirLaut'], boss: 'rajaKepiting',
      reward: {coins: 25, items: {ramuan: 2, mahkota: 1, mutiara: 2}}},
-    {id: 'perpustakaan', pace: 1.4, name: 'Perpustakaan Tua', icon: '📚', req: 'lembah', lv: [10, 13], rooms: 7, keyRoom: 4, key: 'hantuTinta',
+    {id: 'perpustakaan', music: 'dgPerpus', pace: 1.4, name: 'Perpustakaan Tua', icon: '📚', req: 'lembah', lv: [10, 13], rooms: 7, keyRoom: 4, key: 'hantuTinta',
      dungeon: true, desc: 'Bantu Hantu Buku merapikan nomor halaman.', topic: 'Bilangan sampai 20 & diagram',
      spec: {kinds: ['urutan', 'belasan', 'banding', 'data', 'turus'], max: 20}, mobs: ['hantuKertas', 'kelelawarBuku'], boss: 'rajaTinta',
      reward: {coins: 35, items: {ramuan: 2, mahkota: 2, tinta: 2}}}

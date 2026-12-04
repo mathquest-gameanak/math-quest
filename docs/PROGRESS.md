@@ -519,5 +519,11 @@ Baca file ini + `GDD.md` di awal setiap sesi kerja. Perbarui setelah setiap taha
 - Orang Tua → **Musik baru** (`settings.mp3Music`, bawaan Nyala). Mati = semua chiptune; lagu yang sedang main langsung berganti.
 - `main.js`: versi baru (SW `controllerchange`) → halaman dimuat ulang sekali; bila sedang bertarung/cutscene, ditunda sampai pindah layar (`MQ.needReload` di `UI.show`). SW `mq-v95`.
 
+### 2026-12-04 — Musik battle & dungeon, jingle Ninja, konfirmasi keluar
+- Pertarungan biasa: Battle Theme B (The Cynic Project, OpenGameArt, CC0) menggantikan Adventure (`lapangan.mp3` dihapus).
+- Layar menu Dungeon memakai lagu `dungeon`. Tiap dungeon punya lagu sendiri (data.js `music`): Gua Pola = The Cave, Kapal Karam = Aquatic, Perpustakaan Tua = Manor, Menara Jam = Ascension, Gua Petir = Mystical, Istana Salju = Icy Realm (The Cynic Project, CC0). Pabrik Angka tetap chiptune mesin `k2mesin`. Cadangan chiptune lewat `alt`.
+- Coba Suara: pilihan baru jingle Ninja Adventure (jawaban benar, naik level, medali, peti). Bawaan tidak diubah.
+- Battle: tombol ◀ Keluar/Peta kini bertanya dulu (Lanjut main / Keluar); waktu musuh berhenti selama pesan terbuka. SW `mq-v96`.
+
 ## Catatan dari anak (isi setelah anak bermain)
 - 2026-11-24: terasa kurang menantang → ditambah HP & serangan musuh berwaktu.
