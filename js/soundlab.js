@@ -11,11 +11,11 @@ MQ.SoundLab = (() => {
 
   /* [efek, judul, keterangan, [[idFile, label], ...]] — file di audio/pilihan/<id>.mp3 */
   const SLOTS = [
-    ['correct', '✅ Jawaban benar', 'berbunyi sangat sering', [['ninjaSuccess1', 'Ninja 1'], ['ninjaSuccess2', 'Ninja 2'], ['nes01', '8-bit 1'], ['nes09', '8-bit 2'], ['nes14', '8-bit 3'], ['pizzi01', 'Petik'], ['steel01', 'Steel drum'], ['pep1', 'Pep'], ['highUp', 'Naik']]],
-    ['wrong', '❌ Jawaban salah', 'sebaiknya lembut, tidak menakutkan', [['lowDown', 'Turun'], ['phaserDown1', 'Phaser'], ['nes04', '8-bit'], ['pizzi03', 'Petik'], ['twoTone1', 'Dua nada']]],
-    ['slash', '⚔️ Pahlawan menyerang', '', [['punchM', 'Pukul'], ['punchH', 'Pukul keras'], ['woodM', 'Kayu'], ['softH', 'Empuk']]],
-    ['crit', '⚡ Kritikal / KILAT', '', [['powerUp1', 'Power 1'], ['powerUp5', 'Power 2'], ['zap1', 'Zap'], ['phaserUp1', 'Phaser'], ['bellH', 'Lonceng']]],
-    ['hurt', '💥 Pahlawan terkena', '', [['punchH2', 'Pukul'], ['softM', 'Empuk'], ['plateL', 'Logam']]],
+    ['correct', '✅ Jawaban benar', 'berbunyi sangat sering', [['ninjaSuccess1', 'Ninja 1'], ['ninjaSuccess2', 'Ninja 2'], ['njAccept3', 'Ninja 3'], ['nes01', '8-bit 1'], ['nes09', '8-bit 2'], ['nes14', '8-bit 3'], ['pizzi01', 'Petik'], ['steel01', 'Steel drum'], ['pep1', 'Pep'], ['highUp', 'Naik']]],
+    ['wrong', '❌ Jawaban salah', 'sebaiknya lembut, tidak menakutkan', [['njCancel2', 'Ninja 1'], ['njCancel', 'Ninja 2'], ['lowDown', 'Turun'], ['phaserDown1', 'Phaser'], ['nes04', '8-bit'], ['pizzi03', 'Petik'], ['twoTone1', 'Dua nada']]],
+    ['slash', '⚔️ Pahlawan menyerang', '', [['njSlash', 'Ninja 1'], ['njSlash3', 'Ninja 2'], ['njSlash5', 'Ninja 3'], ['punchM', 'Pukul'], ['punchH', 'Pukul keras'], ['woodM', 'Kayu'], ['softH', 'Empuk']]],
+    ['crit', '⚡ Kritikal / KILAT', '', [['njExplosion', 'Ninja ledak'], ['njExplosion4', 'Ninja ledak besar'], ['njHit7', 'Ninja pukul'], ['njPowerUp1', 'Ninja power'], ['powerUp1', 'Power 1'], ['powerUp5', 'Power 2'], ['zap1', 'Zap'], ['phaserUp1', 'Phaser'], ['bellH', 'Lonceng']]],
+    ['hurt', '💥 Pahlawan terkena', '', [['njHit5', 'Ninja 1'], ['njHit1', 'Ninja 2'], ['njHit3', 'Ninja 3'], ['punchH2', 'Pukul'], ['softM', 'Empuk'], ['plateL', 'Logam']]],
     ['defeat', '👾 Monster kalah', '', [['nes05', '8-bit 1'], ['nes07', '8-bit 2'], ['phaseJump1', 'Lompat']]],
     ['levelUp', '⬆️ Naik level', '', [['nes00', '8-bit panjang'], ['nes13', '8-bit'], ['pizzi13', 'Petik'], ['steel13', 'Steel drum'], ['sax13', 'Saksofon'], ['powerUp10', 'Power'], ['ninjaLevelUp1', 'Ninja 1'], ['ninjaLevelUp2', 'Ninja 2'], ['ninjaLevelUp3', 'Ninja 3']]],
     ['fanfare', '🏅 Medali / hadiah besar', '', [['nes12', '8-bit 1'], ['nes11', '8-bit 2'], ['steel12', 'Steel drum'], ['hit12', 'Hentak'], ['ninjaSuccess3', 'Ninja 1'], ['ninjaSuccess4', 'Ninja 2']]],

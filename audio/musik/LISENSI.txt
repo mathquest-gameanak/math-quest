@@ -24,3 +24,5 @@ audio/pilihan/ninja*.mp3 = jingle LevelUp, Success, Secret dari paket yang sama
 Musik: The Cynic Project (cynicmusic), OpenGameArt, lisensi CC0 (dicek 2026-12-04)
 battle.mp3  = Battle Theme B for RPG  https://opengameart.org/content/battle-theme-b-for-rpg
 dgSalju.mp3 = Icy Realm (Seven and Eight)  https://opengameart.org/content/icy-realm-seven-and-eight
+
+Efek suara audio/pilihan/nj*.mp3 = Ninja Adventure Sound Effects (Pixel-Boy & AAA), CC0, sepaket dengan musik di atas (dikeraskan).

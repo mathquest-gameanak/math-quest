@@ -351,7 +351,8 @@ MQ.Audio = (() => {
   /* ===== Pilihan suara (Orang Tua → 🎧 Coba Suara) =====
      DEFAULT_PICKS = pilihan bawaan (dipilih orang tua 2026-11-25); file di audio/pilihan/<id>.mp3.
      HP ini bisa menimpa per efek (localStorage); '-' = pakai suara lama (buatan kode / rekaman di atas). */
-  const DEFAULT_PICKS = {correct: 'pizzi01', wrong: 'pizzi03', crit: 'zap1', hurt: 'plateL', defeat: 'nes07',
+  // 2026-12-04: serang, kritikal, benar, salah & terkena → efek Ninja Adventure (CC0, sepaket dengan musik). Pilihan lama tetap ada di Coba Suara.
+  const DEFAULT_PICKS = {correct: 'ninjaSuccess1', wrong: 'njCancel2', slash: 'njSlash', crit: 'njExplosion', hurt: 'njHit5', defeat: 'nes07',
     levelUp: 'nes00', click: 'uiRoll1', potion: 'phaserUp3'};
   const PICK_KEY = 'mathQuest.sfxPick';
   let saved = {};
