@@ -272,6 +272,7 @@ MQ.Audio = (() => {
     dgSalju: {file: 'dgSalju', alt: 'k2salju', g: 0.79},
     // 2026-12-05: medan Kelas 2 → lagu pertarungan yang sama dengan Kelas 1; Pabrik Angka → lagu Menara Jam (sama-sama mesin)
     k2kota: {file: 'battle', g: 0.78}, k2alam: {file: 'battle', g: 0.78}, k2hujan: {file: 'battle', g: 0.78},
+    tower: {file: 'dgMenara', alt: 'boss', g: 1.8}, // 🗼 Menara Tanpa Akhir: Ascension
     k2petir: {file: 'battle', g: 0.78}, k2salju: {file: 'battle', g: 0.78}, k2mesin: {file: 'dgMenara', g: 1.8}}; // Icy Realm (The Cynic Project, CC0); Pabrik Angka tetap chiptune mesin k2mesin
   const MP3_GAIN = 0.9;
   let useMp3 = true;

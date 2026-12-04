@@ -540,5 +540,10 @@ Baca file ini + `GDD.md` di awal setiap sesi kerja. Perbarui setelah setiap taha
 - Peta: tombol Kelas & Pahlawan boleh 2 baris, huruf 12 px → tidak keluar judul di HP 375 px.
 - Jawaban kata (≥7 huruf, mis. "Persegi panjang") → kelas `.word` + `MQ.UI.fitWords`: huruf dikecilkan sampai tiap kata muat utuh, semua tombol sama besar (pertarungan, Kelas, Kiki). SW `mq-v99`.
 
+### 2026-12-05 — 🗼 Menara Tanpa Akhir (GDD §16)
+- `js/tower.js` (layar `scr-tower`, kartu di atas daftar Dungeon), `balance.js → tower`, simpanan `S.tower[kelas]` (save v14), `State.setTowerBuff` (status menara hanya selama pertarungan menara).
+- battle.js mode `tower`: blok 5 tingkat (`B.from` + titik), bos acak dari bos/monster kunci kelas itu, monster dari semua area & dungeon kelas itu, soal = spec area acak, 2 monster mulai tingkat 6 (35%), tanpa XP, bos 15 koin + 1 bahan, kalah → keluar tanpa pingsan.
+- 10 medali `menara*` + 4 kostum baru (hero.js). Diuji 375×812: Kristal harian, +Serangan 71→74 hanya di menara, tingkat 1–5 Lv 55, bos → +1 Kristal, tingkat 6 Lv 60 + 2 monster, kalah → mulai lagi tingkat 6, level pahlawan tetap. SW `mq-v100`.
+
 ## Catatan dari anak (isi setelah anak bermain)
 - 2026-11-24: terasa kurang menantang → ditambah HP & serangan musuh berwaktu.

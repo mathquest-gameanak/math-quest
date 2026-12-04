@@ -140,6 +140,12 @@ MQ.Collection = (() => {
     {id: 'fashion5', icon: '👑', name: 'Bintang Mode', desc: 'Beli 5 barang di Toko Fashion', target: 5, val: fashionCount, reward: {coins: 100}},
     {id: 'kelas10', icon: '🎓', name: 'Murid Teladan', desc: 'Selesaikan 10 pelajaran di Kelas', target: 10, val: () => S.lessonsDone || 0, reward: {coins: 30}},
     {id: 'pandai', icon: '🔨', name: 'Si Pandai Besi', desc: 'Buat 1 barang di Pandai Besi', target: 1, val: () => S.crafted, reward: {coins: 10}},
+    // 🗼 Menara Tanpa Akhir (2026-12-05): rekor tingkat tertinggi dari semua menara
+    ...[[10, '🗼', 'Pendaki Menara', {coins: 50}], [25, '🥷', 'Ninja Menara', {costume: 'ikatKepala'}], [50, '🧗', 'Pendaki Tangguh', {coins: 150}],
+        [100, '🏯', 'Raja Menara', {costume: 'mahkotaMenara'}], [150, '🌠', 'Bintang Menara', {coins: 300}], [200, '⛰️', 'Penakluk Awan', {coins: 400}],
+        [300, '🐲', 'Penjinak Naga', {costume: 'helmNaga'}], [500, '🌌', 'Penjelajah Langit', {coins: 1000}], [750, '🪐', 'Penguasa Bintang', {coins: 1500}],
+        [1000, '👑', 'Penakluk Menara', {costume: 'mahkotaKosmik'}]]
+      .map(([n, icon, name, reward]) => ({id: 'menara' + n, icon, name, desc: `Capai tingkat ${n} di Menara`, target: n, val: () => (MQ.Tower ? MQ.Tower.bestAll() : 0), reward})),
     {id: 'rajin5', icon: '📅', name: 'Anak Rajin', desc: 'Bermain di 5 hari berbeda', target: 5, val: () => Object.keys(S.days).length, reward: {coins: 30}}
   ];
   const rewardText = r => (r.costume ? `Kostum ${Hero.COSTUMES[r.costume].name}` : `${r.coins} koin`);

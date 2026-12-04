@@ -5,6 +5,8 @@
      arena   : Arena Latihan — seperti field, soal & monster mengikuti level pemain
      dungeon : beberapa ruang beruntun (pahlawan berjalan antar ruang), HP TIDAK pulih; HP habis = keluar; ruang terakhir = bos + peti
      exam    : Ujian Naik Kelas — sejumlah soal campuran, musuh tidak menyerang, lulus bila cukup benar
+     tower   : 🗼 Menara Tanpa Akhir (tower.js) — satu jalan = 1 blok 5 tingkat (tingkat ke-5 = bos), tanpa XP,
+               status + Kristal Menara, HP habis = keluar (tanpa istirahat pingsan), main lagi dari awal blok
 
    Serangan musuh berwaktu: bar "serangan" terisi selama soal tampil. Saat penuh, musuh menyerang.
    Jeda tiap monster berbeda (Data.styles / monster.spd) × pace tempat. Jawaban salah = musuh langsung menyerang.
@@ -62,6 +64,7 @@ MQ.Battle = (() => {
   const mods = () => B.mods || NONE;
   const later = (fn, ms) => { const r = B.run; setTimeout(() => { if (r === B.run) fn(); }, ms); };
   const kills = () => S.fieldKills[B.field.id] || 0;
+  const floor = () => (B.from || 1) + B.stage; // tingkat menara sekarang
   const quest = (type, val) => { if (MQ.Quests) MQ.Quests.track(type, val); }; // misi harian
 
 
@@ -84,6 +87,8 @@ MQ.Battle = (() => {
     } else if (B.mode === 'arena') {
       const cur = kills() + 1, bossAt = Math.ceil(cur / 5) * 5; // Arena: bos setiap monster ke-5
       els.count.textContent = B.isBoss ? '👑 Pertarungan bos!' : `Bos setelah ${bossAt - cur} monster lagi`;
+    } else if (B.mode === 'tower') {
+      els.count.textContent = `🗼 Tingkat ${floor()}` + (B.isBoss ? ' · 👑 Bos!' : '');
     } else els.count.textContent = ''; // area & dungeon: kemajuan ditunjukkan bar titik di arena
     renderDots();
   }
@@ -146,6 +151,7 @@ MQ.Battle = (() => {
   function monsterLevel() {
     const M = BAL.monster;
     if (B.mode === 'arena') return S.level + (B.isBoss ? M.bossLevelBonus : 0);
+    if (B.mode === 'tower') return MQ.Tower.lvAt(floor()); // naik +5 per blok 5 tingkat (bos = level blok, tapi HP & damage bos)
     const [lo, hi] = B.field.lv;
     // area: naik merata dari level awal (titik 1) ke level akhir (titik 4); dungeon: +1 tiap ruang
     const steps = B.mode === 'dungeon' ? B.room - 1 : Math.floor((hi - lo) * Math.min(B.stage, 3) / 3);
@@ -213,6 +219,7 @@ MQ.Battle = (() => {
   function knockedOut() {
     B.locked = true; B.combo = 0;
     State.save();
+    if (B.mode === 'tower') return later(() => towerEnd(false), 900); // menara: keluar saja, tanpa istirahat pingsan
     // Pingsan: istirahat beberapa menit + pelajaran tentang soal yang paling sering salah
     const weak = Object.entries(B.wrongs || {}).sort((a, b) => b[1] - a[1])[0];
     const kind = weak ? weak[0] : (B.q && B.q.kind) || 'tambah', max = (B.field.spec && B.field.spec.max) || 10;
@@ -239,17 +246,21 @@ MQ.Battle = (() => {
     if (MQ.Daily && !MQ.Daily.gate()) return; // batas main harian / jam tidur dari orang tua
     B.run++; B.wrongs = {}; B.potUsed = 0; // ramuan yang sudah diminum di pertarungan ini
     B.field = place; B.combo = 0; B.q = null; B.last = ''; B.room = 0;
-    B.mode = place.exam ? 'exam' : place.dungeon ? 'dungeon' : place.id === 'arena' ? 'arena' : 'field';
+    B.mode = place.exam ? 'exam' : place.dungeon ? 'dungeon' : place.tower ? 'tower' : place.id === 'arena' ? 'arena' : 'field';
+    B.from = B.mode === 'tower' ? place.from : 1; // tingkat pertama jalan menara ini (awal blok)
     B.tier = B.mode === 'dungeon' ? (opt.tier || 0) : 0;
     B.story = B.mode === 'field' || B.mode === 'exam' ? storyMode() : 0; // 0 Normal, 1 Pahlawan, 2 Legenda
     B.examAtk = B.mode === 'exam' && B.story > 0; // ujian Pahlawan/Legenda: musuh tetap menyerang
-    B.mods = B.mode === 'dungeon' ? BAL.tiers[B.tier] : MQ.Calc.modeCfg(B.story, S.kelas);
+    const TW = BAL.tower;
+    B.mods = B.mode === 'dungeon' ? BAL.tiers[B.tier] : B.mode === 'tower' ? {lvAdd: 0, hpMul: TW.hpMul, dmgMul: TW.dmgMul, speedMul: TW.speedMul, rewardMul: 1}
+      : MQ.Calc.modeCfg(B.story, S.kelas);
+    State.setTowerBuff(B.mode === 'tower' ? MQ.Tower.buff() : null); // status menara hanya di menara
     B.other = null;
     if (B.mode === 'exam') B.exam = {i: 0, ok: 0, wrong: {}, qs: makeExam()};
     if (B.mode === 'dungeon') sfx.door(); // pintu dungeon berderit terbuka
     S.hp = State.maxHp();
     els.fieldName.textContent = place.name + (B.mode === 'dungeon' ? ' ' + '⭐'.repeat(B.tier + 1) : STORY_STARS[B.story]);
-    els.btnExit.textContent = B.mode === 'dungeon' ? '◀ Keluar' : '◀ Peta';
+    els.btnExit.textContent = B.mode === 'dungeon' || B.mode === 'tower' ? '◀ Keluar' : '◀ Peta';
     els.modes.hidden = B.mode !== 'arena'; // pilihan jenis soal hanya di Arena Latihan
     els.atkBar.hidden = (B.mode === 'exam' && !B.examAtk) || S.settings.santai; // ujian & Mode Santai: musuh tidak menyerang berwaktu
     els.fx.innerHTML = '';
@@ -257,9 +268,10 @@ MQ.Battle = (() => {
     // Jalur: area = 5 titik, dungeon = ruang-ruangnya, Arena/Ujian = tanpa jalur
     B.stage = 0; B.chest = null; B.chestDone = false;
     B.stops = B.mode === 'field' ? ['', '', 'mini', '', 'boss']
+      : B.mode === 'tower' ? ['', '', '', '', 'boss']
       : B.mode === 'dungeon' ? Array.from({length: place.rooms}, (_, i) => (i === place.rooms - 1 ? 'boss' : i + 1 === place.keyRoom ? 'mini' : '')) : [];
     UI.show('battle');
-    Scene.setup(place.id, B.stops);
+    Scene.setup(place.scene || place.id, B.stops);
     Scene.setHero({draw: MQ.Hero.currentCanvas}); // penampilan + equipment terbaru, beranimasi
     Scene.start();
     updateHud();
@@ -291,14 +303,15 @@ MQ.Battle = (() => {
     B.run++; B.locked = true;
     Scene.stop();
     if (playSecs >= 1) { State.logDay('t', Math.round(playSecs)); playSecs = 0; } // sisa waktu main yang belum tercatat
+    State.setTowerBuff(null);
     State.save();
-    UI.show(B.mode === 'dungeon' ? 'dungeon' : 'map');
+    UI.show(B.mode === 'dungeon' ? 'dungeon' : B.mode === 'tower' ? 'tower' : 'map');
   }
   // ◀ Keluar/Peta: tanya dulu (dulu langsung keluar; mudah tertekan tidak sengaja). Waktu musuh berhenti selama pesan terbuka.
   els.btnExit.addEventListener('click', () => {
     if (!els['scr-battle'].classList.contains('on') || !els.overlay.hidden) return;
     els['scr-battle'].classList.add('paused'); sfx.click();
-    UI.overlay({icon: '🚪', title: B.mode === 'dungeon' ? 'Keluar dari dungeon?' : 'Kembali ke peta?', text: 'Pertarungan ini akan berhenti.',
+    UI.overlay({icon: '🚪', title: B.mode === 'dungeon' ? 'Keluar dari dungeon?' : B.mode === 'tower' ? 'Keluar dari menara?' : 'Kembali ke peta?', text: 'Pertarungan ini akan berhenti.',
       btn: '▶ Lanjut main', cb: () => els['scr-battle'].classList.remove('paused'),
       btn2: 'Keluar', cb2: () => { els['scr-battle'].classList.remove('paused'); exit(); }});
   });
@@ -316,6 +329,7 @@ MQ.Battle = (() => {
   function pairHere() {
     if (B.isBoss || B.isKey || B.isMini) return false;
     if (B.mode === 'field') return ((BAL.pairs.story || {})[B.story] || []).includes(B.stage);
+    if (B.mode === 'tower') return floor() >= BAL.tower.pairFrom && Math.random() < BAL.tower.pairChance;
     if (B.mode === 'dungeon') return B.tier === 1 ? B.room === B.field.rooms - 1 : B.tier === 2 ? B.room % 2 === 0 : false;
     return false;
   }
@@ -327,9 +341,10 @@ MQ.Battle = (() => {
     if (B.mode === 'dungeon') { B.room = B.stage + 1; B.isBoss = B.room === f.rooms; }
     else if (B.mode === 'exam') B.isBoss = true;
     else if (B.mode === 'field') { B.isBoss = B.stops[B.stage] === 'boss'; B.isMini = B.stops[B.stage] === 'mini'; }
+    else if (B.mode === 'tower') B.isBoss = B.stops[B.stage] === 'boss';
     else B.isBoss = (kills() + 1) % 5 === 0;
     B.isKey = B.mode === 'dungeon' && !B.isBoss && !!f.key && B.room === f.keyRoom; // monster kunci di tengah dungeon
-    let id = B.isKey ? f.key : B.isMini && f.mini ? f.mini : f.boss;
+    let id = B.isKey ? f.key : B.isMini && f.mini ? f.mini : f.bosses ? f.bosses[rand(0, f.bosses.length - 1)] : f.boss; // menara: bos acak
     if (!B.isBoss && !B.isKey && !(B.isMini && f.mini)) { // mini bos tanpa monster khusus = monster biasa yang lebih besar // monster biasa: acak, jangan sama berturut-turut
       const pool = f.mobs.filter(m => m !== B.last);
       id = pool.length ? pool[rand(0, pool.length - 1)] : f.mobs[0];
@@ -367,6 +382,7 @@ MQ.Battle = (() => {
     }
     renderOther();
     updateHP();
+    if (B.mode === 'tower') updateHud(); // tingkat menara di atas arena
     battleMusic();
   }
 
@@ -380,7 +396,8 @@ MQ.Battle = (() => {
     let q;
     if (B.mode === 'exam') q = B.exam.qs[B.exam.i];
     else {
-      const spec = B.field.spec || Questions.specForLevel(S.level, S.mode);
+      // menara: materi gabungan = spec area acak dari kelas itu
+      const spec = B.field.specs ? B.field.specs[rand(0, B.field.specs.length - 1)] : B.field.spec || Questions.specForLevel(S.level, S.mode);
       const key = x => x.text + '|' + x.ans + '|' + (x.view || '');
       let tries = 0;
       do { q = Questions.make(spec); } while (B.q && key(q) === key(B.q) && ++tries < 5); // hindari soal kembar
@@ -482,7 +499,9 @@ MQ.Battle = (() => {
     sfx.defeat();
     S.monsters++;
     MQ.Collection.recordKill(B.monId); // Buku Monster
-    if (!dungeon) S.fieldKills[f.id] = kills() + 1;
+    const tower = B.mode === 'tower';
+    if (!dungeon && !tower) S.fieldKills[f.id] = kills() + 1;
+    if (tower && !otherAlive) MQ.Tower.floorDone(floor()); // rekor tingkat
     quest('kill'); if (wasBoss) quest('boss');
     // Di luar dungeon, HP pulih 20% setiap mengalahkan monster
     if (!dungeon) {
@@ -492,27 +511,27 @@ MQ.Battle = (() => {
     // XP berkurang jika pemain sudah jauh di atas level tempat (Arena: selalu penuh)
     // XP sesuai level monster; dikurangi jika pemain jauh lebih kuat (kecuali Arena). Rumus di balance.js.
     const X = BAL.xp;
-    let gain = (X.monsterBase + X.perMonsterLevel * B.mLv) * (wasBoss ? X.bossMul : wasKey ? 2 : 1);
+    let gain = tower ? 0 : (X.monsterBase + X.perMonsterLevel * B.mLv) * (wasBoss ? X.bossMul : wasKey ? 2 : 1); // menara: tanpa XP
     const gap = S.level - B.mLv;
     // area yang belum ditamatkan di tingkat ini: XP selalu penuh (belajar materi baru tetap menaikkan level)
     const doneList = B.story === 2 ? S.legendCleared : B.story === 1 ? S.heroCleared : S.cleared;
     const fresh = X.firstClearFull && B.mode === 'field' && !doneList.includes(f.id);
     const factor = B.mode === 'arena' || fresh || gap < X.penaltyFrom ? 1 : Math.max(X.minFactor, 1 - X.penaltyStep * (gap - X.penaltyFrom + 1));
-    gain = Math.max(1, Math.round(gain * factor * (1 + State.effect('xp') / 100))); // + aksesori XP
-    if (factor < 1) showFloat('XP kecil: musuh terlalu lemah', 'loot', 0.8);
-    showFloat(`+${gain} XP`, 'xp');
-    const lvBefore = S.level, leveled = State.addXp(gain);
+    gain = tower ? 0 : Math.max(1, Math.round(gain * factor * (1 + State.effect('xp') / 100))); // + aksesori XP
+    if (factor < 1 && !tower) showFloat('XP kecil: musuh terlalu lemah', 'loot', 0.8);
+    if (!tower) showFloat(`+${gain} XP`, 'xp');
+    const lvBefore = S.level, leveled = gain > 0 && State.addXp(gain);
     const ptsGot = MQ.Calc.pointsTotal(S.level) - MQ.Calc.pointsTotal(lvBefore);
 
     // Hadiah: koin + bahan. Bos: lebih banyak koin, 3 bahan, dan 1 Mahkota Kecil.
     const mon = Data.monsters[B.monId];
     const R = BAL.rewards;
-    const coins = Math.round(((wasBoss ? R.coinsBoss : rand(R.coinsNormal[0], R.coinsNormal[1])) + State.effect('coins')) * mods().rewardMul);
+    const coins = Math.round(((wasBoss ? (tower ? BAL.tower.coinsBoss : R.coinsBoss) : rand(R.coinsNormal[0], R.coinsNormal[1])) + State.effect('coins')) * mods().rewardMul);
     S.coins += coins;
     showFloat(`+${coins} koin`, 'coin', 0.25);
     Scene.coins(Math.min(10, coins), B.slot); // koin melompat keluar lalu terbang ke pojok (dompet)
     later(sfx.coin, 300);
-    const loot = wasBoss ? [[mon.drop, R.bossDrops], ['mahkota', 1]] : Math.random() < R.dropChance ? [[mon.drop, 1]] : [];
+    const loot = wasBoss && !tower ? [[mon.drop, R.bossDrops], ['mahkota', 1]] : wasBoss ? [[mon.drop, 1]] : Math.random() < R.dropChance ? [[mon.drop, 1]] : [];
     loot.forEach(([id, n], i) => { State.addItem(id, n); showFloat(`+${n} ${Data.items[id].name}`, 'loot', 0.5 + i * 0.25); });
     if (loot.length) later(sfx.loot, 550);
     const firstClear = wasBoss && B.mode === 'field' && !B.story && !S.cleared.includes(f.id);
@@ -540,6 +559,7 @@ MQ.Battle = (() => {
       const s = steps.shift();
       if (s) return s(run);
       if (dungeon && wasBoss) return dungeonEnd(true);
+      if (tower && wasBoss) return towerEnd(true);
       if (otherAlive) { swapTarget(); B.other = null; renderOther(); return nextQuestion(); } // masih ada monster kedua
       if (B.mode === 'field' && wasBoss) return fieldEnd(firstClear, heroClear);
       if (B.stops.length) return maybeChest(() => { B.stage++; goStage(); });
@@ -624,6 +644,25 @@ MQ.Battle = (() => {
     const chips = [{img: MQ.ItemArt.url('coin'), text: `+${coins} koin`}].concat(items.map(([id, n]) => ({img: MQ.ItemArt.url(id) || '', text: `+${n} ${Data.items[id].name}`})));
     MQ.Cutscene.playOnce(`${f.id}-end`, () => UI.overlay({fx: 'chest', sub: `${f.name} ${'⭐'.repeat(B.tier + 1)}`, title: 'Peti Harta!', btn: 'Keluar',
       cb: () => MQ.Collection.check(exit), chips, text: `Kamu menaklukkan ${f.name}!${nextTier}`}));
+  }
+
+  /* ===== 🗼 Menara: bos blok kalah (won) atau HP habis ===== */
+  function towerEnd(won) {
+    const F = floor();
+    if (!won) {
+      const t = MQ.Tower.data();
+      return UI.overlay({icon: '🗼', title: `Tingkat ${F}: istirahat dulu`, btn: 'Keluar', cb: () => MQ.Collection.check(exit),
+        text: `HP-mu habis. Rekormu: tingkat ${t.best}. Koin & bahan yang didapat tetap milikmu. Main lagi mulai dari tingkat ${t.at}. ` +
+              'Tambah status dengan 💎 Kristal Menara, atau datang lagi besok untuk Kristal hadiah!'});
+    }
+    MQ.Tower.bossDone(F);
+    State.save(); sfx.fanfare();
+    const nxt = F + 1, end = nxt > BAL.tower.floors;
+    UI.overlay({fx: 'chest', sub: `🗼 Menara Kelas ${S.kelas}`, title: `Tingkat ${F} Selesai!`,
+      chips: [{icon: '💎', text: '+1 Kristal Menara'}, {img: MQ.ItemArt.url('coin'), text: `+${BAL.tower.coinsBoss} koin`}],
+      text: end ? 'Kamu menaklukkan seluruh menara! Luar biasa!' : `Tingkat ${nxt}–${nxt + 4}: musuh Lv ${MQ.Tower.lvAt(nxt)}. Pakai Kristal di layar Menara untuk menambah status.`,
+      btn: end ? 'Keluar' : '⬆️ Naik lagi!', cb: () => MQ.Collection.check(() => (end ? exit() : (State.setTowerBuff(null), start(MQ.Tower.place())))),
+      btn2: end ? null : 'Keluar', cb2: () => MQ.Collection.check(exit)});
   }
 
   /* ===== Ujian ===== */

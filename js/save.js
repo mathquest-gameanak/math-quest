@@ -6,7 +6,7 @@ window.MQ = window.MQ || {};
 
 MQ.Save = (() => {
   const KEY = 'mathQuest.v1'; // nama kunci tetap; versi format ada di dalam data (field v)
-  const VERSION = 13; // v13: teman selain Kiki tumbuh dari Makanan Teman (days = jumlah makanan). v12: + kelas (dunia kelas yang sedang dimainkan). v11: + Mode Legenda (storyMode), tingkat equipment. v10: + bintang dungeon, Mode Pahlawan.          // v1: level/xp/monsters/mode. v2: + area selesai, kill per field, statistik. v3: + koin, tas, equipment. v4: + kelas, ujian, misi harian. v5: + poin status (HP/ATK/DEF). v6: + catatan harian, pengaturan. v7: + penampilan pahlawan. v8: + cerita (adegan yang sudah ditonton). v9: + Buku Monster, medali, kostum
+  const VERSION = 14; // v14: + Menara Tanpa Akhir (tower: per kelas rekor, titik mulai, Kristal, status menara, hadiah harian). v13: teman selain Kiki tumbuh dari Makanan Teman (days = jumlah makanan). v12: + kelas (dunia kelas yang sedang dimainkan). v11: + Mode Legenda (storyMode), tingkat equipment. v10: + bintang dungeon, Mode Pahlawan.          // v1: level/xp/monsters/mode. v2: + area selesai, kill per field, statistik. v3: + koin, tas, equipment. v4: + kelas, ujian, misi harian. v5: + poin status (HP/ATK/DEF). v6: + catatan harian, pengaturan. v7: + penampilan pahlawan. v8: + cerita (adegan yang sudah ditonton). v9: + Buku Monster, medali, kostum
   const MODES = ['campur', 'tambah', 'kurang', 'kali', 'seribu'];
   const OPS = ['tambah', 'kurang', 'kali'];
   const num = (v, def, min) => (Number.isFinite(v) && v >= min ? Math.floor(v) : def);
@@ -54,7 +54,16 @@ MQ.Save = (() => {
     // Simpanan lama: dungeon yang sudah ditaklukkan = ⭐ selesai
     for (const id of ['guaPola', 'kapalKaram', 'perpustakaan']) if (!dungeonStars[id] && Array.isArray(d.cleared) && d.cleared.includes(id)) dungeonStars[id] = 1;
     const strList = v => (Array.isArray(v) ? v.filter(x => typeof x === 'string') : []);
+    // 🗼 Menara (v14): kelas → {best: tingkat tertinggi selesai, at: tingkat mulai berikutnya, cry: Kristal belum dipakai,
+    //   atk/hp/def: Kristal yang sudah dipakai per status, day: tanggal hadiah harian terakhir}
+    const tower = {};
+    for (const [k, v] of Object.entries(obj(d.tower))) if (/^[1-6]$/.test(k)) {
+      const t = obj(v);
+      tower[k] = {best: num(t.best, 0, 0), at: num(t.at, 1, 1), cry: num(t.cry, 0, 0), atk: num(t.atk, 0, 0), hp: num(t.hp, 0, 0), def: num(t.def, 0, 0),
+                  day: typeof t.day === 'string' ? t.day : ''};
+    }
     return {
+      tower,
       dungeonStars, heroCleared: strList(d.heroCleared), legendCleared: strList(d.legendCleared), // area yang bosnya kalah di Pahlawan / Legenda
       // mode petualangan utama: 0 Normal, 1 Pahlawan, 2 Legenda (simpanan lama: heroMode true → 1)
       // istirahat setelah pingsan: {until: waktu (ms), kind: jenis pelajaran, max, learned}
@@ -133,7 +142,7 @@ MQ.Save = (() => {
         coins: s.coins, inv: s.inv, equip: s.equip, grade: s.grade, kelas: s.kelas, examBest: s.examBest, daily: s.daily,
         alloc: s.alloc, points: s.points, settings: s.settings, stamps: s.stamps, weekClaims: s.weekClaims, outfits: s.outfits, lessonsDone: s.lessonsDone, starTokens: s.starTokens, starBuys: s.starBuys, allowance: s.allowance, allowancePending: s.allowancePending, pets: s.pets, village: s.village, dayParty: s.dayParty, extra: s.extra, days: pruneDays(s.days), hero: s.hero, story: s.story,
         bestiary: s.bestiary, medals: s.medals, costumes: s.costumes, kilat: s.kilat, crafted: s.crafted,
-        dungeonStars: s.dungeonStars, storyMode: s.storyMode, heroCleared: s.heroCleared, legendCleared: s.legendCleared, upgrades: s.upgrades, rest: s.rest
+        dungeonStars: s.dungeonStars, storyMode: s.storyMode, heroCleared: s.heroCleared, legendCleared: s.legendCleared, upgrades: s.upgrades, rest: s.rest, tower: s.tower
       }));
     } catch (e) { /* penyimpanan tidak tersedia: game tetap jalan */ }
   }

@@ -262,7 +262,7 @@ Cara membuatnya (nanti, saat Kelas 2 dikerjakan):
 - **Menu Kelas (sudah dibuat 2026-11-27):** Kelas 1–6 → Bab → materi (`KELAS` di learn.js). Kelas 1 = 8 bab. Kelas 2 disederhanakan jadi **9 bab = 9 peta** (bab buku digabung sesuai peta). Bab 1 berisi materi, bab lain 🔒. Kelas 3–6 "Segera".
 - **Teman (selain Kiki, dibuat 2026-11-27):** telur diberi Makanan Teman (1 per hari dari Peti Bonus Misi Harian). Butuh 2 / 5 / 8 / 15 item (total 30) sampai Dewasa. Kiki tetap tumbuh dari Latihan Teman.
 
-## 16. Menara Tanpa Akhir (rancangan 2026-12-05, menunggu persetujuan akhir, belum dikodekan)
+## 16. Menara Tanpa Akhir (disetujui & dikodekan 2026-12-05: `js/tower.js`, battle.js mode `tower`)
 Tujuan: tantangan yang terus naik untuk anak yang sudah kuat, tanpa membuatnya makin over-level di peta.
 
 **Dasar**
@@ -286,4 +286,6 @@ Tujuan: tantangan yang terus naik untuk anak yang sudah kuat, tanpa membuatnya m
 **Tanpa game over**
 - Kalah = keluar menara dengan semua hadiah yang sudah didapat. Main lagi mulai dari awal blok terakhir (tingkat sesudah boss terakhir yang dikalahkan). Tampil rekor tertinggi.
 
-**Hadiah pamer** (tidak menambah kekuatan): gelar/medali di tingkat 10, 25, 50, 100, 150, 200, 300, 500, 750, 1000; kostum, peliharaan, atau warna aura di tingkat 25, 100, 300, 1000. Medali "Penakluk Menara" di Aula Medali.
+**Hadiah pamer** (tidak menambah kekuatan): medali di tingkat 10, 25, 50, 100, 150, 200, 300, 500, 750, 1000 (Aula Medali, rekor tertinggi dari semua menara); medali 25/100/300/1000 memberi kostum Ikat Kepala Ninja, Mahkota Menara, Helm Naga, Mahkota Kosmik; medali lain koin.
+
+**Dikodekan**: pintu masuk = kartu di atas daftar Dungeon; satu jalan = 1 blok 5 tingkat (HP penuh di awal blok, +20% tiap monster kalah), setelah bos pilih Naik lagi / Keluar. Kalah di menara tidak memicu istirahat pingsan. Musik: Ascension (`tower`). Belum: soal makin sulit di tingkat tinggi (sekarang spec area apa adanya).

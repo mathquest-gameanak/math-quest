@@ -1,6 +1,6 @@
 # Math Quest — Ringkasan Proyek (untuk memulai sesi baru)
 
-_Terakhir diperbarui: 2026-12-05 · versi `mq-v99`_
+_Terakhir diperbarui: 2026-12-05 · versi `mq-v100`_
 
 ## Inti
 Game RPG matematika pixel art 2D (PWA, Bahasa Indonesia) untuk anak SD, dimulai dari **Kelas 1**. Dibuat ayah untuk anaknya, kelak **dijual**.
@@ -22,6 +22,7 @@ Game RPG matematika pixel art 2D (PWA, Bahasa Indonesia) untuk anak SD, dimulai 
 - Perlengkapan: Toko, Pandai Besi (buat + tingkatkan sampai +10), ⚡ Power, ikon item 24×24, Toko Fashion (500/1000/1500, hanya tampilan).
 - Harian: target harian & kalender stempel, Misi Harian (1 misi belajar + 2 petualangan → ⭐ Bintang Misi → Peti Bonus → tukar di Toko tab ⭐), **Teman peliharaan** (Kiki + 8 teman, tumbuh lewat Latihan Teman 5 soal/hari, hanya 1 ikut bertualang), **Bangun Desa** (bata dari stempel & latihan teman), 43 medali.
 - Cerita & cutscene sinematik, musik per suasana, peta bergambar dengan suasana tiap tingkat.
+- **🗼 Menara Tanpa Akhir** (`tower.js`, kartu di atas Dungeon): 1000 tingkat per kelas setelah lulus Ujian Legenda, tanpa XP, 💎 Kristal Menara (bos + harian) untuk status khusus menara, medali & kostum di tingkat 25/100/300/1000.
 - **🏡 Desa yang bisa dijelajahi** (tombol "Jalan-jalan" di Beranda, `desa.js`): ketuk untuk berjalan, ketuk bangunan untuk masuk Toko/Kelas/Pandai Besi/Misi/Buku/Medali/Kiki/Peta/Dungeon; bangunan Bangun Desa muncul di lahannya.
 - Orang Tua (gerbang soal perkalian): laporan, target harian, batas main/hari, jam tidur, uang saku 500 koin/minggu, cadangan simpanan, 🧪 Atur Angka.
 - iPad: viewport khusus tablet (penuh lebar).

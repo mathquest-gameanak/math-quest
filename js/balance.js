@@ -150,6 +150,18 @@ MQ.Balance = {
   },
   /* ⚡ Power = jumlah status × bobot ini (perlengkapan & pahlawan). Hanya angka pembanding, tidak mengubah pertarungan. */
   power: {atk: 10, hp: 2, def: 15, crit: 2, critDmg: 1, bonus: 4, coins: 8, xp: 1},
+  /* 🗼 Menara Tanpa Akhir (GDD §16, 2026-12-05). Tanpa XP. Level musuh = startLv[kelas] + lvPerBlock × blok (blok = 5 tingkat, bos di tingkat ke-5).
+     Kristal Menara: 1 per bos + 1 hadiah harian; 1 Kristal = salah satu status di "crystal" (hanya berlaku di menara). */
+  tower: {
+    floors: 1000, block: 5, lvPerBlock: 5,
+    startLv: {1: 40, 2: 55},             // kelas tanpa entri: 40 + 15 × (kelas − 1)
+    crystal: {atk: 3, hp: 15, def: 2},   // tambahan per 1 Kristal
+    daily: 1,                            // Kristal hadiah harian (saat membuka menara)
+    pairFrom: 6, pairChance: 0.35,       // mulai tingkat ini kadang 2 monster sekaligus (bukan bos)
+    pace: 1.3, speedMul: 0.85,           // kecepatan serangan musuh (seperti area Kelas 2)
+    hpMul: 1, dmgMul: 1,                 // pengali musuh menara (untuk menyetel bila terlalu sulit/mudah)
+    coinsBoss: 15                        // koin dari bos menara (monster biasa: rewards.coinsNormal); tanpa Mahkota
+  },
   rewards: {
     coinsNormal: [1, 2], coinsBoss: 8,  // koin dari monster
     dropChance: 0.7,                    // peluang monster biasa menjatuhkan 1 bahan

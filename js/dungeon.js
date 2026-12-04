@@ -40,7 +40,11 @@ MQ.Dungeon = (() => {
   }
   function renderList() {
     $('dungeonList').hidden = false; $('dungeonDetail').hidden = true;
-    $('dungeonList').innerHTML = Data.dungeons.map(card).join('');
+    // 🗼 Menara Tanpa Akhir (tower.js) di atas daftar dungeon
+    const tw = MQ.Tower, t = tw.data(), open = tw.isOpen();
+    const towerCard = `<button class="panel towerCard${open ? '' : ' lock'}"><span class="tcIcon">🗼</span><span class="tcText"><b>Menara Tanpa Akhir</b>` +
+      `<small>${open ? `Rekor tingkat ${t.best} · 💎 ${t.cry}` : `🔒 Lulus Ujian Legenda Kelas ${S.kelas} dulu`}</small></span><span class="tcGo">▶</span></button>`;
+    $('dungeonList').innerHTML = towerCard + Data.dungeons.map(card).join('');
     draw(performance.now() / 1000);
   }
 
@@ -78,6 +82,7 @@ MQ.Dungeon = (() => {
   UI.renderers.dungeon = () => { open = null; render(); };
 
   $('dungeonList').addEventListener('click', e => {
+    if (e.target.closest('.towerCard')) { MQ.Audio.sfx.door(); return UI.show('tower'); }
     const ib = e.target.closest('[data-info]');
     if (ib) { // keterangan bahan khusus, tanpa membuka dungeon
       const d = Data.dungeons.find(x => x.id === ib.dataset.info), mat = specialMat(d), it = Data.items[mat];

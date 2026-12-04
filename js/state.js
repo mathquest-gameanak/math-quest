@@ -22,8 +22,12 @@ MQ.State = (() => {
   const effect = key => ['senjata', 'pelindung', 'aksesori'].reduce((n, s) => n + ((gear(s) || {})[key] || 0) + (S.equip[s] ? upBonus(S.equip[s], key) : 0), 0);
 
   // Rumus & angka: lihat js/balance.js
-  const maxHp = () => MQ.Calc.playerHp(S.level, S.alloc.hp, effect('hp'));
-  const atk = () => { const b = MQ.Calc.playerAtk(S.level, S.alloc.atk, effect('atk')); return [b, b + P.atkSpread]; };
+  /* Status menara (🗼, tower.js): tambahan HP/Serangan/Pertahanan dari Kristal Menara, hanya selama bertarung di menara. */
+  let tb = null;
+  const setTowerBuff = b => { tb = b || null; };
+  const tv = k => (tb ? tb[k] || 0 : 0);
+  const maxHp = () => MQ.Calc.playerHp(S.level, S.alloc.hp, effect('hp') + tv('hp'));
+  const atk = () => { const b = MQ.Calc.playerAtk(S.level, S.alloc.atk, effect('atk') + tv('atk')); return [b, b + P.atkSpread]; };
   /** Kritikal: peluang (%) & pengali damage — dasar di balance.js, tambahan hanya dari equipment. */
   const critChance = () => Math.min(MQ.Balance.combat.critChanceMax || 100, MQ.Balance.combat.critChance + effect('crit'));
   // damage kritikal dibatasi critMulMax supaya equipment terbaik tidak membuat musuh selalu kalah sekali pukul
@@ -41,7 +45,7 @@ MQ.State = (() => {
     const W = MQ.Balance.power, [a] = atk();
     return Math.round(maxHp() * W.hp + a * W.atk + def() * W.def + critChance() * W.crit + (critMul() - 1) * 100 * W.critDmg);
   }
-  const def = () => Math.floor(P.defPerPoint * S.alloc.def) + effect('def');
+  const def = () => Math.floor(P.defPerPoint * S.alloc.def) + effect('def') + tv('def');
   const xpNeed = lv => X.base + (lv - 1) * X.perLevel; // XP untuk naik dari level lv
   /** Damage tambahan senjata untuk jenis soal tertentu. */
   const bonusFor = kind => { const w = gear('senjata'); return w && w.bonus && w.bonus.kinds.includes(kind) ? w.bonus.dmg : 0; };
@@ -130,5 +134,5 @@ MQ.State = (() => {
 
   return {S, POINTS_PER_LEVEL, itemPower, heroPower, upLevel, upSteps, upBonus, itemName, maxHp, atk, def, critChance, critMul, xpNeed, bonusFor, effect, gear, addXp, spendPoint,
           count, addItem, removeItem, equip, unequip, isEquipped, unlocked, mainFields, shards, save, modeList, modeOpen, storyMode, unlockedIn, examId, bukaSemua,
-          today, dateKey, logDay};
+          today, dateKey, logDay, setTowerBuff};
 })();

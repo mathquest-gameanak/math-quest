@@ -44,7 +44,9 @@ MQ.Hero = (() => {
     helmKsatria: {name: 'Helm Ksatria', price: 1000}, helmAstronot: {name: 'Helm Astronot', price: 1000}, mahkotaPelangi: {name: 'Mahkota Pelangi', price: 1500},
     mahkotaBintang: {name: 'Mahkota Bintang', stars: 20}, // hanya dari Tukar Bintang Misi
     // Toko Fashion Kelas 2 (muncul setelah lulus Kelas 1)
-    topiSalju: {name: 'Topi Salju', price: 800, kelas: 2}, helmRobot: {name: 'Helm Robot', price: 1500, kelas: 2}, mahkotaPetir: {name: 'Mahkota Petir', price: 2000, kelas: 2}
+    topiSalju: {name: 'Topi Salju', price: 800, kelas: 2}, helmRobot: {name: 'Helm Robot', price: 1500, kelas: 2}, mahkotaPetir: {name: 'Mahkota Petir', price: 2000, kelas: 2},
+    // Hadiah Menara Tanpa Akhir (medali tingkat 25, 100, 300, 1000)
+    ikatKepala: {name: 'Ikat Kepala Ninja'}, mahkotaMenara: {name: 'Mahkota Menara'}, helmNaga: {name: 'Helm Naga'}, mahkotaKosmik: {name: 'Mahkota Kosmik'}
   };
   /** Pakaian Toko Fashion. */
   const OUTFITS = {jubah: {name: 'Jubah Pahlawan', price: 1000}, zirah: {name: 'Zirah Ksatria', price: 1500}};
@@ -212,6 +214,33 @@ MQ.Hero = (() => {
         P.rect(cx - 4, Y(1), 8, 3, '#73eff7').rect(cx - 4, Y(3), 8, 1, '#41a6f6');
         [[cx - 1, Y(-3)], [cx, Y(-3)], [cx - 2, Y(-2)], [cx - 1, Y(-2)], [cx, Y(-2)], [cx + 1, Y(-2)], [cx - 1, Y(-1)], [cx, Y(-1)], [cx - 1, Y(0)], [cx, Y(0)]].forEach(([x, y]) => P.px(x, y, '#ffcd75'));
         P.rect(cx - 4, Y(0), 1, 1, '#73eff7').rect(cx + 3, Y(0), 1, 1, '#73eff7'); P.px(cx - 3, Y(2), '#f4f4f4').px(cx + 2, Y(2), '#fff3b0');
+        break;
+      }
+      case 'ikatKepala': // kain merah melingkar kepala, ujungnya berkibar ke belakang
+        P.rect(cx - 7, Y(3), 14, 2, '#e43b44').rect(cx - 7, Y(4), 14, 1, '#b13e53');
+        P.rect(cx - 1, Y(3), 2, 2, '#c7d3de').px(cx, Y(3), '#f4f4f4');
+        P.rect(cx - 10, Y(4), 3, 1, '#e43b44').rect(cx - 12, Y(5), 3, 1, '#b13e53').px(cx - 13, Y(6), '#b13e53');
+        break;
+      case 'mahkotaMenara': { // mahkota ungu dengan tiga menara & permata
+        const U = '#b06fd0', US = '#5d275d';
+        P.rect(cx - 5, Y(1), 10, 3, U).rect(cx - 5, Y(3), 10, 1, US);
+        [[cx - 5, 2], [cx - 1, 3], [cx + 3, 2]].forEach(([x, h]) => { P.rect(x, Y(1 - h), 2, h, U).px(x, Y(-h), '#ffcd75').px(x + 1, Y(-h), '#ffcd75'); });
+        P.px(cx - 1, Y(2), '#73eff7').px(cx, Y(2), '#73eff7').px(cx - 4, Y(2), '#ffcd75').px(cx + 3, Y(2), '#ffcd75');
+        break;
+      }
+      case 'helmNaga': { // helm hijau bertanduk dengan sisik
+        const G = '#38b764', GS = '#257179';
+        P.ell(cx, Y(4), 7.2, 4.5, G, (x, y) => y <= Y(4)); P.rect(cx - 7, Y(4), 14, 1, GS);
+        [[cx - 6, -1], [cx + 5, 1]].forEach(([x, d]) => { P.rect(x, Y(-1), 1, 2, '#fff3b0').px(x + d, Y(-2), '#fff3b0').px(x + d, Y(-3), '#ffcd75'); });
+        [cx - 3, cx, cx + 3].forEach(x => P.px(x, Y(1), GS).px(x - 1, Y(2), '#a7f070'));
+        P.px(cx - 1, Y(-1), '#e43b44').px(cx, Y(-1), '#e43b44');
+        break;
+      }
+      case 'mahkotaKosmik': { // mahkota biru tua berbintang dengan cincin planet
+        P.rect(cx - 5, Y(1), 10, 3, '#29366f').rect(cx - 5, Y(3), 10, 1, '#1a1c2c');
+        [[cx - 5, Y(-1)], [cx - 2, Y(-2)], [cx + 1, Y(-2)], [cx + 4, Y(-1)]].forEach(([x, y]) => P.rect(x, y, 1, 2, '#29366f'));
+        P.px(cx - 4, Y(2), '#f4f4f4').px(cx - 1, Y(1), '#ffcd75').px(cx + 2, Y(2), '#73eff7').px(cx + 3, Y(1), '#f4f4f4');
+        P.ell(cx + 0.5, Y(-3.5), 1.6, 1.6, '#ef7d57'); P.rect(cx - 2, Y(-4), 6, 1, '#ffcd75');
         break;
       }
       case 'kacamata':
