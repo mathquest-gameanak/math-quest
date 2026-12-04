@@ -261,3 +261,29 @@ Cara membuatnya (nanti, saat Kelas 2 dikerjakan):
 - **Mulai di Kelas 2 (dibuat 2026-11-27, menu Orang Tua):** level langsung jadi Lv 16, poin level yang dilompati diberikan, plus Pedang Besi & Perisai Besi gratis. Kelas 1 tetap bisa dibuka.
 - **Menu Kelas (sudah dibuat 2026-11-27):** Kelas 1–6 → Bab → materi (`KELAS` di learn.js). Kelas 1 = 8 bab. Kelas 2 disederhanakan jadi **9 bab = 9 peta** (bab buku digabung sesuai peta). Bab 1 berisi materi, bab lain 🔒. Kelas 3–6 "Segera".
 - **Teman (selain Kiki, dibuat 2026-11-27):** telur diberi Makanan Teman (1 per hari dari Peti Bonus Misi Harian). Butuh 2 / 5 / 8 / 15 item (total 30) sampai Dewasa. Kiki tetap tumbuh dari Latihan Teman.
+
+## 16. Menara Tanpa Akhir (rancangan 2026-12-05, menunggu persetujuan akhir, belum dikodekan)
+Tujuan: tantangan yang terus naik untuk anak yang sudah kuat, tanpa membuatnya makin over-level di peta.
+
+**Dasar**
+- Satu menara per kelas (Kelas 1, Kelas 2, …), 1000 tingkat. Dibuka setelah lulus Ujian Legenda kelas itu. Menara kelas lama tetap bisa dimainkan.
+- Soal: gabungan semua materi kelas itu (yang sudah dibuka), acak. Tanpa tekanan waktu tambahan.
+- **Tanpa XP** dan tanpa jatah koin besar: menara tidak mengubah level pahlawan.
+- Status dasar = status pahlawan sekarang (level, poin, perlengkapan). Di menara ditambah **status menara**.
+
+**Musuh & tingkat**
+- Level musuh naik bertahap per blok 5 tingkat: Level = awal + 5 × blok (blok = ⌊(tingkat − 1) / 5⌋). Awal: Kelas 1 = Lv 40 (setara Legenda Kelas 1 tamat), Kelas 2 = Lv 55. Kelas 1 tingkat 50 ≈ Lv 85, tingkat 1000 ≈ Lv 1035.
+- Tingkat 5, 10, 15, …: **boss**, menutup blok; setelah dikalahkan, blok berikutnya +5 level.
+- Monster acak dari daftar monster kelas itu; mulai tingkat 6 kadang 2 monster sekaligus (sistem 2 musuh yang sudah ada).
+- Rumus HP & damage musuh tetap rumus monster biasa (balance.js); pengali menara terpisah di `balance.js → tower`.
+
+**Kristal Menara & status menara**
+- 1 Kristal setiap mengalahkan boss (tiap 5 tingkat) + **1 Kristal hadiah harian** saat membuka menara (check-in).
+- 1 Kristal = pilih salah satu: **Serangan +3**, **HP +15**, atau **Pertahanan +2** (angka tetap, bukan persen: mudah dimengerti anak, tidak berlipat tak terkendali). Angka ini di balance.js.
+- Status menara **hanya berlaku di menara** dan terpisah per menara kelas. Boleh atur ulang gratis (anak boleh mencoba-coba).
+- Keseimbangan: per blok musuh naik ≈ +17 HP & +2,75 damage; 1 Kristal per blok sengaja sedikit tertinggal, jadi kadang macet → hadiah harian dan menjawab dengan benar yang membuatnya lanjut.
+
+**Tanpa game over**
+- Kalah = keluar menara dengan semua hadiah yang sudah didapat. Main lagi mulai dari awal blok terakhir (tingkat sesudah boss terakhir yang dikalahkan). Tampil rekor tertinggi.
+
+**Hadiah pamer** (tidak menambah kekuatan): gelar/medali di tingkat 10, 25, 50, 100, 150, 200, 300, 500, 750, 1000; kostum, peliharaan, atau warna aura di tingkat 25, 100, 300, 1000. Medali "Penakluk Menara" di Aula Medali.
