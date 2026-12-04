@@ -275,6 +275,9 @@ MQ.Battle = (() => {
     Scene.setHero({draw: MQ.Hero.currentCanvas}); // penampilan + equipment terbaru, beranimasi
     Scene.start();
     updateHud();
+    // musik pertarungan langsung saat masuk (dulu baru saat monster pertama muncul); lagu yang sama tidak diulang dari awal
+    B.isBoss = B.mode === 'exam'; B.isMini = false;
+    battleMusic();
     goStage();
   }
 

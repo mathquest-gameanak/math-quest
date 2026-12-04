@@ -186,8 +186,9 @@ MQ.Tower = (() => {
   });
   $('towerInfo').addEventListener('click', () => {
     MQ.Audio.sfx.click();
-    UI.overlay({icon: '🗼', title: 'Menara Tanpa Akhir', text: `${T.floors} tingkat dengan soal campuran kelasmu. Setiap ${T.block} tingkat ada bos, lalu musuh naik ${T.lvPerBlock} level. ` +
-      'Di menara tidak ada XP. Kalahkan bos untuk 💎 Kristal Menara, lalu tambah Serangan, HP, atau Pertahanan khusus di menara. Kalau HP habis, main lagi dari tingkat sesudah bos terakhir.'});
+    UI.overlay({icon: '🗼', title: 'Menara Tanpa Akhir', text: 'Penyihir Kusut menyihir sebuah menara sampai tidak ada puncaknya, lalu mengisinya dengan monster yang makin kuat di tiap lantai. ' +
+      `${T.floors} tingkat dengan soal campuran kelasmu. Setiap ${T.block} tingkat ada bos, lalu musuh naik ${T.lvPerBlock} level. ` +
+      'Di menara tidak ada XP. Kalahkan bos untuk 💎 Kristal Menara (setiap hari juga dapat 1 Kristal saat membuka menara), lalu tambah Serangan, HP, atau Pertahanan khusus di menara. Kalau HP habis, main lagi dari tingkat sesudah bos terakhir.'});
   });
   $('towerBack').addEventListener('click', () => { $('towerModal').hidden = true; UI.show('dungeon'); });
 

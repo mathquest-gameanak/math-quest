@@ -45,8 +45,8 @@ MQ.Dungeon = (() => {
     const towerCard = `<div class="dCard panel towerCard${open ? '' : ' lock'}" role="button">` +
       `<div class="dArt"><canvas class="dScene" data-out="menara"></canvas><span class="dName">🗼 Menara Tanpa Akhir</span>` +
       (open ? '<span class="dEnter">Masuk ▶</span>' : `<span class="dLockTag">🔒 Lulus Ujian Legenda Kelas ${S.kelas} dulu</span>`) + `</div>` +
-      `<div class="dInfo"><p class="dStory">${MQ.Balance.tower.floors} tingkat, musuh makin kuat. Tanpa XP: kumpulkan 💎 Kristal Menara!</p>` +
-      `<div class="dChips"><span>🏆 Rekor ${t.best}</span><span>💎 ${t.cry}</span><span>⚔️ Lv ${tw.lvAt(Math.min(t.at, MQ.Balance.tower.floors))}</span></div></div></div>`;
+      `<div class="dInfo"><p class="dStory">Penyihir Kusut menyihir menara tanpa puncak. Tiap lantai, monsternya makin kuat. Seberapa tinggi kamu bisa naik?</p>` +
+      `<div class="dChips"><span>🏆 Rekor ${t.best}</span><span>💎 ${t.cry}</span>${open && t.day !== State.today() ? '<span class="tDaily">🎁 Kristal harian siap!</span>' : ''}<span>⚔️ Lv ${tw.lvAt(Math.min(t.at, MQ.Balance.tower.floors))}</span></div></div></div>`;
     $('dungeonList').innerHTML = towerCard + Data.dungeons.map(card).join('');
     draw(performance.now() / 1000);
   }

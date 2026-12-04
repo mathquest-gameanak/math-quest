@@ -1321,4 +1321,4 @@ svg.frac { width: 150px; height: auto; }
 .tRewIcon { font-size: 24px; width: 30px; text-align: center; }
 .tRewImg { width: 28px; height: 28px; image-rendering: pixelated; vertical-align: middle; margin-right: 4px; }
 .tRewSt { font-style: normal; font-weight: 900; font-size: 13px; color: #a7f070; white-space: nowrap; }
-
+.tDaily { background: #38b764 !important; color: #fff !important; animation: tGlow 1.2s steps(2) infinite; }

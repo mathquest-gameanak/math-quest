@@ -555,5 +555,9 @@ Baca file ini + `GDD.md` di awal setiap sesi kerja. Perbarui setelah setiap taha
 ### 2026-12-05 — Menara: ikon Kristal & Hadiah
 - Panel Kristal & "hadiah berikutnya" di bawah peta → dua ikon di atas peta: 💎 (angka Kristal, berkedip bila ada) membuka jendela status menara (+Serangan/+HP/+Pertahanan, Atur ulang); 🎁 membuka daftar semua 10 hadiah menara (kostum bergambar, ✔ / kemajuan rekor). Jendela `#towerModal` (gaya `.bookModal`). Rekor pindah ke baris zona. SW `mq-v103`.
 
+### 2026-12-05 — Musik pertarungan sejak masuk, cerita kartu Menara
+- `Battle.start` memutar musik pertarungan langsung (sebelum berjalan ke monster pertama); `music.play` tidak mengulang lagu yang sama, jadi saat monster muncul lagu tetap jalan; bos tetap berganti ke musik bos.
+- Kartu Menara: cerita "Penyihir Kusut menyihir menara tanpa puncak…" + chip hijau "🎁 Kristal harian siap!" bila hadiah hari ini belum diambil (diambil otomatis saat membuka layar Menara). Info (i) Menara menyebut asal-usul & Kristal harian. SW `mq-v104`.
+
 ## Catatan dari anak (isi setelah anak bermain)
 - 2026-11-24: terasa kurang menantang → ditambah HP & serangan musuh berwaktu.
