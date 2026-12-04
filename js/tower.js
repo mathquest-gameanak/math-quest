@@ -28,7 +28,8 @@ MQ.Tower = (() => {
     const fs = Data.fields.filter(f => f.spec), ds = Data.dungeons;
     const mobs = [...new Set([...fs, ...ds].flatMap(p => p.mobs || []))].filter(id => Data.monsters[id]);
     const bosses = [...new Set([...fs.map(f => f.boss), ...ds.map(d => d.boss), ...ds.map(d => d.key)])].filter(id => id && Data.monsters[id]);
-    return {id: 'menara' + K(), tower: true, scene: 'kastil', name: `🗼 Menara Kelas ${K()}`, music: 'tower', pace: T.pace,
+    return {id: 'menara' + K(), tower: true, scene: 'dalamMenara' + (Math.floor((data().at - 1) / 100) % 4), /* latar dalam menara sesuai zona */
+            name: `🗼 Menara Kelas ${K()}`, music: 'tower', pace: T.pace,
             mobs, bosses, specs: fs.map(f => f.spec), from: data().at};
   }
   /* Soal makin sulit (2026-12-05): tiap hardEvery tingkat naik 1 tahap (maks hardMax). Jenis soal dipilih berbobot:

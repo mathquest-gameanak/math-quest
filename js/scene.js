@@ -67,6 +67,10 @@ MQ.Scene = (() => {
     k2pecahan: T({sky: ['#1a1c2c', '#222a44', '#29366f', '#333c57', '#3b4a73'], sun: null, clouds: false, stars: true, far: ['#29366f', '#3b5dc9'], mid: ['#c7d3de', '#f4f4f4'],
                   tree: ['#1a4c4f', '#257179', '#5d4128'], trees: 0.3, grass: ['#e3eef4', '#f4f4f4'], path: ['#94b0c2', '#c7d3de', '#566c86'], deco: 'rocks', sign: '#c7d3de'})
   });
+  // 🗼 Dalam Menara Tanpa Akhir (2026-12-05): lapisan di backgrounds.js (dalamMenara0–3 = zona batu, awan, senja, angkasa)
+  [['#333c57', '#94b0c2'], ['#94b0c2', '#f4f4f4'], ['#8a4b2a', '#e8c49a'], ['#29366f', '#3b5dc9']].forEach(([w, f], i) => {
+    THEMES['dalamMenara' + i] = T({sky: [w, w, w, w, w], sun: null, clouds: false, far: [w, w], mid: [w, w], tree: null, grass: [f, f], path: [f, f, w], deco: i === 3 ? 'stars' : 'rocks', sign: '#ffcd75'});
+  });
   // Dungeon Kelas 2 (2026-12-02): latar sendiri (backgrounds.js / skyart.js); palet di sini untuk rumput, jalan & hiasan
   Object.assign(THEMES, {
     k2pabrik: T({sky: ['#1a1c2c', '#222533', '#2a2f40', '#2f3647', '#333c57'], sun: null, clouds: false, far: ['#333c57', '#566c86'], mid: ['#333c57', '#566c86'],

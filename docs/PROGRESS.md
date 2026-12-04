@@ -564,5 +564,8 @@ Baca file ini + `GDD.md` di awal setiap sesi kerja. Perbarui setelah setiap taha
 - Soal makin sulit (`MQ.Tower.spec`): tahap +1 tiap 50 tingkat (maks 4); bobot (1 + urutan area)^tahap × (1 + 0,5 × tahap × (pengali waktu − 1)). Kelas 2: area akhir 30% → 59%, area awal 30% → 9%. Kelas 1: tambah/kurang/isi/banding/urutan max 10 → 20 mulai tahap 1. Layar Menara menampilkan "📘 Soal: Biasa/Lebih sulit/…".
 - Beranda: ikon 🗼 Menara (kanan, tampil bila menara terbuka) dengan tanda 💎 merah bila Kristal harian belum diambil. Belum: titik simpan tiap 50 tingkat (ditunda orang tua). SW `mq-v105`.
 
+### 2026-12-05 — Latar pertarungan di dalam menara
+- Latar baru `dalamMenara0–3` (backgrounds.js `towerInside`, tema di scene.js), dipilih menurut zona tingkat mulai: dinding bata, jendela melengkung memperlihatkan langit luar (malam berbintang & bulan / langit biru berawan / senja & matahari / angkasa & planet), bendera, pilar batu ber-obor, lantai batu + karpet, debu/bintang melayang. Dulu memakai latar luar `kastil`. SW `mq-v106`.
+
 ## Catatan dari anak (isi setelah anak bermain)
 - 2026-11-24: terasa kurang menantang → ditambah HP & serangan musuh berwaktu.

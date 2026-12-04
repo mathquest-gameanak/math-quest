@@ -78,7 +78,64 @@ MQ.Backdrops = (() => {
     H.each(9, 1, (sx) => { const y = H.GY - 10; H.R('#1a1c2c', sx - 1, y - 1, 4, 10); H.R(night ? '#6d4b27' : '#ab5236', sx, y, 2, 8); H.R(night ? '#8a6a4a' : '#d4a373', sx - 7, y + 2, 9, 1); });
   }
 
+  /* ===== 🗼 Dalam Menara Tanpa Akhir (2026-12-05): dinding bata, jendela melengkung memperlihatkan langit luar zona,
+     bendera, pilar ber-obor, lantai batu + karpet. Zona (tower.js ZONES): 0 batu malam, 1 atas awan, 2 senja, 3 luar angkasa. */
+  const TZ = [
+    {wall: '#333c57', brick: '#29303f', hi: '#566c86', floor: ['#94b0c2', '#566c86', '#333c57'], carpet: '#b13e53'},
+    {wall: '#94b0c2', brick: '#7a8fa3', hi: '#c7d3de', floor: ['#f4f4f4', '#c7d3de', '#94b0c2'], carpet: '#3b5dc9'},
+    {wall: '#8a4b2a', brick: '#6d3a20', hi: '#d4a373', floor: ['#e8c49a', '#d4a373', '#ab5236'], carpet: '#5d275d'},
+    {wall: '#29366f', brick: '#222a44', hi: '#3b5dc9', floor: ['#3b5dc9', '#29366f', '#1a1c2c'], carpet: '#b06fd0'}];
+  /** Pemandangan luar di dalam jendela (x, y, w, h) sesuai zona. */
+  function towerView(H, z, x, y, w, h, k) {
+    const px = (c, a, b, ww = 1, hh = 1) => { if (a >= x && a < x + w && b >= y && b < y + h) H.R(c, a, b, Math.min(ww, x + w - a), Math.min(hh, y + h - b)); };
+    if (z === 1) { H.R('#73c7f7', x, y, w, h); H.R('#a8e1ff', x, y + h - 6, w, 6); const cx = x + ((H.t * 3 + k * 7) % (w + 12)) - 6; for (let i = 0; i < 9; i++) px('#f4f4f4', cx + i, y + h - 9 + (i > 2 && i < 7 ? -2 : 0), 1, 3); }
+    else if (z === 2) { const b = ['#b13e53', '#ef7d57', '#ffcd75']; b.forEach((c, i) => H.R(c, x, y + Math.round(i * h / 3), w, Math.ceil(h / 3))); for (let i = -4; i <= 4; i++) px('#fff3b0', x + Math.round(w / 2) + i, y + h - 3 - Math.round(Math.sqrt(16 - i * i)), 1, 4); }
+    else { H.R(z === 3 ? '#0b0c16' : '#1a1c2c', x, y, w, h); for (let i = 0; i < 5; i++) if (Math.floor(H.t * 2 + i + k) % 4) px('#f4f4f4', x + Math.floor(H.hash(i + k * 5) * w), y + Math.floor(H.hash(i + k * 5 + 2) * h));
+      if (z === 3 && k % 2) { H.circle(x + w - 5, y + 7, 3, '#b06fd0'); H.R('#ffcd75', x + w - 10, y + 7, 10, 1); }
+      if (z === 0 && k % 3 === 0) H.circle(x + 5, y + 6, 2, '#fff3b0'); }
+  }
+  function towerInside(z) {
+    const P = TZ[z];
+    return {
+      far(H) {
+        H.R(P.wall, 0, 0, H.VW, H.VH);
+        for (let y = 2; y < H.GY; y += 6) { H.R(P.brick, 0, y, H.VW, 1); H.each(12, 0.25, (sx) => H.R(P.brick, sx + (y % 12 === 2 ? 0 : 6), y, 1, 6), 12); }
+        H.each(72, 0.25, (sx, k) => { // jendela melengkung
+          const wx = sx + 10, wy = H.ST + 10, w = 16, h = 26;
+          H.R(H.K, wx - 2, wy - 2, w + 4, h + 4); H.circle(wx + w / 2, wy, w / 2 + 2, H.K);
+          towerView(H, z, wx, wy - 6, w, h + 6, k);
+          H.R(P.hi, wx + w / 2 - 1, wy - 6, 2, h + 6); H.R(P.hi, wx, wy + 9, w, 2); H.R(P.hi, wx - 3, wy + h + 1, w + 6, 2); // kusen & ambang
+          const bx = sx + 46, by = H.ST + 4; // bendera
+          H.R(H.K, bx - 1, by - 1, 12, 24); H.R(P.carpet, bx, by, 10, 20); H.R('#ffcd75', bx, by, 10, 2); H.R('#ffcd75', bx + 4, by + 8, 2, 4); H.R('#ffcd75', bx + 3, by + 9, 4, 2);
+          for (let i = 0; i < 5; i++) H.R(P.carpet, bx + i, by + 20 + Math.min(i, 4 - i), 10 - i * 2, 1);
+        });
+      },
+      noMidHills: true,
+      mid(H) { // pilar batu dengan obor
+        H.each(96, 0.55, (sx, k) => {
+          const top = H.ST, x = sx;
+          H.R(H.K, x - 1, top, 12, H.GY - top); H.R(P.hi, x, top, 10, H.GY - top); H.R(P.brick, x + 7, top, 3, H.GY - top);
+          for (let y = top + 8; y < H.GY - 6; y += 10) H.R(P.brick, x, y, 10, 1);
+          H.R(H.K, x - 3, H.GY - 10, 16, 4); H.R(P.hi, x - 2, H.GY - 9, 14, 2);
+          const ty = H.GY - 40, f = Math.floor(H.t * 7 + k) % 3; // obor
+          H.R('#6d4b27', x + 12, ty, 3, 8); H.R(H.K, x + 11, ty - 1, 5, 2);
+          H.R(f ? '#ef7d57' : '#ffcd75', x + 12, ty - 5 - (f === 2 ? 1 : 0), 3, 4); H.R('#fff3b0', x + 13, ty - 3, 1, 2);
+          H.R('#ffcd7522', x + 6, ty - 10, 15, 16);
+        });
+      },
+      floor(H) {
+        flatFloor(H, P.floor[0], P.floor[1], P.floor[2], 10);
+        H.R(H.K, 0, H.GY - 1, H.VW, 1); H.R(P.carpet, 0, H.GY, H.VW, 6); H.R('#ffcd75', 0, H.GY + 1, H.VW, 1); H.R('#ffcd75', 0, H.GY + 4, H.VW, 1);
+      },
+      front(H) { // debu/bintang kecil melayang
+        for (let i = 0; i < 6; i++) { const x = ((H.hash(i) * 400 - H.camX * 0.9 + H.t * (3 + i)) % H.VW + H.VW) % H.VW, y = 20 + ((H.t * (4 + i) + i * 25) % 60);
+          H.R(z === 3 ? '#73eff7' : z === 1 ? '#f4f4f4' : '#ffcd7588', x, y, 1, 1); }
+      }
+    };
+  }
+
   return {
+    dalamMenara0: towerInside(0), dalamMenara1: towerInside(1), dalamMenara2: towerInside(2), dalamMenara3: towerInside(3),
     /* ===== Dungeon Kelas 2 (2026-12-02) ===== */
     /* Pabrik Angka: dinding pabrik, roda gigi berputar, ban berjalan membawa kotak ratusan */
     k2pabrik: {
