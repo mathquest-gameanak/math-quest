@@ -529,5 +529,9 @@ Baca file ini + `GDD.md` di awal setiap sesi kerja. Perbarui setelah setiap taha
 - Bawaan baru (`DEFAULT_PICKS`): serang = `njSlash`, kritikal = `njExplosion`, benar = `ninjaSuccess1`, salah = `njCancel2` (lembut), terkena = `njHit5`. File `audio/pilihan/nj*.mp3` (Ninja Adventure Sound Effects, CC0), dikeraskan setara efek lama (puncak ≈ 0 dB).
 - Coba Suara: tiap efek itu punya 2–4 pilihan Ninja lain; pilihan lama tetap ada. Pilihan yang sudah diubah orang tua di HP tetap dipakai. SW `mq-v97`.
 
+### 2026-12-04 — Perbaikan efek Ninja di HP lama + musik Kelas
+- Bug: di HP lama hanya "terkena" yang berubah. Penyebab: pilihan Coba Suara lama tersimpan di localStorage (`mathQuest.sfxPick`) dan mengalahkan bawaan baru. Perbaikan sekali jalan (`mathQuest.sfxPickV` = 2): simpanan untuk benar, salah, serang, kritikal & terkena dihapus; efek lain tetap.
+- Layar Kelas (`learn`): lagu Sunny (Ninja Adventure, CC0), ceria & semangat; cadangan chiptune `home`. SW `mq-v98`.
+
 ## Catatan dari anak (isi setelah anak bermain)
 - 2026-11-24: terasa kurang menantang → ditambah HP & serangan musuh berwaktu.

@@ -26,3 +26,4 @@ battle.mp3  = Battle Theme B for RPG  https://opengameart.org/content/battle-the
 dgSalju.mp3 = Icy Realm (Seven and Eight)  https://opengameart.org/content/icy-realm-seven-and-eight
 
 Efek suara audio/pilihan/nj*.mp3 = Ninja Adventure Sound Effects (Pixel-Boy & AAA), CC0, sepaket dengan musik di atas (dikeraskan).
+kelas.mp3 = 31 - Sunny (Ninja Adventure)

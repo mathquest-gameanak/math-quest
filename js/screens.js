@@ -22,7 +22,7 @@ MQ.UI = (() => {
     document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === 'scr-' + name));
     if (renderers[name]) renderers[name]();
     // menu: lagu ceria; Peta Petualangan: mars bersemangat; pertarungan diatur battle.js
-    if (name !== 'battle') MQ.Audio.music.play({map: 'map', desa: 'desa', dungeon: 'dungeon'}[name] || 'home');
+    if (name !== 'battle') MQ.Audio.music.play({map: 'map', desa: 'desa', dungeon: 'dungeon', learn: 'learn'}[name] || 'home');
     const tabbed = TABS.includes(name);
     $('tabbar').hidden = !tabbed;
     document.body.classList.toggle('hasTabs', tabbed);

@@ -264,6 +264,7 @@ MQ.Audio = (() => {
     home: {file: 'beranda', g: 1.29}, map: {file: 'peta', g: 0.63}, field: {file: 'battle', g: 0.78}, // field = pertarungan biasa (Battle Theme B, The Cynic Project, CC0)
     dungeon: {file: 'dungeon', g: 0.95}, boss: {file: 'boss', g: 0.91}, exam: {file: 'ujian', g: 0.72},
     desa: {file: 'desa', alt: 'home', g: 1.23}, csCalm: {file: 'cerita', g: 0.88}, csVillain: {file: 'penjahat', g: 0.65},
+    learn: {file: 'kelas', alt: 'home', g: 0.82}, // layar Kelas: Sunny (ceria & semangat)
     csSad: {file: 'sedih', g: 1.8}, csWin: {file: 'gembira', g: 1.45}, ending: {file: 'ending', alt: 'csWin', g: 1.12},
     // dungeon = layar menu Dungeon (+ cadangan); tiap dungeon punya lagu sendiri (data.js "music")
     dgGua: {file: 'dgGua', alt: 'dungeon', g: 0.69}, dgKapal: {file: 'dgKapal', alt: 'dungeon', g: 1.8}, dgPerpus: {file: 'dgPerpus', alt: 'dungeon', g: 0.73},
@@ -357,6 +358,15 @@ MQ.Audio = (() => {
   const PICK_KEY = 'mathQuest.sfxPick';
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(PICK_KEY) || '{}') || {}; } catch (e) { saved = {}; }
+  /* Sekali (2026-12-04): pilihan tersimpan untuk 5 efek pertarungan dihapus (dulu tersimpan saat memilih bawaan lama)
+     → bawaan baru (Ninja) terpakai. Efek lain (klik, koin, dll.) tetap. Setelah ini Coba Suara bisa mengubahnya lagi. */
+  try {
+    if (localStorage.getItem(PICK_KEY + 'V') !== '2') {
+      ['correct', 'wrong', 'slash', 'crit', 'hurt'].forEach(k => delete saved[k]); // orang tua minta 5 efek ini memakai Ninja
+      localStorage.setItem(PICK_KEY, JSON.stringify(saved));
+      localStorage.setItem(PICK_KEY + 'V', '2');
+    }
+  } catch (e) { /* abaikan */ }
   let picks = {};
   const merge = () => {
     for (const k of Object.keys(saved)) if (saved[k] === DEFAULT_PICKS[k]) delete saved[k]; // sama dengan bawaan = bukan penimpaan
