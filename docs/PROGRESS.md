@@ -545,5 +545,8 @@ Baca file ini + `GDD.md` di awal setiap sesi kerja. Perbarui setelah setiap taha
 - battle.js mode `tower`: blok 5 tingkat (`B.from` + titik), bos acak dari bos/monster kunci kelas itu, monster dari semua area & dungeon kelas itu, soal = spec area acak, 2 monster mulai tingkat 6 (35%), tanpa XP, bos 15 koin + 1 bahan, kalah → keluar tanpa pingsan.
 - 10 medali `menara*` + 4 kostum baru (hero.js). Diuji 375×812: Kristal harian, +Serangan 71→74 hanya di menara, tingkat 1–5 Lv 55, bos → +1 Kristal, tingkat 6 Lv 60 + 2 monster, kalah → mulai lagi tingkat 6, level pahlawan tetap. SW `mq-v100`.
 
+### 2026-12-05 — Menara: tanpa bahan, koin naik per blok
+- Monster & bos menara tidak menjatuhkan bahan. Koin `MQ.Tower.coinsAt`: monster 2–4 + 0,5/blok, bos 15 + 2/blok (tingkat 50: bos 33). Angka di `balance.js → tower`. SW `mq-v101`.
+
 ## Catatan dari anak (isi setelah anak bermain)
 - 2026-11-24: terasa kurang menantang → ditambah HP & serangan musuh berwaktu.

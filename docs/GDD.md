@@ -268,7 +268,7 @@ Tujuan: tantangan yang terus naik untuk anak yang sudah kuat, tanpa membuatnya m
 **Dasar**
 - Satu menara per kelas (Kelas 1, Kelas 2, …), 1000 tingkat. Dibuka setelah lulus Ujian Legenda kelas itu. Menara kelas lama tetap bisa dimainkan.
 - Soal: gabungan semua materi kelas itu (yang sudah dibuka), acak. Tanpa tekanan waktu tambahan.
-- **Tanpa XP** dan tanpa jatah koin besar: menara tidak mengubah level pahlawan.
+- **Tanpa XP** dan **tanpa bahan**; koin naik pelan per blok (monster 2–4 + 0,5/blok, bos 15 + 2/blok). Menara tidak mengubah level pahlawan.
 - Status dasar = status pahlawan sekarang (level, poin, perlengkapan). Di menara ditambah **status menara**.
 
 **Musuh & tingkat**

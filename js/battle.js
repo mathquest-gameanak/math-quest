@@ -526,12 +526,13 @@ MQ.Battle = (() => {
     // Hadiah: koin + bahan. Bos: lebih banyak koin, 3 bahan, dan 1 Mahkota Kecil.
     const mon = Data.monsters[B.monId];
     const R = BAL.rewards;
-    const coins = Math.round(((wasBoss ? (tower ? BAL.tower.coinsBoss : R.coinsBoss) : rand(R.coinsNormal[0], R.coinsNormal[1])) + State.effect('coins')) * mods().rewardMul);
+    const coins = Math.round(((tower ? MQ.Tower.coinsAt(floor(), wasBoss) : wasBoss ? R.coinsBoss : rand(R.coinsNormal[0], R.coinsNormal[1])) + State.effect('coins')) * mods().rewardMul);
+    if (tower && wasBoss) B.bossCoins = coins;
     S.coins += coins;
     showFloat(`+${coins} koin`, 'coin', 0.25);
     Scene.coins(Math.min(10, coins), B.slot); // koin melompat keluar lalu terbang ke pojok (dompet)
     later(sfx.coin, 300);
-    const loot = wasBoss && !tower ? [[mon.drop, R.bossDrops], ['mahkota', 1]] : wasBoss ? [[mon.drop, 1]] : Math.random() < R.dropChance ? [[mon.drop, 1]] : [];
+    const loot = tower ? [] : wasBoss ? [[mon.drop, R.bossDrops], ['mahkota', 1]] : Math.random() < R.dropChance ? [[mon.drop, 1]] : []; // menara: tanpa bahan
     loot.forEach(([id, n], i) => { State.addItem(id, n); showFloat(`+${n} ${Data.items[id].name}`, 'loot', 0.5 + i * 0.25); });
     if (loot.length) later(sfx.loot, 550);
     const firstClear = wasBoss && B.mode === 'field' && !B.story && !S.cleared.includes(f.id);
@@ -652,14 +653,14 @@ MQ.Battle = (() => {
     if (!won) {
       const t = MQ.Tower.data();
       return UI.overlay({icon: '🗼', title: `Tingkat ${F}: istirahat dulu`, btn: 'Keluar', cb: () => MQ.Collection.check(exit),
-        text: `HP-mu habis. Rekormu: tingkat ${t.best}. Koin & bahan yang didapat tetap milikmu. Main lagi mulai dari tingkat ${t.at}. ` +
+        text: `HP-mu habis. Rekormu: tingkat ${t.best}. Koin yang didapat tetap milikmu. Main lagi mulai dari tingkat ${t.at}. ` +
               'Tambah status dengan 💎 Kristal Menara, atau datang lagi besok untuk Kristal hadiah!'});
     }
     MQ.Tower.bossDone(F);
     State.save(); sfx.fanfare();
     const nxt = F + 1, end = nxt > BAL.tower.floors;
     UI.overlay({fx: 'chest', sub: `🗼 Menara Kelas ${S.kelas}`, title: `Tingkat ${F} Selesai!`,
-      chips: [{icon: '💎', text: '+1 Kristal Menara'}, {img: MQ.ItemArt.url('coin'), text: `+${BAL.tower.coinsBoss} koin`}],
+      chips: [{icon: '💎', text: '+1 Kristal Menara'}, {img: MQ.ItemArt.url('coin'), text: `+${B.bossCoins || BAL.tower.coinsBoss} koin`}],
       text: end ? 'Kamu menaklukkan seluruh menara! Luar biasa!' : `Tingkat ${nxt}–${nxt + 4}: musuh Lv ${MQ.Tower.lvAt(nxt)}. Pakai Kristal di layar Menara untuk menambah status.`,
       btn: end ? 'Keluar' : '⬆️ Naik lagi!', cb: () => MQ.Collection.check(() => (end ? exit() : (State.setTowerBuff(null), start(MQ.Tower.place())))),
       btn2: end ? null : 'Keluar', cb2: () => MQ.Collection.check(exit)});

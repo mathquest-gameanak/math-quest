@@ -160,7 +160,9 @@ MQ.Balance = {
     pairFrom: 6, pairChance: 0.35,       // mulai tingkat ini kadang 2 monster sekaligus (bukan bos)
     pace: 1.3, speedMul: 0.85,           // kecepatan serangan musuh (seperti area Kelas 2)
     hpMul: 1, dmgMul: 1,                 // pengali musuh menara (untuk menyetel bila terlalu sulit/mudah)
-    coinsBoss: 15                        // koin dari bos menara (monster biasa: rewards.coinsNormal); tanpa Mahkota
+    // Koin menara (2026-12-05: tanpa bahan & Mahkota; koin naik tiap blok). Monster: acak coins + coinsPerBlock × blok; bos: coinsBoss + bossPerBlock × blok.
+    // Contoh: tingkat 1–5 = 2–4 / bos 15; tingkat 50 = 6–8 / bos 33; tingkat 100 = 11–13 / bos 53.
+    coins: [2, 4], coinsPerBlock: 0.5, coinsBoss: 15, bossPerBlock: 2
   },
   rewards: {
     coinsNormal: [1, 2], coinsBoss: 8,  // koin dari monster

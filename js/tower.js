@@ -31,6 +31,9 @@ MQ.Tower = (() => {
     return {id: 'menara' + K(), tower: true, scene: 'kastil', name: `🗼 Menara Kelas ${K()}`, music: 'tower', pace: T.pace,
             mobs, bosses, specs: fs.map(f => f.spec), from: data().at};
   }
+  /** Koin dari monster di tingkat f (bos: lebih banyak). Tanpa bahan di menara. */
+  const coinsAt = (f, boss) => { const b = Math.floor((f - 1) / T.block);
+    return Math.round(boss ? T.coinsBoss + T.bossPerBlock * b : MQ.rand(T.coins[0], T.coins[1]) + T.coinsPerBlock * b); };
   /** Rekor: tingkat f selesai. */
   function floorDone(f) { const t = data(); t.best = Math.max(t.best, f); }
   /** Bos tingkat f kalah: +1 Kristal, main berikutnya mulai tingkat f+1. */
@@ -93,5 +96,5 @@ MQ.Tower = (() => {
   });
   $('towerBack').addEventListener('click', () => UI.show('dungeon'));
 
-  return {data, isOpen, lvAt, buff, bestAll, place, floorDone, bossDone};
+  return {data, isOpen, lvAt, coinsAt, buff, bestAll, place, floorDone, bossDone};
 })();
