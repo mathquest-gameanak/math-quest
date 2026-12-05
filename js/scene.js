@@ -162,7 +162,7 @@ MQ.Scene = (() => {
     }
   }
 
-  function drawBackground(t) {
+  function drawBackground(t, fl) {
     const S = theme.sky, band = Math.ceil((GY - 30) / S.length);
     R(S[S.length - 1], 0, 0, VW, VH);
     S.forEach((c, i) => R(c, 0, i * band, VW, band + 1));
@@ -214,6 +214,7 @@ MQ.Scene = (() => {
     }
     // Papan nomor tiap titik & bendera di titik terakhir
     markers.forEach((m, i) => {
+      if (fl != null && i !== fl) return; // menara: papan hanya di lantainya sendiri
       const sx = m.x - 50 - camX;
       if (sx < -20 || sx > VW + 10) return;
       R(K, sx + 3, GY - 18, 3, 16); R('#ab5236', sx + 4, GY - 18, 1, 15);
@@ -228,6 +229,23 @@ MQ.Scene = (() => {
             midY: wx => Math.round(GY - 19 + 3 * Math.sin(wx / 14 + 2) + 2 * Math.sin(wx / 5.1)),
             /** Ulangi benda setiap 'step' piksel dunia pada paralaks f: cb(sx, k) dengan sx = posisi layar. */
             each(step, f, cb, margin = 30) { const first = Math.floor((camX * f - margin) / step); for (let k = first; k <= first + (VW + margin * 2) / step + 1; k++) cb(k * step - camX * f, k); }};
+  }
+  const STEPS = () => Math.max(5, Math.round(VH / 8));
+  /** Menara: lantai sekarang (+ lantai atas saat menaiki tangga) dan tangga di antaranya. */
+  function drawFloors(t) {
+    const L = Math.round(lift);
+    ctx.save(); ctx.translate(0, L); drawBackground(t, curFl); ctx.restore();
+    if (L > 0) { ctx.save(); ctx.beginPath(); ctx.rect(0, 0, VW, L); ctx.clip(); ctx.translate(0, L - VH); drawBackground(t, curFl + 1); ctx.restore(); }
+    const N = STEPS(), sh = VH / N, sw = STAIR_D / N, body = theme.grass[0], shade = theme.path[2];
+    for (let k = 1; k < markers.length; k++) {
+      const base = GY + 3 + L + (curFl - (k - 1)) * VH, x0 = stairX(k) - camX; // base = permukaan lantai bawah tangga ini
+      if (base < 0 || base - VH > VH || x0 > VW + 4 || x0 + STAIR_D + 8 < 0) continue;
+      for (let pass = 0; pass < 2; pass++) for (let j = 0; j < N; j++) {
+        const x = Math.round(x0 + j * sw), w = Math.round(x0 + (j + 1) * sw) - x, top = Math.round(base - (j + 1) * sh), h = Math.round(sh) + 12;
+        if (!pass) R(K, x - 1, top - 1, w + 2, h + 2);
+        else { R(body, x, top, w, h); R(shade, x, top + h - 2, w, 2); R('#f4f4f4', x, top, w, 1); }
+      }
+    }
   }
   function drawFront(t) { const B = (MQ.Backdrops || {})[placeId]; if (B && B.front) B.front(helpers(t)); }
   function decoItem(sx, k) {
@@ -298,18 +316,30 @@ MQ.Scene = (() => {
   const ease = k => 1 - Math.pow(1 - k, 3);
 
   /** Mulai tempat baru. stops = jenis tiap titik ('', 'mini', 'boss'), kosong = tanpa jalur (Arena/Ujian). */
-  function setup(id, stops) {
+  function setup(id, stops, opt = {}) {
     placeId = id; theme = THEMES[id] || THEMES.padang;
-    markers = (stops || []).map((type, i) => ({x: 110 + i * STEP, type}));
+    stairs = !!opt.stairs; lift = 0; curFl = 0; climb = null;
+    markers = (stops || []).map((type, i) => ({x: 110 + i * (stairs ? STEP + 50 : STEP), type})); // menara: jarak lebih panjang untuk tangga
     hero.x = markers.length ? 10 : 30; hero.target = null; hero.act = null; hero.strike = null; hero.kb = 0; hero.hurtT = 0; hero.pendingHurt = 0;
     mons = [null, null]; target = 0; parts = []; fxs = []; coinParts = []; camX = 0; shakeT = 0; flashA = 0;
     resize(true);
   }
   const fightX = i => (markers.length ? markers[i].x - 30 : 30);
-  /** Pahlawan berjalan ke titik i, lalu cb(). Tanpa jalur: langsung. */
-  function walkTo(i, cb) {
+  /* 🗼 Menara (2026-12-05): tiap titik = 1 lantai. Di antara titik ada tangga; saat pahlawan menaikinya, lantai atas
+     digambar di atas lantai sekarang dan layar bergulir ke atas (lift 0 → VH), lalu lantai atas menjadi lantai sekarang. */
+  let stairs = false, lift = 0, curFl = 0, climb = null;
+  const STAIR_D = 100, HERO_FOOT = 16;                       // lebar tangga mendatar; titik kaki pahlawan dari hero.x
+  const stairX = i => markers[i - 1].x + 40;                // tepi kiri tangga menuju titik i (dunia)
+  /** Pahlawan berjalan ke titik i, lalu cb(). Tanpa jalur: langsung. Menara: lewat tangga dulu, onClimb() saat tiba di lantai baru. */
+  function walkTo(i, cb, onClimb) {
     if (!markers.length) { hero.x = fightX(0); return cb && cb(); }
-    hero.target = fightX(i); hero.onArrive = cb;
+    if (!stairs || i === 0) { hero.target = fightX(i); hero.onArrive = cb; return; }
+    const x0 = stairX(i) - HERO_FOOT;
+    hero.target = x0;
+    hero.onArrive = () => {
+      hero.target = x0 + STAIR_D;
+      climb = {x0, done() { lift = 0; curFl = i; if (onClimb) onClimb(); hero.target = fightX(i); hero.onArrive = cb; }};
+    };
   }
   /** Munculkan monster di titik i. slot 0 = depan, 1 = monster kedua (di belakang). */
   function setMonster(src, i, opt = {}, slot = 0) {
@@ -470,7 +500,13 @@ MQ.Scene = (() => {
     // jeda benturan (hit-stop): gerak tokoh berhenti sesaat, efek tetap berjalan
     let dt = rdt;
     if (freeze > 0) { freeze -= rdt; dt = 0; }
-    if (hero.target != null) {
+    if (climb) { // menaiki tangga: layar ikut naik setinggi satu lantai
+      hero.x = Math.min(climb.x0 + STAIR_D, hero.x + 70 * dt);
+      hero.walkT += dt;
+      const k = (hero.x - climb.x0) / STAIR_D;
+      lift = k * VH;
+      if (k >= 1) { const c = climb; climb = null; c.done(); }
+    } else if (hero.target != null) {
       hero.x = Math.min(hero.target, hero.x + 42 * dt);
       hero.walkT += dt;
       if (hero.x >= hero.target) { hero.target = null; const cb = hero.onArrive; hero.onArrive = null; if (cb) cb(); }
@@ -494,7 +530,7 @@ MQ.Scene = (() => {
       if (shakeT <= 0) { cv.style.transform = ''; shakeA = 0; }
     }
 
-    drawBackground(t);
+    if (stairs) drawFloors(t); else drawBackground(t);
 
     // ----- monster -----
     [1, 0].forEach(i => { // monster kedua digambar dulu (di belakang)
@@ -566,6 +602,7 @@ MQ.Scene = (() => {
         }
       } else if (hero.act === 'atk') { frm = 'atk'; dx += Math.sin((1 - hero.actT / 0.35) * Math.PI) * 10; }
       if (hero.hurtT > 0) { frm = 'hurt'; const q = hero.hurtT / 0.6; sx = 1 - 0.08 * q; sy = 1 + 0.04 * q; }
+      if (climb) dy -= Math.abs(Math.sin(lift / VH * STEPS() * Math.PI)) * 2; // langkah naik tiap anak tangga
       if (hero.cheer > 0 && !s) { frm = 'happy'; dy -= Math.abs(Math.sin((0.9 - hero.cheer) / 0.45 * Math.PI)) * 7; }
       else if (!walk && !s && !hero.hurtT && !hero.act) { const br = Math.sin(t * 2.4); sy = 1 + br * 0.03; sx = 1 - br * 0.02; } // bernapas
       drawSprite(Object.assign({}, hero.src, {frame: frm}), hero.x, {dx, dy, sx, sy,
@@ -576,7 +613,9 @@ MQ.Scene = (() => {
       const sp = MQ.Kiki.sprite(), kx = hero.x + 2 + Math.sin(t * 1.3) * 4, ky = -34 - Math.abs(Math.sin(t * 2.6)) * 4 + (hero.strike ? -6 : 0);
       if (MQ.Pix.has(sp.name)) drawSprite({pix: sp.name}, kx, {dy: ky, scale: 0.62 * sp.size * (sp.name.startsWith('pet_') ? 0.8 : 1), noShadow: true});
     }
-    drawFront(t);
+    if (stairs) { const L = Math.round(lift); ctx.save(); ctx.translate(0, L); drawFront(t); ctx.restore();
+                  if (L > 0) { ctx.save(); ctx.translate(0, L - VH); drawFront(t); ctx.restore(); } }
+    else drawFront(t);
     placeTags();
     drawFx(rdt);
     drawCoins(rdt, t);

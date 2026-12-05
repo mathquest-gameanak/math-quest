@@ -390,10 +390,10 @@ body.hasTabs #scr-home { padding-bottom: 92px; } /* tombol Petualangan tidak ter
 #csActors, #csFx { position: absolute; inset: 0; pointer-events: none; }
 .csActor { position: absolute; bottom: 12%; width: 96px; height: 96px; margin-left: -48px; transition: left .9s ease-in-out, opacity .45s; }
 .csActor.big { width: 150px; height: 150px; margin-left: -75px; }
-.csActor.item { width: 56px; height: 56px; margin-left: -28px; bottom: 42%; animation: float 1.6s ease-in-out infinite; filter: drop-shadow(0 0 8px #73eff7); }
+.csActor.item { width: 56px; height: 56px; margin-left: -28px; bottom: 42%; animation: csBob 1.6s ease-in-out infinite; filter: drop-shadow(0 0 8px #73eff7); }
 .csActor.talk { animation: bob .6s steps(1) infinite; }
 .csActor.enter, .csActor.leave { opacity: 0; }
-@keyframes float { 50% { transform: translateY(-8px); } }
+@keyframes csBob { 50% { transform: translateY(-8px); } }
 .csStage.shake { animation: shake .5s steps(1); }
 .csStage.dark #csBg { filter: brightness(.45); transition: filter .6s; }
 .csFlash { position: absolute; inset: 0; background: #fff; animation: csflash .7s ease-out forwards; }
@@ -890,7 +890,7 @@ html.tablet .cutscene { max-width: none; }
   transform-origin: 50% 100%; animation: csBreath 2.4s ease-in-out infinite; filter: drop-shadow(0 4px 0 #0005); }
 .csActor.heroNew { width: calc(124px * var(--csK)); height: calc(124px * var(--csK)); margin-left: calc(-62px * var(--csK)); }
 .csActor.big { width: calc(150px * var(--csK)); height: calc(150px * var(--csK)); margin-left: calc(-75px * var(--csK)); }
-.csActor.item { width: calc(56px * var(--csK)); height: calc(56px * var(--csK)); margin-left: calc(-28px * var(--csK)); animation: float 1.6s ease-in-out infinite; }
+.csActor.item { width: calc(56px * var(--csK)); height: calc(56px * var(--csK)); margin-left: calc(-28px * var(--csK)); animation: csBob 1.6s ease-in-out infinite; }
 @keyframes csBreath { 50% { transform: scale(1.02, .975); } }
 .csActor.talk { animation: csTalk .5s ease-in-out infinite; }
 @keyframes csTalk { 0%, 100% { transform: none; } 30% { transform: translateY(-5%) scale(.98, 1.03); } }

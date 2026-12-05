@@ -273,7 +273,7 @@ MQ.Battle = (() => {
       : B.mode === 'tower' ? ['', '', '', '', 'boss']
       : B.mode === 'dungeon' ? Array.from({length: place.rooms}, (_, i) => (i === place.rooms - 1 ? 'boss' : i + 1 === place.keyRoom ? 'mini' : '')) : [];
     UI.show('battle');
-    Scene.setup(place.scene || place.id, B.stops);
+    Scene.setup(place.scene || place.id, B.stops, {stairs: B.mode === 'tower'}); // menara: naik tangga antar tingkat
     Scene.setHero({draw: MQ.Hero.currentCanvas}); // penampilan + equipment terbaru, beranimasi
     Scene.start();
     updateHud();
@@ -301,7 +301,7 @@ MQ.Battle = (() => {
       if (r !== B.run) return; // sudah keluar / mulai ulang
       els.mTop.hidden = false;
       spawnMonster(); nextQuestion();
-    });
+    }, () => { if (r === B.run) { updateHud(); showFloat(`⬆️ Tingkat ${floor()}`, 'xp', 0, 'hero'); } }); // menara: tiba di lantai baru
   }
 
   function exit() {
