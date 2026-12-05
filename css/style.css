@@ -398,6 +398,9 @@ body.hasTabs #scr-home { padding-bottom: 92px; } /* tombol Petualangan tidak ter
 .csStage.dark #csBg { filter: brightness(.45); transition: filter .6s; }
 .csFlash { position: absolute; inset: 0; background: #fff; animation: csflash .7s ease-out forwards; }
 @keyframes csflash { from { opacity: .95; } to { opacity: 0; } }
+/* Kurangi getar & kilatan (pengaturan Orang Tua / prefers-reduced-motion) */
+body.calm .csFlash { display: none; }
+body.calm .csStage.shake, body.calm #mWrap.hit, body.calm .ans.salah, body.calm .chestImg.shake { animation: none; }
 .csSpark { position: absolute; width: 10px; height: 10px; background: var(--kuning); box-shadow: 0 0 8px #fff3b0; transform: rotate(45deg); opacity: 0; animation: spark 1.2s ease-out forwards; }
 @keyframes spark { 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-40px) rotate(225deg) scale(.4); } }
 .csShard { position: absolute; left: 50%; top: 45%; width: 36px; height: 36px; margin: -18px 0 0 -18px; animation: shardfly 1.4s ease-out forwards; }

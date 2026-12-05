@@ -162,7 +162,7 @@ Lingkaran yang diharapkan membuat anak terus main dan belajar: **dungeon lebih s
 - Dibuka lewat *gerbang orang tua* (soal untuk orang dewasa, mis. `7 × 8`).
 - Isi: penguasaan per topik (% benar), topik yang sering salah, waktu bermain per hari, kemajuan kelas.
 - Data tersimpan di HP saja (tidak dikirim ke mana pun).
-- Pengaturan orang tua: **Mode Santai** (musuh tidak menyerang berwaktu), **Bacakan soal otomatis**. (Sudah dibuat.)
+- Pengaturan orang tua: **Mode Santai** (musuh tidak menyerang berwaktu), **Bacakan soal otomatis**, **Kurangi getar & kilatan** (layar tidak bergetar/berkedip di pertarungan & cerita; otomatis nyala bila perangkat meminta gerak dikurangi). (Sudah dibuat.)
 
 ## 9. Seni & suara
 

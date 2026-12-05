@@ -81,11 +81,18 @@ MQ.Parent = (() => {
   const SETTINGS = [
     ['santai', 'Mode Santai', 'Musuh tidak menyerang berwaktu. Cocok saat anak lelah atau belajar materi baru.'],
     ['mp3Music', 'Musik baru', 'Lagu petualangan baru (Ninja Adventure, CC0). Matikan untuk kembali ke musik retro buatan Math Quest.'],
+    ['tenang', 'Kurangi getar & kilatan', 'Layar tidak bergetar dan tidak berkedip saat bertarung dan di cerita. Cocok untuk anak yang mudah pusing atau peka cahaya.'],
     ['autoSpeak', 'Bacakan soal otomatis', 'Setiap soal langsung dibacakan (untuk anak yang belum lancar membaca).'],
     ['skin', 'Tampilan Petualangan', 'Panel perkamen, bilah kayu & tombol berbingkai. Matikan untuk kembali ke tampilan lama (biru). Hanya mengubah tampilan.']
   ];
   // "skin" disimpan terpisah (MQ.Skin), pengaturan lain di S.settings
   const isOn = k => (k === 'skin' ? MQ.Skin.get() : S.settings[k]);
+  /* Kurangi getar & kilatan: nyala dari pengaturan, atau otomatis bila perangkat meminta gerak dikurangi (prefers-reduced-motion).
+     Kelas body 'calm' dibaca scene.js (getar & kilat kanvas) dan CSS (getar & kilatan cerita/jawaban). */
+  const RM = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : null;
+  function applyCalm() { document.body.classList.toggle('calm', !!S.settings.tenang || !!(RM && RM.matches)); }
+  applyCalm();
+  if (RM && RM.addEventListener) RM.addEventListener('change', applyCalm);
   const VOLUMES = [['music', '🎵 Musik'], ['sfx', '🔔 Efek suara']];
   function renderSettings() {
     $('repVolumes').innerHTML = VOLUMES.map(([k, label]) =>
@@ -151,6 +158,7 @@ MQ.Parent = (() => {
     if (k === 'skin') MQ.Skin.set(!MQ.Skin.get());
     else S.settings[k] = !S.settings[k];
     if (k === 'mp3Music') MQ.Audio.music.setMp3(S.settings.mp3Music);
+    if (k === 'tenang') applyCalm();
     MQ.Audio.sfx.toggle(); State.save(); renderSettings();
   });
 

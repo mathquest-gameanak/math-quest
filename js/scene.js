@@ -369,8 +369,9 @@ MQ.Scene = (() => {
     hero.hurtT = 0.6; hero.kb = -7; shake(2.5, 0.25); flash('#e43b44', 0.22);
     burst(hero.x + 14, GY - 12, 8, ['#e43b44', '#f68aa5', '#f4f4f4'], 30);
   }
-  function shake(a, t) { shakeA = Math.max(shakeA, a); shakeT = Math.max(shakeT, t); }
-  function flash(c, a) { flashC = c; flashA = Math.max(flashA, a); }
+  const calm = () => document.body.classList.contains('calm'); // pengaturan "Kurangi getar & kilatan" (parent.js)
+  function shake(a, t) { if (calm()) return; shakeA = Math.max(shakeA, a); shakeT = Math.max(shakeT, t); }
+  function flash(c, a) { if (calm()) return; flashC = c; flashA = Math.max(flashA, a); }
   function burst(x, y, n, cols, speed = 40, grav = 60) {
     for (let i = 0; i < n; i++) {
       const a = Math.PI * 2 * (i + Math.random() * 0.5) / n, v = speed * (0.5 + Math.random() * 0.7);
@@ -476,7 +477,7 @@ MQ.Scene = (() => {
         }
         ctx.globalAlpha = 1;
       } else if (f.k === 'bolt') { // petir dari atas (KILAT)
-        if (Math.floor(f.t * 30) % 2) return;
+        if (!calm() && Math.floor(f.t * 30) % 2) return; // tenang: petir tidak berkedip
         let bx = x + 6, by = 0;
         while (by < y) { const nx = bx + Math.round((hash(by + f.seed) - 0.5) * 8); R('#73eff7', Math.min(bx, nx), by, Math.abs(nx - bx) + 2, 2); R('#f4f4f4', nx, by, 1, 5); bx = nx; by += 5; }
       } else if (f.k === 'ring') { // cincin cahaya mengembang
@@ -574,7 +575,7 @@ MQ.Scene = (() => {
         // berkedip putih, menggembung, lalu pecah (partikel dari defeat())
         const k = mon.deadT / 0.75;
         if (k > 0.4) drawSprite(mon.src, mon.x, {dx: mon.kb, dy: mon.dy, scale: mon.scale * (1 + (1 - k) * 0.35), sx: 1 + (1 - k) * 0.2, sy: 1 - (1 - k) * 0.1,
-                                                 tint: '#f4f4f4', tintA: Math.floor(mon.deadT * 20) % 2 ? 1 : 0.4, noShadow: true});
+                                                 tint: '#f4f4f4', tintA: calm() ? 0.7 : Math.floor(mon.deadT * 20) % 2 ? 1 : 0.4, noShadow: true});
       }
     });
 
@@ -606,7 +607,7 @@ MQ.Scene = (() => {
       if (hero.cheer > 0 && !s) { frm = 'happy'; dy -= Math.abs(Math.sin((0.9 - hero.cheer) / 0.45 * Math.PI)) * 7; }
       else if (!walk && !s && !hero.hurtT && !hero.act) { const br = Math.sin(t * 2.4); sy = 1 + br * 0.03; sx = 1 - br * 0.02; } // bernapas
       drawSprite(Object.assign({}, hero.src, {frame: frm}), hero.x, {dx, dy, sx, sy,
-        tint: hero.hurtT > 0.3 ? '#e43b44' : null, tintA: hero.hurtT > 0.3 && Math.floor(t * 16) % 2 ? 0.7 : 0});
+        tint: hero.hurtT > 0.3 ? '#e43b44' : null, tintA: hero.hurtT > 0.3 && (calm() || Math.floor(t * 16) % 2) ? (calm() ? 0.35 : 0.7) : 0});
     }
     // Kiki (teman) terbang di belakang pahlawan, sesuai tahap pertumbuhannya
     if (hero.src && MQ.Kiki && MQ.Kiki.sprite) { // teman aktif melayang di atas kepala pahlawan
