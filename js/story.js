@@ -16,7 +16,7 @@
 window.MQ = window.MQ || {};
 
 MQ.Story = (() => {
-  const NAMES = {kakek: 'Kakek Bilang', kiki: 'Kiki', penyihir: 'Penyihir Kusut', momo: 'Momo', kapten: 'Kapten Kumis', hantuBuku: 'Hantu Buku', robo: 'Robo', narator: ''};
+  const NAMES = {kakek: 'Kakek Bilang', kiki: 'Kiki', penyihir: 'Penyihir Kusut', momo: 'Momo', kapten: 'Kapten Kumis', hantuBuku: 'Hantu Buku', robo: 'Robo', pipo: 'Pipo', narator: ''};
   /** Tokoh cerita yang memakai sprite lain dengan warna berbeda. */
   const ACTORS = {hantuBuku: {sprite: 'ghost', pal: {w: '#f4f4f4'}}};
 
@@ -148,6 +148,54 @@ MQ.Story = (() => {
       {who: 'kakek', text: 'Kamu lulus Kelas 1. Kamu pahlawan Desa Bilangan!'},
       {who: 'kiki', text: 'Kuk-kuk! Lihat, ada jalan baru menuju Kelas 2...'},
       {music: 'csCalm', who: 'narator', text: 'Bersambung...'}
+    ],
+    /* ===== Kelas 3: Neraca Emas Kepulauan Timbang (GDD §17) ===== */
+    'k3ribu-intro': [
+      {bg: 'k3ribu', actors: {hero: 30, kiki: 55}, who: 'kiki', text: 'Kuk-kuk! Ombaknya besar sekali. Kita sampai di Kepulauan Timbang!'},
+      {actors: {pipo: 80}, music: 'csSad', who: 'pipo', text: 'Halo... Aku Pipo, nakhoda penyu. Pelan-pelan, hitung dulu!'},
+      {who: 'pipo', text: 'Neraca Emas di pulau tengah jadi miring. Pembagian di sini tidak adil lagi.'},
+      {actors: {pipo: null, penyihir: 80}, fx: 'flash', music: 'csVillain', who: 'penyihir', text: 'Hihihi! Sembilan batu timbangnya kuambil! Sekarang semua berantakan!'},
+      {who: 'penyihir', text: 'Batunya kutitipkan ke sembilan raja laut. Selamat berenang!'},
+      {actors: {penyihir: null, pipo: 80}, fx: 'shake', music: 'map', who: 'hero', text: 'Ayo, Pipo! Kita kembalikan kesembilan batu timbang itu.'},
+      {actors: {buntalKuning: 62}, who: 'kiki', text: 'Angka di sini sampai ribuan. Lihat ribuan, ratusan, puluhan, lalu satuan!'}
+    ],
+    'k3ribu-shard': [
+      {bg: 'k3ribu', actors: {hero: 30, rajaBuntal: 72}, who: 'rajaBuntal', text: 'Pfff... perutku kempis. Kamu jago ribuan! Ini batu timbang pertama.'},
+      {actors: {rajaBuntal: null, pipo: 60, shard: 78}, fx: 'sparkle', who: 'pipo', text: 'Batu pertama kembali! Neracanya bergerak sedikit. Tinggal delapan.'}
+    ],
+    'k3susun-intro': [
+      {bg: 'k3susun', actors: {hero: 30, pipo: 55}, who: 'pipo', text: 'Kelomang di teluk ini salah menyusun angka. Rumahnya jadi tertukar.'},
+      {actors: {kelomangMerah: 80}, who: 'kiki', text: 'Susun yang rapi: satuan di bawah satuan. Lebih dari 9? Simpan 1!'}
+    ],
+    'k3susun-shard': [
+      {bg: 'k3susun', actors: {hero: 30, rajaKelomang: 72}, who: 'rajaKelomang', text: 'Hitunganmu rapi sekali, sampai ribuan. Ambil batu timbang kedua.'},
+      {actors: {rajaKelomang: null, pipo: 60, shard: 78}, fx: 'sparkle', who: 'pipo', text: 'Dua batu kembali! Ombak di teluk mulai tenang.'}
+    ],
+    'k3kali-intro': [
+      {bg: 'k3kali', actors: {hero: 30, pipo: 55}, who: 'pipo', text: 'Hutan Kelapa ini dijaga... teman lamamu.'},
+      {actors: {rajaRobotEmas: 80}, fx: 'shake', who: 'rajaRobotEmas', text: 'Bzzt! Penyihir menyuruhku menjaga batu ketiga. Kalikan kalau berani!'},
+      {actors: {rajaRobotEmas: null, kepitingKelapa: 80}, who: 'kiki', text: 'Ingat: dikali 10, tambah satu nol. 23 × 4 = 20 × 4 ditambah 3 × 4!'}
+    ],
+    'k3kali-shard': [
+      {bg: 'k3kali', actors: {hero: 30, rajaRobotEmas: 72}, who: 'rajaRobotEmas', text: 'Perkalianmu lebih cepat dari mesinku lagi! Ini batu timbang ketiga.'},
+      {actors: {rajaRobotEmas: null, pipo: 60, shard: 78}, fx: 'sparkle', who: 'pipo', text: 'Tiga batu! Pasar Apung di pulau berikutnya butuh pembagian yang adil.'}
+    ],
+    'k3bagi-intro': [
+      {bg: 'k3bagi', actors: {hero: 30, pipo: 55}, music: 'csSad', who: 'pipo', text: 'Pasar Apung ribut sekali. Semua merasa bagiannya tidak adil.'},
+      {actors: {camarUsil: 80}, who: 'kiki', text: 'Bagi rata artinya semua dapat sama banyak. 12 : 3 = 4, karena 3 × 4 = 12!'}
+    ],
+    'k3bagi-shard': [
+      {bg: 'k3bagi', actors: {hero: 30, rajaGurita: 72}, who: 'rajaGurita', text: 'Delapan kakiku dapat bagian yang sama. Adil! Ambil batu keempat.'},
+      {actors: {rajaGurita: null, pipo: 60, shard: 78}, fx: 'sparkle', who: 'pipo', text: 'Empat batu! Pasar jadi tenang lagi. Ayo ke Gua Sisa.'}
+    ],
+    'k3sisa-intro': [
+      {bg: 'k3sisa', actors: {hero: 30, pipo: 55}, who: 'pipo', text: 'Di Gua Sisa, selalu ada yang tertinggal waktu dibagi.'},
+      {actors: {rajaKepiting: 80}, fx: 'shake', who: 'rajaKepiting', text: 'Capit-capit! Ingat aku? Kali ini harta sisanya milikku!'},
+      {actors: {rajaKepiting: null, buntalDuri: 80}, who: 'kiki', text: 'Sisa selalu lebih kecil dari pembagi. 14 : 4 = 3 sisa 2!'}
+    ],
+    'k3sisa-shard': [
+      {bg: 'k3sisa', actors: {hero: 30, rajaKepiting: 72}, who: 'rajaKepiting', text: 'Kamu tidak pernah lupa sisanya. Baiklah, ini batu kelima.'},
+      {actors: {rajaKepiting: null, pipo: 60, shard: 78}, fx: 'sparkle', who: 'pipo', text: 'Lima batu! Neracanya hampir lurus separuh. Pelan-pelan, kita pasti bisa.'}
     ],
     /* ===== Kelas 2: Jam Besar Kota Seribu (GDD §13) ===== */
     'k2ribu-intro': [
@@ -326,6 +374,7 @@ MQ.Story = (() => {
   };
   // Kelas 2: cadangan latar sederhana (bila mesin latar pertarungan tidak ada) = latar Kelas 1 yang mirip
   BG.k2susun = BG.hutan; BG.k2kurang = BG.danau; BG.k2ukur = BG.lembah; BG.k2waktu = BG.desa; BG.k2kali1 = BG.padang; BG.k2kali2 = BG.gua; BG.k2bangun = BG.bukit; BG.k2pecahan = BG.malam; BG.k2pabrik = BG.gua; BG.k2menaraJam = BG.menara; BG.k2guaPetir = BG.gua; BG.k2istanaSalju = BG.kastil;
+  BG.k3ribu = BG.kapal; BG.k3susun = BG.lembah; BG.k3kali = BG.hutan; BG.k3bagi = BG.kapal; BG.k3sisa = BG.gua; // Kelas 3
   function drawBg(canvas, kind) {
     // Kanvas tegak (160×230) agar pas di layar HP; pemandangan digambar di 96 baris bawah (OFF = geser ke bawah)
     const W = 160, H = 230, OFF = H - 96, SC = 4, b = BG[kind] || BG.desa;

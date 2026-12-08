@@ -10,7 +10,11 @@ MQ.Collection = (() => {
   const $ = id => document.getElementById(id);
 
   /* ===== Buku Monster ===== */
-  const MONSTER_IDS = Object.keys(Data.monsters);
+  /* Monster ber-`kelas` (Kelas 3 ke atas) baru dihitung di Buku Monster & medali bila kelas itu sudah punya peta siap main
+     DAN anak sudah sampai di kelas itu (atau sudah pernah bertemu monsternya). (2026-12-08) */
+  const builtKelas = Math.max(1, ...Object.entries(Data.byKelas).filter(([, w]) => w.fields.some(f => !f.soon)).map(([k]) => +k));
+  const ids = () => Object.keys(Data.monsters).filter(id => { const k = Data.monsters[id].kelas || 1;
+    return k <= builtKelas && (k <= (S.grade || 1) || (S.bestiary[id] || 0) > 0); });
   const places = () => [...Data.allFields().filter(f => f.mobs || f.boss), ...Data.allDungeons(), Data.arena]; // semua kelas
   /** Peran monster: bos, kunci, atau biasa. */
   function role(id) {
@@ -28,7 +32,7 @@ MQ.Collection = (() => {
   }
   const count = id => S.bestiary[id] || 0;
   const stars = n => (n >= 25 ? '⭐⭐⭐' : n >= 10 ? '⭐⭐' : n >= 1 ? '⭐' : '');
-  const found = () => MONSTER_IDS.filter(id => count(id) > 0).length;
+  const found = () => ids().filter(id => count(id) > 0).length;
 
   /** Catat monster dikalahkan (dipanggil battle.js). */
   function recordKill(id) { S.bestiary[id] = count(id) + 1; }
@@ -36,8 +40,8 @@ MQ.Collection = (() => {
   let selected = null;
   UI.renderers.book = () => {
     MQ.Audio.sfx.bookOpen();
-    $('bookProgress').textContent = `👾 ${found()}/${MONSTER_IDS.length}`;
-    $('bookGrid').innerHTML = MONSTER_IDS.map(id => {
+    $('bookProgress').textContent = `👾 ${found()}/${ids().length}`;
+    $('bookGrid').innerHTML = ids().map(id => {
       const m = Data.monsters[id], seen = count(id) > 0;
       const img = MQ.Pix.has(id) ? MQ.Pix.url(id, 4, !seen) : Sprites.url(m.sprite, seen ? m.pal : silhouette(m.sprite));
       return `<button class="bookCard${seen ? '' : ' unseen'}${id === selected ? ' on' : ''}" data-mon="${id}">` +
@@ -121,7 +125,7 @@ MQ.Collection = (() => {
     {id: 'data30', icon: '📊', name: 'Ahli Diagram', desc: 'Jawab benar 30 soal diagram & turus', target: 30, val: () => totalB('data') + totalB('turus'), reward: {coins: 15}},
     {id: 'cerita30', icon: '📜', name: 'Pembaca Cerita', desc: 'Jawab benar 30 soal cerita', target: 30, val: () => totalB('cerita'), reward: {coins: 20}},
     {id: 'buku10', icon: '📖', name: 'Peneliti Monster', desc: 'Temukan 10 monster di Buku Monster', target: 10, val: found, reward: {coins: 30}},
-    {id: 'bukuSemua', icon: '🌟', name: 'Ensiklopedia Hidup', desc: `Temukan semua ${MONSTER_IDS.length} monster`, target: MONSTER_IDS.length, val: found, reward: {coins: 100}},
+    {id: 'bukuSemua', icon: '🌟', name: 'Ensiklopedia Hidup', desc: `Temukan semua ${ids().length} monster`, target: ids().length, val: found, reward: {coins: 100}},
     {id: 'level10', icon: '💪', name: 'Makin Kuat', desc: 'Capai Level 10', target: 10, val: () => S.level, reward: {coins: 20}},
     {id: 'level20', icon: '🏋️', name: 'Siap Ujian', desc: 'Capai Level 20', target: 20, val: () => S.level, reward: {coins: 50}},
     {id: 'level30', icon: '🦾', name: 'Pahlawan Tangguh', desc: 'Capai Level 30', target: 30, val: () => S.level, reward: {coins: 80}},
@@ -186,5 +190,5 @@ MQ.Collection = (() => {
     }).join('');
   };
 
-  return {recordKill, check, found, MEDALS, MONSTER_IDS};
+  return {recordKill, check, found, MEDALS, get MONSTER_IDS() { return ids(); }};
 })();

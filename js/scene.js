@@ -67,6 +67,23 @@ MQ.Scene = (() => {
     k2pecahan: T({sky: ['#1a1c2c', '#222a44', '#29366f', '#333c57', '#3b4a73'], sun: null, clouds: false, stars: true, far: ['#29366f', '#3b5dc9'], mid: ['#c7d3de', '#f4f4f4'],
                   tree: ['#1a4c4f', '#257179', '#5d4128'], trees: 0.3, grass: ['#e3eef4', '#f4f4f4'], path: ['#94b0c2', '#c7d3de', '#566c86'], deco: 'rocks', sign: '#c7d3de'})
   });
+  // Kelas 3 (2026-12-08): Pantai Ribuan = pantai siang, laut di kejauhan, bukit pasir & pohon kelapa
+  Object.assign(THEMES, {
+    k3ribu: T({sky: ['#41a6f6', '#5ab4e6', '#73c8f0', '#94d8f4', '#b4e8f6'], far: ['#3b5dc9', '#73eff7'], mid: ['#e8c49a', '#fff3b0'],
+               tree: ['#38b764', '#a7f070', '#5d3a28'], treeShape: 'palm', trees: 0.45, grass: ['#e8c49a', '#ffe4c4'], path: ['#ffe4c4', '#fff3b0', '#d4a373'], deco: 'shells', sign: '#ffcd75'}),
+    // Teluk Bersusun: sore di teluk tenang, tebing karang berlapis (seperti angka bersusun)
+    k3susun: T({sky: ['#ef7d57', '#f09a68', '#f4b47e', '#f8cc98', '#fbe2b8'], sun: '#fff3b0', far: ['#29366f', '#3b5dc9'], mid: ['#c28553', '#d9a066'],
+                tree: ['#ab5236', '#d4a373', '#5d275d'], treeShape: 'cliff', trees: 0.4, grass: ['#e8c49a', '#ffe4c4'], path: ['#ffe4c4', '#fff3b0', '#d4a373'], deco: 'shells', sign: '#ffcd75'}),
+    // Hutan Kelapa: pohon kelapa rapat
+    k3kali: T({sky: ['#5ab4e6', '#6cc0ea', '#80cbee', '#97d7f1', '#b2e3f4'], far: ['#38b764', '#7fdc84'], mid: ['#257179', '#38b764'],
+               tree: ['#257179', '#38b764', '#5d3a28'], treeShape: 'palm', trees: 0.85, grass: ['#38b764', '#a7f070'], path: ['#e8c49a', '#ffe4c4', '#ab5236'], deco: 'flowers', sign: '#ffcd75'}),
+    // Pasar Apung: dermaga papan di atas air, tiang-tiang perahu
+    k3bagi: T({sky: ['#5ab4e6', '#6cc0ea', '#80cbee', '#97d7f1', '#b2e3f4'], far: ['#3b5dc9', '#41a6f6'], mid: ['#41a6f6', '#73eff7'],
+               tree: ['#ab5236', '#d4a373', '#5d275d'], treeShape: 'mast', trees: 0.55, grass: ['#41a6f6', '#73eff7'], path: ['#ab5236', '#d4a373', '#5d275d'], deco: 'bubbles', sign: '#ffcd75'}),
+    // Gua Sisa: gua laut yang gelap & basah, kristal kecil
+    k3sisa: T({sky: ['#1a1c2c', '#1f2a3f', '#25374f', '#29366f', '#2f4890'], sun: null, clouds: false, far: ['#29366f', '#3b5dc9'], mid: ['#333c57', '#566c86'],
+               tree: ['#333c57', '#566c86', '#1a1c2c'], treeShape: 'rock', trees: 0.7, grass: ['#257179', '#41a6f6'], path: ['#566c86', '#94b0c2', '#333c57'], deco: 'crystals', sign: '#ffcd75'})
+  });
   // 🗼 Dalam Menara Tanpa Akhir (2026-12-05): lapisan di backgrounds.js (dalamMenara0–3 = zona batu, awan, senja, angkasa)
   [['#333c57', '#94b0c2'], ['#94b0c2', '#f4f4f4'], ['#8a4b2a', '#e8c49a'], ['#29366f', '#3b5dc9']].forEach(([w, f], i) => {
     THEMES['dalamMenara' + i] = T({sky: [w, w, w, w, w], sun: null, clouds: false, far: [w, w], mid: [w, w], tree: null, grass: [f, f], path: [f, f, w], deco: i === 3 ? 'stars' : 'rocks', sign: '#ffcd75'});
@@ -151,6 +168,9 @@ MQ.Scene = (() => {
       case 'rock': circle(sx, y - r + 2, r + 1, K); circle(sx, y - r + 2, r, d); circle(sx - 2, y - r, r - 2, l); break;
       case 'cliff': R(K, sx - 6, y - 18, 13, 18); R(d, sx - 5, y - 17, 11, 17); R(l, sx - 5, y - 17, 11, 2); R(t, sx + 2, y - 12, 2, 10); break;
       case 'tower': R(K, sx - 5, y - 26, 11, 26); R(d, sx - 4, y - 25, 9, 25); R(l, sx - 4, y - 25, 2, 25); R('#ffcd75', sx - 1, y - 18, 2, 3); R(K, sx - 6, y - 29, 13, 4); break;
+      case 'palm': { const lean = k % 2 ? 1 : -1; for (let i = 0; i < 18; i++) R(i % 4 ? '#ab5236' : '#6d4b27', sx + Math.round(lean * i * i / 60), y - i, 2, 1);
+        const tx = sx + Math.round(lean * 5.4), ty = y - 18; [[-7, 1], [-4, -1], [1, -2], [4, 0], [6, 2]].forEach(([dx, dy]) => { R(K, tx + dx - 1, ty + dy - 1, 5, 3); R(d, tx + dx, ty + dy, 3, 1); R(l, tx + dx, ty + dy + 1, 2, 1); });
+        R('#5d3a28', tx, ty + 1, 2, 2); break; }
       case 'mast': R(K, sx - 1, y - 30, 3, 30); R(d, sx, y - 29, 1, 29); R('#f4f4f4', sx + 2, y - 27, 9, 10); R('#c7d3de', sx + 2, y - 19, 9, 2); break;
       case 'shelf':
         R(K, sx - 8, y - 24, 17, 24); R(t, sx - 7, y - 23, 15, 22);
@@ -257,6 +277,7 @@ MQ.Scene = (() => {
       case 'logs': R('#5d275d', sx - 2, y - 1, 6, 3); R('#ffe4c4', sx + 3, y - 1, 1, 3); break;
       case 'stars': R('#ffcd75', sx, y - 3, 1, 3); R('#ffcd75', sx - 1, y - 2, 3, 1); break;
       case 'crystals': R(K, sx - 1, y - 5, 4, 7); R('#b06fd0', sx, y - 4, 2, 6); R('#f4a3c8', sx, y - 4, 1, 2); break;
+      case 'shells': R(K, sx - 1, y - 2, 5, 3); R(k % 2 ? '#f4a3c8' : '#fff3b0', sx, y - 1, 3, 1); R('#f4f4f4', sx + 1, y - 2, 1, 1); break;
       case 'bubbles': R('#73eff7', sx, y - 6 - Math.round(hash(k) * 10), 2, 2); R('#c7f0ff', sx, y - 6 - Math.round(hash(k) * 10), 1, 1); break;
       case 'books': R(K, sx - 1, y - 1, 6, 3); R(c, sx, y, 4, 1); break;
       default: R(theme.grass[0] === '#38b764' ? '#257179' : theme.grass[1], sx, y, 1, 3); R(c, sx - 1, y - 1, 3, 1); R(c, sx, y - 2, 1, 3);

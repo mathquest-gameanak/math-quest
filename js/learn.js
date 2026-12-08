@@ -155,6 +155,17 @@ MQ.Learn = (() => {
       {t: 'Dibagi 2 sama besar, satu bagian = 1/2 (setengah).', v: () => V().frac(2, 1)},
       {t: 'Dibagi 4 sama besar, satu bagian = 1/4 (seperempat). 3 bagian = 3/4.', v: () => V().frac(4, 3)},
       {t: 'Setengah dari 10 = 10 dibagi 2 = 5. Seperempat dari 12 = 12 dibagi 4 = 3.', v: () => V().hintNote('½ dari 10 = 5')}]},
+    // ===== Kelas 3 =====
+    bagi: {title: 'Pembagian', icon: '➗', cards: [
+      {t: 'Membagi = membagi rata. 12 kue dibagi rata ke 3 anak: tiap anak 4 kue. Ditulis 12 : 3 = 4.', v: () => V().groups(3, 4)},
+      {t: 'Pembagian = kebalikan perkalian. Cari: 3 × berapa = 12? 3 × 4 = 12, jadi 12 : 3 = 4.', v: () => V().hintNote('3 × 4 = 12 → 12 : 3 = 4')},
+      {t: 'Bisa juga dengan loncat: 3, 6, 9, 12. Ada 4 loncatan, jadi 12 : 3 = 4.', v: () => V().hintSeq([3, 6, 9], 12, '4 loncatan')}]},
+    bagiSisa: {title: 'Pembagian Bersisa', icon: '🐚', cards: [
+      {t: '14 kue, tiap kotak 4. Kotak penuh: 3 (3 × 4 = 12). Sisa 14 − 12 = 2. Ditulis 14 : 4 = 3 sisa 2.', v: () => V().groups(3, 4)},
+      {t: 'Sisa selalu lebih kecil dari pembagi. Kalau sisa 4 dan pembaginya 4, masih bisa satu kotak lagi!', v: () => V().hintNote('14 : 4 = 3 sisa 2 (2 < 4)')}]},
+    bagiCerita: {title: 'Cerita 2 Langkah', icon: '📖', cards: [
+      {t: 'Baca pelan-pelan. Cari dulu jumlah semuanya (langkah 1), lalu bagi rata (langkah 2).', v: () => V().hintNote('1) 4 × 6 = 24   2) 24 : 3 = 8')},
+      {t: 'Gambar batang membantu: batang panjang = semua, dipotong sama besar = tiap bagian.', v: () => V().hintBar([{n: 8, label: '?', c: '#ffcd75'}, {n: 8, label: '?', c: '#ffcd75'}, {n: 8, label: '?', c: '#ffcd75'}], 'semua = 24', '24 : 3 = 8')}]},
     teka: {title: 'Teka-teki Bilangan', icon: '📜', cards: [
       {t: '"Aku lebih dari 5 dan kurang dari 7." Bilangan yang ada di antara 5 dan 7 adalah 6.', v: () => V().hintLine(6, 6)},
       {t: 'Pola loncat: lihat berapa yang ditambah setiap kali. 2, 4, 6, 8 → loncat 2.', v: () => V().hintSeq([2, 4, 6, 8], 10, 'Setiap kali +2')}]}
@@ -179,8 +190,14 @@ MQ.Learn = (() => {
         {t: 'Perkalian 1', k: ['kaliArti', 'kaliTabel', 'kaliCerita'], max: 50},
         {t: 'Perkalian 2', k: ['kaliTabel', 'kaliPola', 'kaliCerita'], max: 90},
         {t: 'Bangun Datar & Ruang', k: ['segi', 'kotak'], max: 20},
-        {t: 'Bilangan 10.000 & Pecahan', k: ['ribuan', 'pecahan'], max: 20}] // Kelas 2: 9 bab = 9 peta (GDD §15)
+        {t: 'Bilangan 10.000 & Pecahan', k: ['ribuan', 'pecahan'], max: 20}], // Kelas 2: 9 bab = 9 peta (GDD §15)
+    // Kelas 3 (GDD §17): 9 bab = 9 peta. Bab tanpa k = belum dibuat (Segera). Nama bab dicocokkan lagi dengan buku asli.
+    3: [{t: 'Bilangan sampai 10.000', k: ['ribuan'], max: 10000},
+        {t: 'Jumlah & Kurang Bersusun', k: ['bersusun', 'kurangSusun'], max: 100}, {t: 'Perkalian', k: ['kaliTabel', 'kaliPola'], max: 90}, {t: 'Pembagian', k: ['bagi', 'bagiCerita'], max: 81}, {t: 'Pembagian Bersisa', k: ['bagiSisa'], max: 81},
+        {t: 'Waktu & Panjang'}, {t: 'Berat & Diagram'}, {t: 'Pecahan'}, {t: 'Lingkaran & Segitiga'}]
   };
+  // Jenis soal Kelas 3 memakai pelajaran yang sudah ada (untuk pelajaran saat pingsan)
+  Object.assign(LESSONS, {susunBesar: LESSONS.bersusun, kurangBesar: LESSONS.kurangSusun, kaliAturan: LESSONS.kaliPola, kaliPuluhan: LESSONS.kaliTabel});
   let nav = {kelas: 0, bab: -1}; // posisi di daftar: kelas 0 = pilih kelas, bab -1 = pilih bab
   /** Batas angka latihan untuk jenis pelajaran (dari bab pertama yang memuatnya). */
   const maxOf = k => { for (const n in KELAS) for (const b of KELAS[n]) if (b.k && b.k.includes(k)) return b.max; return 20; };

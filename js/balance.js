@@ -104,7 +104,7 @@ MQ.Balance = {
   /* Teman selain Kiki: jumlah Makanan Teman (kumulatif) untuk tiap tahap Telur→Bayi→Kecil→Remaja→Agung (2/5/8/15 = 30). */
   pets: {food: [0, 2, 7, 15, 30]},
   /* Rentang level per kelas: [Normal, Pahlawan, Legenda] (GDD §15). Monster Pahlawan/Legenda = level Normal dipetakan ke rentangnya. */
-  kelasLv: {2: [[16, 30], [31, 45], [46, 55]]}, // Kelas 1 memakai heroMode.lv / legendMode.lv (Normal 1–15)
+  kelasLv: {2: [[16, 30], [31, 45], [46, 55]], 3: [[31, 45], [46, 60], [61, 70]]}, // Kelas 1 memakai heroMode.lv / legendMode.lv (Normal 1–15)
   /* Pengali tingkat per kelas (2026-12-02), menggantikan hpMul/dmgMul heroMode & legendMode untuk kelas itu.
      Kelas 2: soalnya hampir semua "soal pikir" (damage musuh dibagi waktu berpikir), jadi pengali Kelas 1 terlalu ringan.
      Kunci: kelas → tingkat (1 Pahlawan, 2 Legenda). Kelas tanpa entri memakai heroMode/legendMode apa adanya. */
@@ -128,7 +128,7 @@ MQ.Balance = {
      Jenis dengan pengali ≥ from = soal PIKIR: tanpa KILAT; jawaban benar = serangan TELITI! (damage × telitiMul),
      supaya anak dihargai karena teliti, bukan karena cepat. */
   think: {
-    time: {ratusan: 1.5, nilai: 1.5, lompat: 1.5, bersusun: 1.8, hitungCepat: 1.3, kurangSusun: 1.8, kurangCepat: 1.4, cm: 1.5, air: 1.5, jam: 1.6, durasi: 1.6, uang: 1.6, kaliArti: 1.4, kaliTabel: 1.2, kaliCerita: 2, kaliPola: 1.6, segi: 1.4, kotak: 1.4, ribuan: 1.6, pecahan: 1.5, tambah: 1, kurang: 1, kali: 1, banding: 1, hitung: 1.3, urutan: 1.3, bentuk: 1.3, isi: 1.5, panjang: 1.5, pasangan: 1.5,
+    time: {ratusan: 1.5, nilai: 1.5, lompat: 1.5, bersusun: 1.8, hitungCepat: 1.3, kurangSusun: 1.8, kurangCepat: 1.4, cm: 1.5, air: 1.5, jam: 1.6, durasi: 1.6, uang: 1.6, kaliArti: 1.4, kaliTabel: 1.2, kaliCerita: 2, kaliPola: 1.6, segi: 1.4, kotak: 1.4, ribuan: 1.6, pecahan: 1.5, susunBesar: 2, kurangBesar: 2, bagi: 1.4, bagiSisa: 1.8, bagiCerita: 2.5, kaliAturan: 1.3, kaliPuluhan: 1.8, berat: 1.6, tambah: 1, kurang: 1, kali: 1, banding: 1, hitung: 1.3, urutan: 1.3, bentuk: 1.3, isi: 1.5, panjang: 1.5, pasangan: 1.5,
            puluhan: 1.6, pola: 2, ukur: 2, cerita: 3, teka: 3,
            posisi: 1.3, berulang: 1.5, keluarga: 1.6, kelompok: 1.3, susun: 2, belasan: 1.5, dobel: 1.3, data: 2, turus: 1.6},
     from: 2,

@@ -535,6 +535,139 @@ MQ.Questions = (() => {
       () => V().hintNote(`${b} ${wadah} × ${n} ${isi} = ${b} × ${n} = ${tot}.`));
   };
 
+  /* ===== KELAS 3 — Jumlah & kurang bersusun 3–4 angka (Teluk Bersusun), 2026-12-08 ===== */
+  const digs = n => String(n).split('').reverse().map(Number); // satuan dulu
+  /** Pilihan angka tanpa titik ribuan (sama seperti tulisan bersusun di buku). */
+  const colQ = (kind, text, speak, ans, wrong, view) => {
+    const w = [...new Set(wrong.filter(v => v !== ans && v >= 0))];
+    for (let d = 10; w.length < 3; d *= 10) [ans + d, ans - d].forEach(v => { if (v >= 0 && !w.includes(v) && v !== ans && w.length < 3) w.push(v); });
+    return textQ(kind, text, speak, String(ans), shuffle(w).slice(0, 3).map(String), view);
+  };
+  const KOLOM = ['satuan', 'puluhan', 'ratusan', 'ribuan'];
+  /** Penjumlahan bersusun 3–4 angka, sering dengan menyimpan lebih dari sekali. Pengecoh: lupa menyimpan. */
+  GEN.susunBesar = () => {
+    let a, b;
+    do { const four = rand(0, 1); a = four ? rand(1000, 6999) : rand(120, 899); b = four ? rand(100, 2999) : rand(100, 899); } while (a + b > 9999);
+    const c = a + b, A = digs(a), B = digs(b), n = String(c).length;
+    let carry = 0, lupa = 0; const steps = [];
+    for (let i = 0; i < n; i++) { const s = (A[i] || 0) + (B[i] || 0) + carry; lupa += ((A[i] || 0) + (B[i] || 0)) % 10 * 10 ** i;
+      if (i < Math.max(A.length, B.length)) steps.push(`${KOLOM[i]}: ${(A[i] || 0)} + ${(B[i] || 0)}${carry ? ' + 1' : ''} = ${s}` + (s >= 10 ? ` → tulis ${s % 10}, simpan 1` : '')); carry = s >= 10 ? 1 : 0; }
+    return hint(colQ('susunBesar', `${a} + ${b} = ?`, `${a} ditambah ${b}. Hitung bersusun, mulai dari satuan.`, c, [lupa, c + 10, c - 10, c + 100], susunView(a, b, '+')),
+      () => V().hintNote(steps.join('. ') + `. Jadi ${c}.`));
+  };
+  /** Pengurangan bersusun 3–4 angka, sering dengan meminjam. Pengecoh: lupa meminjam (angka kecil dikurangi angka besar). */
+  GEN.kurangBesar = () => {
+    let a, b;
+    do { const four = rand(0, 1); a = four ? rand(2000, 9999) : rand(300, 999); b = four ? rand(500, a - 300) : rand(100, a - 50); } while (b < 100 || a - b < 10);
+    const c = a - b, A = digs(a), B = digs(b);
+    let pinjam = 0, lupa = 0; const steps = [];
+    for (let i = 0; i < A.length; i++) { const top = A[i] - pinjam, bot = B[i] || 0; lupa += Math.abs(A[i] - bot) * 10 ** i;
+      if (i < B.length || pinjam) steps.push(top < bot ? `${KOLOM[i]}: ${top} kurang dari ${bot}, pinjam → ${top + 10} − ${bot} = ${top + 10 - bot}` : `${KOLOM[i]}: ${top} − ${bot} = ${top - bot}`);
+      pinjam = top < bot ? 1 : 0; }
+    return hint(colQ('kurangBesar', `${a} − ${b} = ?`, `${a} dikurangi ${b}. Hitung bersusun, mulai dari satuan.`, c, [lupa, c + 10, c - 100, c + 100], susunView(a, b, '−')),
+      () => V().hintNote(steps.join('. ') + `. Jadi ${c}.`));
+  };
+
+  /* ===== KELAS 3 — Pembagian (Pasar Apung) & pembagian bersisa (Gua Sisa), 2026-12-08 =====
+     Tanda bagi ":" seperti di buku sekolah Indonesia. Petunjuk: pembagian = kebalikan perkalian (loncat a-a). */
+  const BENDA = [['kue', 'kotak'], ['apel', 'keranjang'], ['ikan', 'ember'], ['kerang', 'kantong'], ['kelereng', 'gelas'], ['permen', 'toples']];
+  const ANAK = ['anak', 'teman', 'piring'];
+  /** Pembagian: fakta, kebalikan perkalian, bagi rata, dan mengelompokkan. s.tabel = pembagi (bawaan 2–9). */
+  GEN.bagi = s => {
+    const a = pick(s.tabel || [2, 3, 4, 5, 6, 7, 8, 9]), b = rand(2, 9), c = a * b, t = rand(0, 3);
+    const step = () => V().hintSeq(loncat(a, b - 1), c, `Loncat ${a}-${a} sampai ${c}: ada ${b} loncatan. Jadi ${c} : ${a} = ${b}`);
+    const wrong = [b + 1, b - 1, a, c - a].filter(v => v !== b && v > 0);
+    const [X, W] = pick(BENDA);
+    if (t === 0) return hint(numQ('bagi', `${c} : ${a} = ?`, `${c} dibagi ${a} sama dengan berapa?`, b, wrong, 1), step);
+    if (t === 1) return hint(numQ('bagi', `${a} × ${b} = ${c}, maka ${c} : ${a} = ?`, `${a} kali ${b} sama dengan ${c}. Jadi ${c} dibagi ${a} sama dengan berapa?`, b, wrong, 1),
+      () => V().hintNote(`Pembagian = kebalikan perkalian. ${a} × ${b} = ${c}, jadi ${c} : ${a} = ${b}.`));
+    if (t === 2) { const who = pick(ANAK);
+      return hint(numQ('bagi', `${c} ${X} dibagi rata ke ${a} ${who}. Tiap ${who} dapat?`, `${c} ${X} dibagi rata ke ${a} ${who}. Tiap ${who} dapat berapa ${X}?`, b, wrong, 1),
+        () => V().hintNote(`Bagi rata: ${c} : ${a}. Cari: ${a} × berapa = ${c}? ${a} × ${b} = ${c}.`)); }
+    return hint(numQ('bagi', `${c} ${X}, tiap ${W} ${a}. Berapa ${W}?`, `Ada ${c} ${X}. Tiap ${W} diisi ${a} ${X}. Perlu berapa ${W}?`, b, wrong, 1), step);
+  };
+  /** Pembagian bersisa: hasil bagi, sisa, atau soal cerita (kotak penuh / sisa). Sisa selalu lebih kecil dari pembagi. */
+  GEN.bagiSisa = s => {
+    const a = pick(s.tabel || [3, 4, 5, 6, 7, 8, 9]), b = rand(2, 9), r = rand(1, a - 1), c = a * b + r, t = rand(0, 3);
+    const help = () => V().hintSeq(loncat(a, b - 1), a * b, `Loncat ${a}-${a} sampai ${a * b} (${b} kali). ${c} − ${a * b} = ${r} sisa`);
+    const [X, W] = pick(BENDA);
+    if (t === 0) return hint(numQ('bagiSisa', `${c} : ${a} = ${b} sisa ?`, `${c} dibagi ${a} sama dengan ${b}, sisa berapa?`, r, [r + 1, a - r, r + a, b].filter(v => v !== r && v >= 0), 0), help);
+    if (t === 1) return hint(numQ('bagiSisa', `${c} : ${a} = ? sisa ${r}`, `${c} dibagi ${a} sama dengan berapa, sisa ${r}?`, b, [b + 1, b - 1, r, a].filter(v => v !== b && v > 0), 1), help);
+    if (t === 2) return hint(numQ('bagiSisa', `${c} ${X}, tiap ${W} ${a}. Berapa ${W} penuh?`, `Ada ${c} ${X}. Tiap ${W} diisi ${a}. Ada berapa ${W} yang penuh?`, b, [b + 1, b - 1, r].filter(v => v !== b && v > 0), 1), help);
+    return hint(numQ('bagiSisa', `${c} ${X}, tiap ${W} ${a}. Sisa berapa ${X}?`, `Ada ${c} ${X}. Tiap ${W} diisi ${a}. Berapa ${X} yang tersisa?`, r, [r + 1, a - r, b].filter(v => v !== r && v >= 0), 0), help);
+  };
+  /** Soal cerita 2 langkah (fitur Kelas 3, bar model): kali lalu bagi, atau kurang lalu bagi. Hasil selalu bulat. */
+  GEN.bagiCerita = s => {
+    const P = (n, l, c) => ({n, label: l, c}), Y = '#ffcd75', C = '#73eff7', [X, W] = pick(BENDA), who = pick(ANAK);
+    const k = rand(2, 5), b = rand(2, 9), tot = k * b; // dibagi rata ke k, tiap bagian b
+    if (rand(0, 1)) { // langkah 1: g wadah × n isi = tot; langkah 2: tot : k
+      const ns = [2, 3, 4, 5, 6, 8, 9, 10].filter(n => tot % n === 0 && n !== tot && tot / n >= 2), n = ns.length ? pick(ns) : tot / 2, g = tot / n;
+      return hint(numQ('bagiCerita', `${g} ${W}, tiap ${W} ${n} ${X}. Dibagi rata ke ${k} ${who}. Tiap ${who}?`,
+        `Ada ${g} ${W}, tiap ${W} berisi ${n} ${X}. Semua dibagi rata ke ${k} ${who}. Tiap ${who} dapat berapa ${X}?`, b, [tot, b + 1, b - 1, g].filter(v => v !== b && v > 0), 1),
+        () => V().hintBar(Array.from({length: k}, () => P(b, '?', Y)), `semua = ${g} × ${n} = ${tot}`, `1) ${g} × ${n} = ${tot}   2) ${tot} : ${k} = ${b}`));
+    }
+    const m = rand(2, 9), all = tot + m; // langkah 1: all − m = tot; langkah 2: tot : k
+    return hint(numQ('bagiCerita', `Ada ${all} ${X}, ${m} dimakan. Sisanya dibagi rata ke ${k} ${who}. Tiap ${who}?`,
+      `Ada ${all} ${X}. ${m} ${X} dimakan. Sisanya dibagi rata ke ${k} ${who}. Tiap ${who} dapat berapa ${X}?`, b, [tot, b + 1, Math.floor(all / k)].filter(v => v !== b && v > 0), 1),
+      () => V().hintBar([...Array.from({length: k}, () => P(b, '?', Y)), P(m, m, C)], `semua = ${all}`, `1) ${all} − ${m} = ${tot}   2) ${tot} : ${k} = ${b}`));
+  };
+
+  /* ===== KELAS 3 — Perkalian lanjutan (Hutan Kelapa) & berat (Bukit Timbang), 2026-12-08 ===== */
+  /** Pilihan angka dengan pengecoh khusus (bukan ±1): ans & wrong = bilangan, ditampilkan dengan pemisah ribuan. */
+  const bigQ = (kind, text, speak, ans, wrong, view) => {
+    const w = [...new Set(wrong.filter(v => v !== ans && v >= 0))];
+    for (let d = 10; w.length < 3; d += 10) [ans + d, ans - d].forEach(v => { if (v >= 0 && v !== ans && !w.includes(v) && w.length < 3) w.push(v); });
+    return textQ(kind, text, speak, ribu(ans), shuffle(w).slice(0, 3).map(ribu), view);
+  };
+  /** Aturan perkalian: kali 0 & 1, kali 10 & 100, puluhan × satuan, tiga bilangan (boleh dikelompokkan). */
+  GEN.kaliAturan = () => {
+    const t = rand(0, 4);
+    if (t === 0) { const a = rand(2, 99), z = rand(0, 1), c = z ? 0 : a;
+      return hint(bigQ('kaliAturan', z ? `${a} × 0 = ?` : `1 × ${a} = ?`, z ? `${a} kali nol sama dengan berapa?` : `1 kali ${a} sama dengan berapa?`, c, z ? [a, 1, a * 10] : [a + 1, a * 10, 1]),
+        () => V().hintNote(z ? 'Dikali 0 hasilnya selalu 0 (tidak ada yang diambil).' : `Dikali 1 hasilnya tetap: ${a}.`)); }
+    if (t === 1) { const a = rand(2, 9) * (rand(0, 2) ? 1 : 10), m = a < 10 ? pick([10, 100]) : 10, c = a * m;
+      return hint(bigQ('kaliAturan', `${a} × ${m} = ?`, `${a} kali ${m} sama dengan berapa?`, c, [a * m * 10, a * m / 10, a + m]),
+        () => V().hintNote(`Dikali ${m}: tambahkan ${m === 10 ? 'satu' : 'dua'} angka 0 di belakang. ${a} → ${ribu(c)}.`)); }
+    if (t === 2) { const p = rand(2, 9), b = rand(2, 9), c = p * 10 * b;
+      return hint(bigQ('kaliAturan', `${p * 10} × ${b} = ?`, `${p * 10} kali ${b} sama dengan berapa?`, c, [p * b, c + 10 * b, c - 10, p * 10 + b]),
+        () => V().hintNote(`${p * 10} = ${p} puluhan. ${p} × ${b} = ${p * b}, jadi ${p * b} puluhan = ${c}.`)); }
+    if (t === 3) { const a = rand(2, 5), b = rand(2, 5), d = pick([2, 5, 10]), c = a * b * d;
+      return hint(bigQ('kaliAturan', `${a} × ${b} × ${d} = ?`, `${a} kali ${b} kali ${d} sama dengan berapa?`, c, [a * b + d, a + b * d, c + d, c - a]),
+        () => V().hintNote(`Kalikan dua dulu: ${a} × ${b} = ${a * b}, lalu ${a * b} × ${d} = ${c}.`)); }
+    const a = rand(3, 9), b = rand(3, 9), c = a * b;
+    return hint(bigQ('kaliAturan', `${a} × ${b} = ${c}, maka ${a} × ${b + 1} = ?`, `${a} kali ${b} sama dengan ${c}. Jadi ${a} kali ${b + 1} sama dengan berapa?`, c + a, [c + 1, c + b, c + a + 10]),
+      () => V().hintNote(`Pengali bertambah 1, hasilnya bertambah ${a}: ${c} + ${a} = ${c + a}.`));
+  };
+  /** Puluhan × satuan bersusun (23 × 4): pecah jadi puluhan & satuan. Pengecoh: lupa menyimpan, lupa mengalikan satuan. */
+  GEN.kaliPuluhan = () => {
+    const p = rand(1, 9), s = rand(1, 9), n = p * 10 + s, b = rand(2, 9), c = n * b, tens = p * 10 * b, ones = s * b;
+    const wrong = [tens + s, Number(`${p * b}${ones}`), c + 10, c - 10, (p * b) * 10 + ones % 10];
+    const help = () => V().hintNote(`${n} = ${p * 10} + ${s}. ${p * 10} × ${b} = ${tens}, ${s} × ${b} = ${ones}. ${tens} + ${ones} = ${c}.`);
+    if (rand(0, 2)) return hint(bigQ('kaliPuluhan', `${n} × ${b} = ?`, `${n} kali ${b} sama dengan berapa?`, c, wrong), help);
+    const [X, W] = pick(BENDA);
+    return hint(bigQ('kaliPuluhan', `${b} ${W}, tiap ${W} ${n} ${X}. Semua?`, `Ada ${b} ${W}. Tiap ${W} berisi ${n} ${X}. Semuanya ada berapa ${X}?`, c, wrong), help);
+  };
+  /** Berat (g & kg): membaca timbangan, kg ↔ g (1 kg = 1.000 g), menjumlah berat. */
+  const kgTxt = g => (g >= 1000 ? `${Math.floor(g / 1000)} kg` + (g % 1000 ? ` ${g % 1000} g` : '') : `${g} g`);
+  GEN.berat = () => {
+    const t = rand(0, 4);
+    if (t === 0) { const v = rand(1, 19) * 50; // timbangan 1 kg, garis kecil tiap 50 g
+      return hint(textQ('berat', 'Berapa beratnya?', 'Lihat jarum timbangan. Berapa gram beratnya?', `${v} g`, [v + 50, v - 50, v + 100, Math.max(50, v - 100), v * 10].filter(x => x > 0 && x !== v).map(x => `${ribu(x)} g`), V().scale(1000, 100, 50, v, 'g')),
+        () => V().hintNote('Timbangan 1 kg: tiap garis panjang 100 g, garis pendek 50 g.')); }
+    if (t === 1) { const v = rand(3, 39) * 100; // timbangan 4 kg, garis tiap 100 g
+      return hint(textQ('berat', 'Berapa beratnya?', 'Lihat jarum timbangan. Berapa beratnya?', kgTxt(v), [v + 100, v - 100, v + 1000, v - 1000, v + 200, v - 200, v - 300].filter(x => x > 0 && x <= 4000 && x !== v).map(kgTxt), V().scale(4000, 1000, 100, v, 'kg')),
+        () => V().hintNote('Timbangan 4 kg: angka = kg, tiap garis kecil 100 g.')); }
+    if (t === 2) { const kg = rand(1, 9), g = rand(1, 9) * 100 + pick([0, 0, 50]), c = kg * 1000 + g;
+      return hint(bigQ('berat', `${kg} kg ${g} g = ? g`, `${kg} kilogram ${g} gram sama dengan berapa gram?`, c, [kg * 100 + g, kg + g, kg * 1000 + g * 10, c + 1000]),
+        () => V().hintNote(`1 kg = 1.000 g. ${kg} kg = ${ribu(kg * 1000)} g, ditambah ${g} g = ${ribu(c)} g.`)); }
+    if (t === 3) { const kg = rand(1, 9), g = rand(1, 9) * 100, n = kg * 1000 + g;
+      return hint(textQ('berat', `${ribu(n)} g = ?`, `${n} gram sama dengan berapa kilogram berapa gram?`, kgTxt(n), [kgTxt(kg * 100 + g), `${kg} kg ${g / 100} g`, kgTxt(n + 1000), kgTxt(n - 100), `${g / 100} kg ${kg} g`]),
+        () => V().hintNote(`1.000 g = 1 kg. ${ribu(n)} g = ${kg} kg dan sisa ${g} g.`)); }
+    const a = rand(2, 9) * 100, b = rand(2, 9) * 100 + pick([0, 50]), c = a + b, [X, Y] = pick([['tas', 'buku'], ['semangka', 'jeruk'], ['kucing', 'keranjang'], ['beras', 'gula']]);
+    return hint(bigQ('berat', `${X} ${a} g + ${Y} ${b} g = ? g`, `Berat ${X} ${a} gram dan ${Y} ${b} gram. Jumlahnya berapa gram?`, c, [c + 100, c - 100, a * b > 0 ? c + 1000 : c + 50, Math.abs(a - b)]),
+      () => V().hintNote(`${a} + ${b} = ${ribu(c)} g` + (c >= 1000 ? ` = ${kgTxt(c)}` : '.')));
+  };
+
   /** Pola perkalian: tambah satu kelompok, urutan ditukar, atau mencari bilangan yang hilang. */
   GEN.kaliPola = s => {
     const a = pick(s.tabel || [6, 7, 8, 9]), b = rand(2, 8), c = a * b, t = rand(0, 2);
@@ -623,7 +756,7 @@ MQ.Questions = (() => {
                  pasangan: 'Pasangan bilangan', cerita: 'Soal cerita', teka: 'Teka-teki',
                  posisi: 'Bilangan urutan', berulang: 'Tambah berulang', keluarga: 'Hubungan + dan −', kelompok: 'Mengelompokkan bentuk',
                  susun: 'Menyusun bangun', belasan: 'Bilangan 11–20', dobel: 'Dobel', data: 'Diagram gambar', turus: 'Tabel turus',
-                 ratusan: 'Ratusan', nilai: 'Nilai tempat', lompat: 'Loncat 10 & 100', bersusun: 'Tambah bersusun', hitungCepat: 'Berhitung cepat', kurangSusun: 'Kurang bersusun', kurangCepat: 'Mengurang cepat', cm: 'Panjang (cm & m)', air: 'Banyaknya air (L & dL)', jam: 'Membaca jam', durasi: 'Lama waktu', uang: 'Uang', kaliArti: 'Arti perkalian', kaliTabel: 'Perkalian', kaliCerita: 'Cerita perkalian', kaliPola: 'Pola perkalian', segi: 'Segitiga & segiempat', kotak: 'Kubus & balok', ribuan: 'Bilangan sampai 10.000', pecahan: 'Pecahan'};
+                 ratusan: 'Ratusan', nilai: 'Nilai tempat', lompat: 'Loncat 10 & 100', bersusun: 'Tambah bersusun', hitungCepat: 'Berhitung cepat', kurangSusun: 'Kurang bersusun', kurangCepat: 'Mengurang cepat', cm: 'Panjang (cm & m)', air: 'Banyaknya air (L & dL)', jam: 'Membaca jam', durasi: 'Lama waktu', uang: 'Uang', kaliArti: 'Arti perkalian', kaliTabel: 'Perkalian', kaliCerita: 'Cerita perkalian', kaliPola: 'Pola perkalian', segi: 'Segitiga & segiempat', kotak: 'Kubus & balok', ribuan: 'Bilangan sampai 10.000', pecahan: 'Pecahan', bagi: 'Pembagian', bagiSisa: 'Pembagian bersisa', bagiCerita: 'Cerita 2 langkah', susunBesar: 'Tambah bersusun besar', kurangBesar: 'Kurang bersusun besar', kaliAturan: 'Aturan perkalian', kaliPuluhan: 'Puluhan × satuan', berat: 'Berat (g & kg)'};
 
   return {make, GEN, NAMES, maxFor, specForLevel, nearChoices};
 })();

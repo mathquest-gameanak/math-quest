@@ -263,6 +263,22 @@ MQ.Vis = (() => {
       `<line x1="30" y1="30" x2="${hx}" y2="${hy}" stroke="#e43b44" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="30" r="2.5" fill="#1a1c2c"/></g>`, 'clock');
   }
 
+  /** Timbangan jarum (Kelas 3), seperti timbangan dapur: 0 di atas, jarum berputar searah jam, satu putaran = max.
+      major = jarak garis panjang, minor = garis pendek, v = berat (g). unit 'kg' → angka dalam kg tiap 1 kg; 'g' → angka tiap 200 g. */
+  function scale(max, major, minor, v, unit) {
+    const P = (val, r) => { const a = val / max * 2 * Math.PI; return [30 + r * Math.sin(a), 31 - r * Math.cos(a)].map(x => x.toFixed(1)); };
+    const every = unit === 'kg' ? 1000 : 200;
+    let ticks = '';
+    for (let x = 0; x < max; x += minor) { const big = x % major === 0, [x1, y1] = P(x, 25), [x2, y2] = P(x, big ? 20 : 22.5);
+      ticks += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#1a1c2c" stroke-width="${big ? 1.6 : 0.8}"/>`;
+      if (x % every === 0) { const [tx, ty] = P(x, 14.5); ticks += `<text x="${tx}" y="${(+ty + 2.5).toFixed(1)}" text-anchor="middle" font-size="${unit === 'kg' ? 8 : 6.5}" font-weight="900" fill="#1a1c2c">${unit === 'kg' ? x / 1000 : x}</text>`; } }
+    const [nx, ny] = P(v, 23);
+    return svg('0 0 60 66', `<g shape-rendering="auto"><rect x="14" y="56" width="32" height="9" rx="2" fill="#566c86" stroke="#1a1c2c" stroke-width="2"/>` +
+      `<text x="30" y="63" text-anchor="middle" font-size="6" font-weight="900" fill="#f4f4f4">${unit === 'kg' ? 'kg' : 'gram'}</text>` +
+      `<circle cx="30" cy="31" r="28" fill="#f4f4f4" stroke="#e43b44" stroke-width="3"/>${ticks}` +
+      `<line x1="30" y1="31" x2="${nx}" y2="${ny}" stroke="#e43b44" stroke-width="1.6" stroke-linecap="round"/><circle cx="30" cy="31" r="2.5" fill="#1a1c2c"/></g>`, 'clock');
+  }
+
   /** Pecahan (Kelas 2): persegi panjang dibagi n bagian sama, k bagian diwarnai. */
   function frac(n, k) {
     const w = 60 / n;
@@ -271,7 +287,7 @@ MQ.Vis = (() => {
     return svg('0 0 64 28', inner, 'frac');
   }
 
-  return {clock, frac, queue, groups, frameMix, tens20, hintMake10, shapeC, shapeRow, split, pieces, FRUITS, fruit, picto, tally, tallyTable,
+  return {clock, scale, frac, queue, groups, frameMix, tens20, hintMake10, shapeC, shapeRow, split, pieces, FRUITS, fruit, picto, tally, tallyTable,
           count, SHAPES, shape, COLORS, token, patternRow, pencils, ruler, lidi, story, bar, bond, tenFrame,
           hintAdd, hintSub, hintCompare, hintCount, hintTens, hintLine, hintRuler, hintBond, hintTen, hintBar, hintBar2, hintSeq, hintNote, hintEqual};
 })();

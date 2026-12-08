@@ -256,6 +256,121 @@ window.MQ = window.MQ || {};
     return P.outline();
   }
 
+  /* ===== Kelas 3: makhluk laut (2026-12-08) ===== */
+  /** Ubur-ubur: kubah bening + tentakel bergelombang. */
+  function jelly(o) {
+    const big = o.boss, s = big ? 1.4 : 1, P = grid(big ? 36 : 26, big ? 40 : 28), cx = P.w / 2, cy = Math.round(big ? 15 : 10);
+    for (let i = -2; i <= 2; i++) { const x0 = cx + i * 3.4 * s;
+      for (let y = cy + 3; y < P.h - 1; y++) P.rect(x0 + Math.round(Math.sin(y / 2.2 + i) * 1.2), y, i % 2 ? 1 : 2, 1, i % 2 ? o.l : o.d); }
+    P.ell(cx, cy, 9.5 * s, 8 * s, o.b, (x, y) => y <= cy + 2);
+    P.rect(Math.round(cx - 9 * s), cy + 2, Math.round(18 * s), 2, o.d);
+    P.ell(cx - 4 * s, cy - 4 * s, 2 * s, 1.5 * s, W); P.px(cx + 4 * s, cy - 5 * s, W);
+    eyes(P, cx, cy - 2, big ? 3 : 2, {angry: o.angry});
+    mouth(P, cx, cy + (big ? 2 : 1), o.angry ? 'grin' : 'smile');
+    if (o.blush) P.px(cx - 6 * s, cy, o.blush).px(cx + 5 * s, cy, o.blush);
+    if (o.crown) crown(P, cx, Math.round(cy - 7 * s), big ? 14 : 10, o.gem);
+    return P.outline();
+  }
+  /** Ikan buntal: badan bulat, sirip & ekor, duri bila menggembung. */
+  function puffer(o) {
+    const big = o.boss, s = big ? 1.4 : 1, P = grid(big ? 40 : 28, big ? 36 : 25), r = 9 * s, cx = Math.round(P.w / 2 - 2 * s), cy = Math.round(P.h - r - 3);
+    if (o.spikes) for (let a = 0; a < 16; a++) { const t = a / 16 * Math.PI * 2; for (let k = 0; k < (big ? 3 : 2); k++) P.px(cx + Math.cos(t) * (r + 1 + k), cy + Math.sin(t) * (r + 1 + k), o.d); }
+    P.rect(cx + r - 1, cy - 3 * s, 3 * s, 6 * s, o.d); P.rect(cx + r + 2 * s - 1, cy - 4 * s, 2 * s, 8 * s, o.d); // ekor
+    P.ell(cx, cy, r, r * 0.92, o.b);
+    P.ell(cx, cy + 3 * s, 7 * s, 4.5 * s, o.l, (x, y) => y > cy + 1);
+    P.ell(cx + 2 * s, cy + 1 * s, 2.5 * s, 1.5 * s, o.d); // sirip
+    P.ell(cx - 4 * s, cy - 5 * s, 2 * s, 1.3 * s, W);
+    if (o.dots) [[-5, -1], [3, -5], [5, -1], [-1, -6]].forEach(([dx, dy]) => P.px(cx + dx * s, cy + dy * s, o.d));
+    eyes(P, cx - 2 * s, cy - 2 * s, big ? 3 : 2, {angry: o.angry, eh: big ? 4 : 3});
+    mouth(P, cx - 2 * s, cy + 3 * s, o.angry ? 'fang' : 'o');
+    if (o.crown) crown(P, cx - 2 * s, Math.round(cy - r + 1), big ? 14 : 10, o.gem);
+    return P.outline();
+  }
+  /** Gurita: kepala bulat + 4 kaki melengkung berbintik. */
+  function octo(o) {
+    const big = o.boss, s = big ? 1.4 : 1, P = grid(big ? 38 : 27, big ? 38 : 27), cx = P.w / 2, cy = Math.round(9 * s);
+    for (let i = 0; i < 4; i++) { const x0 = cx - 7 * s + i * 4.6 * s, dir = i < 2 ? -1 : 1;
+      for (let y = Math.round(cy + 5 * s); y < P.h - 1; y++) { const k = (y - cy - 5 * s) / (P.h - cy - 5 * s), x = x0 + dir * k * k * 3 * s + Math.sin(y / 2 + i) * 0.8;
+        P.rect(x, y, Math.max(1, Math.round((2.5 - k) * s)), 1, o.b); if (y % 3 === 0) P.px(x + (dir < 0 ? 0 : 1), y, o.l); } }
+    P.ell(cx, cy, 8.5 * s, 8 * s, o.b);
+    P.recolor(o.b, o.d, (x, y) => y > cy + 3 * s && y < cy + 8 * s);
+    if (o.rock) [[-4, -5], [3, -6], [5, -2], [-6, -1]].forEach(([dx, dy]) => P.rect(cx + dx * s, cy + dy * s, 2, 2, o.d));
+    P.ell(cx - 4 * s, cy - 4 * s, 2 * s, 1.5 * s, W);
+    eyes(P, cx, cy, big ? 3 : 2, {angry: o.angry, eh: big ? 4 : 3});
+    mouth(P, cx, cy + (big ? 5 : 4), o.angry ? 'grin' : 'o');
+    if (o.ink) [[-9, 3], [9, 5], [-10, 7]].forEach(([dx, dy]) => P.rect(cx + dx * s, cy + dy * s, 2, 2, '#29366f'));
+    if (o.crown) crown(P, cx, Math.round(cy - 7 * s), big ? 14 : 10, o.gem);
+    return P.outline();
+  }
+  /** Burung camar: badan putih/abu, sayap terangkat, paruh & kaki oranye. */
+  function gull(o) {
+    const big = o.boss, s = big ? 1.4 : 1, P = grid(big ? 40 : 28, big ? 36 : 25), cx = Math.round(P.w / 2 - 2 * s), cy = Math.round(P.h - 9 * s);
+    P.rect(cx - 2 * s, P.h - 3, 1, 3, '#ef7d57').rect(cx + 2 * s, P.h - 3, 1, 3, '#ef7d57');
+    P.ell(cx - 7 * s, cy - 1 * s, 4 * s, 2 * s, o.d); // ekor
+    P.ell(cx, cy, 7 * s, 5 * s, o.b);
+    P.ell(cx + 5 * s, cy - 5 * s, 4.2 * s, 4 * s, o.b);
+    P.rect(cx + 9 * s, cy - 5 * s, 3 * s, 2 * s, '#ffcd75').px(cx + 9 * s, cy - 3 * s, '#ef7d57');
+    P.ell(cx - 2 * s, cy - 6 * s, 6 * s, 2.5 * s, o.d); P.ell(cx - 5 * s, cy - 9 * s, 3 * s, 2 * s, o.d); // sayap terangkat
+    P.rect(cx - 7 * s, cy - 11 * s, 3 * s, 1, o.l);
+    const ex = Math.round(cx + 6 * s), ey = Math.round(cy - 6 * s);
+    P.rect(ex, ey, 2, big ? 3 : 2, K).px(ex, ey, W);
+    if (o.angry) P.px(ex - 1, ey - 2, K).px(ex, ey - 2, K).px(ex + 1, ey - 1, K);
+    if (o.bolt) P.rect(cx - 1, cy + 1, 2, 2, '#ffcd75').rect(cx - 2, cy + 3, 2, 1, '#ffcd75');
+    if (o.crown) crown(P, cx + 5 * s, Math.round(cy - 9 * s), big ? 12 : 9, o.gem);
+    P.g.forEach(row => row.reverse()); // menghadap kiri (ke pahlawan)
+    return P.outline();
+  }
+  /** Kelomang: rumah kerang spiral + kepala, mata bertangkai & capit kecil. */
+  function hermit(o) {
+    const big = o.boss, s = big ? 1.4 : 1, P = grid(big ? 40 : 28, big ? 36 : 25), cx = Math.round(P.w / 2 + 3 * s), cy = Math.round(P.h - 10 * s);
+    [-8, -5, -2].forEach(dx => P.rect(cx + dx * s, P.h - 3, 1, 3, o.d)); // kaki
+    P.ell(cx, cy, 9 * s, 8 * s, o.shell);
+    for (let a = 0; a < 14; a++) { const t = a * 0.55, r = 7 * s - a * 0.45 * s; P.px(cx + Math.cos(t) * r, cy + Math.sin(t) * r * 0.9, o.shSh); }
+    P.ell(cx - 3 * s, cy - 5 * s, 2 * s, 1.3 * s, W);
+    if (o.gold) [[3, -5], [5, 2], [-2, 5]].forEach(([dx, dy]) => P.px(cx + dx * s, cy + dy * s, '#fff3b0'));
+    const hx = Math.round(cx - 10 * s), hy = Math.round(cy + 2 * s); // kepala keluar dari rumah (kiri)
+    P.ell(hx, hy, 5 * s, 4.5 * s, o.b);
+    P.rect(hx - 3 * s, hy - 7 * s, 1, 4 * s, o.d).rect(hx + 2 * s, hy - 7 * s, 1, 4 * s, o.d); // tangkai mata
+    [[hx - 4 * s, hy - 9 * s], [hx + 1 * s, hy - 9 * s]].forEach(([x, y]) => { P.rect(x, y, 3, 3, W).rect(x + 1, y + 1, 2, 2, K); });
+    if (o.angry) P.rect(hx - 4 * s, hy - 10 * s, 3, 1, K).rect(hx + 1 * s, hy - 10 * s, 3, 1, K);
+    P.ell(hx - 4 * s, hy + 4 * s, 2.5 * s, 2 * s, o.b).px(hx - 6 * s, hy + 3 * s, o.d); // capit
+    mouth(P, hx, hy, o.angry ? 'grin' : 'smile');
+    if (o.crown) crown(P, cx + 1, Math.round(cy - 7 * s), big ? 14 : 10, o.gem);
+    return P.outline();
+  }
+  /** Bintang laut: lima lengan, bintik-bintik. */
+  function star(o) {
+    const big = o.boss, s = big ? 1.4 : 1, P = grid(big ? 38 : 27, big ? 38 : 26), R = 12.5 * s, cx = P.w / 2, cy = Math.round(R + (big ? 2 : 2.5));
+    for (let y = 0; y < P.h; y++) for (let x = 0; x < P.w; x++) {
+      const dx = x + 0.5 - cx, dy = y + 0.5 - cy, d = Math.hypot(dx, dy), t = Math.atan2(dx, -dy);
+      const k = Math.abs(Math.cos(2.5 * t)), r = R * (0.42 + 0.58 * Math.pow(k, 2.2));
+      if (d <= r) P.px(x, y, d > r - 1.6 && d > R * 0.5 ? o.d : o.b);
+    }
+    [[0, -8], [7, -3], [5, 6], [-5, 6], [-7, -3]].forEach(([dx, dy]) => P.px(cx + dx * s, cy + dy * s, o.l));
+    P.ell(cx - 3 * s, cy - 4 * s, 1.5 * s, 1, W);
+    eyes(P, cx, cy - 2, big ? 3 : 2, {angry: o.angry});
+    mouth(P, cx, cy + 2, o.angry ? 'grin' : 'smile');
+    if (o.clock) P.rect(cx - 1, cy + 5 * s, 2, 2, '#3b5dc9');
+    if (o.crown) crown(P, cx, Math.round(cy - 9 * s), big ? 12 : 9, o.gem);
+    return P.outline();
+  }
+
+  /** Penyu (Pipo, tokoh Kelas 3): tempurung hijau bersisik, kepala bertopi nakhoda menghadap kiri (ke pahlawan), sirip. */
+  function turtle(o) {
+    const P = grid(30, 26), cx = 17, cy = 15;
+    P.ell(cx + 8, cy + 7, 3, 2, o.skin).ell(cx - 7, cy + 7, 3, 2, o.skin); // sirip bawah
+    P.ell(cx, cy, 10, 7.5, o.shell, (x, y) => y <= cy + 4);
+    P.rect(cx - 10, cy + 3, 21, 2, o.rim);
+    [[-5, -3], [0, -5], [5, -3], [-3, 1], [3, 1]].forEach(([dx, dy]) => P.rect(cx + dx - 1, cy + dy - 1, 3, 2, o.shSh));
+    P.ell(cx + 4, cy - 5, 2, 1, '#a7f070');
+    const hx = cx - 12, hy = cy - 3;
+    P.ell(hx, hy + 1, 4.5, 4, o.skin); P.rect(hx + 3, hy + 2, 3, 3, o.skin); // kepala & leher
+    P.rect(hx - 4, hy - 5, 9, 2, '#29366f').rect(hx - 3, hy - 7, 7, 2, W).rect(hx - 1, hy - 7, 2, 1, '#ffcd75'); // topi nakhoda
+    P.rect(hx - 2, hy, 2, 2, K).px(hx - 2, hy, W); P.px(hx - 2, hy + 3, K).px(hx - 3, hy + 3, K);
+    P.px(hx + 1, hy + 2, '#f4a3c8');
+    return P.outline();
+  }
+
   /* ===== Resep tiap monster ===== */
   const GREEN = {b: '#38b764', d: '#257179', l: '#a7f070'};
   const ART = {
@@ -304,6 +419,28 @@ window.MQ = window.MQ || {};
     rajaPetir:     () => cloud({boss: true, b: '#333c57', d: '#1a1c2c', l: '#566c86', bolt: true, angry: true, crown: true}),
     awanSalju:     () => cloud({b: W, d: '#c7d3de', l: W, snow: true}),
     robo:          () => robot({b: '#73eff7', d: '#41a6f6', l: W, ant: '#ffcd75', eye: '#38b764'}), // tokoh cerita Kelas 2 (bukan monster)
+
+    // ===== Kelas 3: Kepulauan Timbang (laut) =====
+    uburBiru:      () => jelly({b: '#73eff7', d: '#41a6f6', l: '#c7f0ff', blush: '#f4a3c8'}),
+    uburUngu:      () => jelly({b: '#f4a3c8', d: '#b06fd0', l: '#fff3b0', blush: '#ef7d57'}),
+    ratuUbur:      () => jelly({boss: true, b: '#b06fd0', d: '#5d275d', l: '#f4a3c8', angry: true, crown: true, gem: '#73eff7'}),
+    buntalKuning:  () => puffer({b: '#ffcd75', d: '#ef7d57', l: '#fff3b0', dots: true}),
+    buntalDuri:    () => puffer({b: '#94b0c2', d: '#566c86', l: W, spikes: true, angry: true}),
+    rajaBuntal:    () => puffer({boss: true, b: '#ef7d57', d: '#b13e53', l: '#ffcd75', spikes: true, angry: true, crown: true}),
+    guritaTinta:   () => octo({b: '#b13e53', d: '#5d275d', l: '#f4a3c8', ink: true}),
+    guritaBatu:    () => octo({b: '#94b0c2', d: '#566c86', l: W, rock: true, angry: true}),
+    rajaGurita:    () => octo({boss: true, b: '#3b5dc9', d: '#29366f', l: '#73eff7', angry: true, crown: true, ink: true}),
+    camarUsil:     () => gull({b: W, d: '#94b0c2', l: '#c7d3de'}),
+    camarBadai:    () => gull({b: '#94b0c2', d: '#333c57', l: '#566c86', bolt: true, angry: true}),
+    rajaCamar:     () => gull({boss: true, b: W, d: '#566c86', l: '#c7d3de', angry: true, crown: true, gem: '#41a6f6'}),
+    kelomangMerah: () => hermit({b: '#ef7d57', d: '#b13e53', shell: '#ffe4c4', shSh: '#d4a373'}),
+    kelomangEmas:  () => hermit({b: '#ef7d57', d: '#b13e53', shell: '#ffcd75', shSh: '#ab5236', gold: true}),
+    rajaKelomang:  () => hermit({boss: true, b: '#e43b44', d: '#5d275d', shell: '#b06fd0', shSh: '#5d275d', angry: true, crown: true}),
+    bintangLaut:   () => star({b: '#ef7d57', d: '#b13e53', l: '#ffcd75'}),
+    bintangJam:    () => star({b: '#73eff7', d: '#3b5dc9', l: W, clock: true}),
+    rajaBintang:   () => star({boss: true, b: '#ffcd75', d: '#ef7d57', l: W, angry: true, crown: true, gem: '#3b5dc9'}),
+    pipo:           () => turtle({shell: '#38b764', shSh: '#257179', rim: '#ffcd75', skin: '#a7f070'}), // tokoh cerita Kelas 3 (bukan monster)
+    kepitingKelapa: () => crab({large: true, b: '#ab5236', sh: '#5d275d', hi: '#d4a373'}),
 
     naga: dragon
   };

@@ -23,10 +23,13 @@ MQ.WorldMap = (() => {
                 k2kali1: [112, 230], k2kali2: [44, 172], k2bangun: [112, 114], k2pecahan: [40, 62], k2kastil: [112, 34], arena: [126, 536]};
   const BANDS2 = [[82, 'k2pecahan'], [143, 'k2bangun'], [201, 'k2kali2'], [259, 'k2kali1'], [317, 'k2waktu'], [375, 'k2ukur'],
                   [433, 'k2kurang'], [491, 'k2susun'], [H, 'k2ribu']];
+  /* Dunia Kelas 3 (RENCANA §9): Kepulauan Timbang, 9 pulau zig-zag di laut + Pulau Gunung Api (ujian). */
+  const POS3 = {k3ribu: [44, 520], k3susun: [116, 462], k3kali: [44, 404], k3bagi: [116, 346], k3sisa: [44, 288],
+                k3waktu: [116, 230], k3timbang: [44, 172], k3pecahan: [116, 114], k3bentuk: [44, 62], k3benteng: [118, 30], arena: [126, 536]};
   let POS = POS1, BANDS = BANDS1;
-  const k2 = () => S.kelas === 2;
+  const k2 = () => S.kelas === 2, k3 = () => S.kelas === 3;
   /** Pilih dunia sesuai kelas yang dimainkan (S.kelas). */
-  function setWorld() { S.kelas = Data.useKelas(S.kelas || 1); POS = k2() ? POS2 : POS1; BANDS = k2() ? BANDS2 : BANDS1; }
+  function setWorld() { S.kelas = Data.useKelas(S.kelas || 1); POS = k3() ? POS3 : k2() ? POS2 : POS1; BANDS = k2() ? BANDS2 : BANDS1; }
   setWorld();
 
   let terrain = null; // kanvas medan + jalan (dibuat ulang bila progress berubah)
@@ -59,6 +62,7 @@ MQ.WorldMap = (() => {
   const ROUTES = () => { const o = Data.fields.map(f => f.id), r = []; for (let i = 1; i < o.length; i++) r.push([o[i - 1], o[i], i]); r.push([o[0], 'arena', -1]); return r; };
 
   function drawTerrain() {
+    if (k3()) return drawTerrain3();
     if (k2()) return drawTerrain2();
     const c = document.createElement('canvas');
     c.width = W; c.height = H;
@@ -232,6 +236,35 @@ MQ.WorldMap = (() => {
     return c;
   }
 
+  /** Kelas 3: laut biru (makin dalam ke atas) dengan pulau pasir berumput di tiap tempat & pohon kelapa; puncak = gunung api. */
+  const ISLE = {k3ribu: '#7fdc84', k3susun: '#9ad45a', k3kali: '#38b764', k3bagi: '#e8c49a', k3sisa: '#94b0c2', k3waktu: '#a7f070',
+                k3timbang: '#c8a0d8', k3pecahan: '#f4a3c8', k3bentuk: '#73eff7', arena: '#ffcd75'};
+  function drawTerrain3() {
+    const c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    const {R, ell, circle} = painter(c);
+    const SEA = ['#29366f', '#3b5dc9', '#41a6f6', '#73eff7'];
+    for (let y = 0; y < H; y++) { const k = y / H * (SEA.length - 1), i = Math.min(SEA.length - 2, Math.floor(k)); R(SEA[(k - i > 0.5 && (y % 2)) ? i + 1 : i + (k - i > 0.75 ? 1 : 0)], 0, y, W, 1); }
+    for (let i = 0; i < 70; i++) { const x = (i * 37) % W, y = (i * 53) % H; R('#c7f0ff55', x, y, 4, 1); } // garis ombak diam
+    const palm = (px, py) => { R('#6d4b27', px, py - 7, 1, 8); R('#6d4b27', px + 1, py - 4, 1, 4);
+      [[-4, -8, 4], [1, -9, 4], [-2, -10, 3]].forEach(([dx, dy, w]) => { R(K, px + dx - 1, py + dy - 1, w + 2, 3); R('#38b764', px + dx, py + dy, w, 1); }); };
+    Object.entries(POS).forEach(([id, [x, y]]) => {
+      if (id === 'k3benteng') { // Pulau Gunung Api
+        ell(x, y + 14, 28, 10, K); ell(x, y + 14, 27, 9, '#e8c49a');
+        for (let h = 0; h < 26; h++) { const w = 4 + h; R(K, x - w - 1, y - 12 + h, w * 2 + 3, 1); R(h < 4 ? '#e43b44' : '#8a4b2a', x - w, y - 12 + h, w * 2 + 1, 1); }
+        R('#ffcd75', x - 3, y - 12, 6, 2); return;
+      }
+      const g = ISLE[id] || '#7fdc84';
+      ell(x, y + 8, 25, 13, '#c7f0ff'); ell(x, y + 7, 23, 12, K); ell(x, y + 7, 22, 11, '#e8c49a'); ell(x, y + 5, 17, 8, g);
+      if (id !== 'arena') { palm(x + (x < 80 ? 20 : -21), y + 9); if (id !== 'k3bentuk') palm(x + (x < 80 ? -19 : 18), y + 2); }
+    });
+    const [ax, ay] = POS.arena;
+    ell(ax, ay + 3, 11, 6, '#94b0c2'); ell(ax, ay + 3, 9, 4, '#ffcd75');
+    circle(150, 300, 3, K); circle(150, 300, 2, '#f4f4f4'); R('#e43b44', 149, 299, 3, 1); // pelampung kecil
+    drawRoads(c);
+    return c;
+  }
+
   /** Jalan: tanah terang bila tempat tujuannya terbuka, abu-abu putus-putus bila masih terkunci. */
   function drawRoads(c) {
     const {R} = painter(c);
@@ -246,6 +279,11 @@ MQ.WorldMap = (() => {
   const hash = n => { const v = Math.sin(n * 127.1) * 43758.5453; return v - Math.floor(v); };
   function drawAnim(ctx, t, m = 0) {
     const R = (col, a, b, w, h) => { ctx.fillStyle = col; ctx.fillRect(Math.round(a), Math.round(b), w, h); };
+    if (POS === POS3) { // kilau ombak lalu awan
+      for (let i = 0; i < 22; i++) { const x = hash(i + 40) * W, y = hash(i + 41) * H, on = Math.floor(t * 1.5 + i * 0.37) % 3;
+        if (!on) R('#f4f4f4', x, y, 2, 1); else if (on === 1) R('#c7f0ff', x + Math.round(Math.sin(t + i) * 2), y, 3, 1); }
+      return drawClouds(ctx, t, m);
+    }
     if (POS === POS2) return drawClouds(ctx, t, m); // ikut dunia yang sedang digambar (bukan S.kelas), agar tidak salah posisi
     // kilau & riak air danau
     for (let i = 0; i < 14; i++) {
@@ -303,6 +341,7 @@ MQ.WorldMap = (() => {
   /** Tempat tujuan berikutnya (area terbuka pertama yang belum selesai) — di sini pahlawan berdiri. */
   function currentPlace() {
     const main = Data.fields.filter(f => !f.soon);
+    if (!main.length) return Data.fields[0]; // kelas yang masih dibangun (semua 🚧)
     if (S.grade < S.kelas && !State.bukaSemua()) return main[0]; // hanya mengintip kelas atas: pahlawan menunggu di tempat pertama
     return main.find(f => isOpen(f) && !modeList().includes(f.id)) || main[main.length - 1];
   }

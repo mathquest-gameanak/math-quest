@@ -63,7 +63,27 @@ MQ.Data = {
     hantuKertas:    {name: 'Hantu Kertas', lore: 'Hantu Kertas terbuat dari halaman buku yang sobek. Ia senang mengacak nomor halaman.', sprite: 'ghost', drop: 'kayu', pal: {w: '#ffe4c4'}},
     kelelawarBuku:  {name: 'Kelelawar Buku', lore: 'Kelelawar Buku tinggal di rak paling tinggi. Kepakan sayapnya berbunyi seperti halaman dibalik.', sprite: 'bat', drop: 'sayap', pal: {p: '#ab5236', P: '#ffe4c4'}},
     hantuTinta:     {name: 'Hantu Tinta', lore: 'Hantu Tinta meneteskan tinta biru ke mana-mana. Bersihkan dengan jawaban yang benar!', sprite: 'ghost', drop: 'tinta', power: 1.3, pal: {w: '#73eff7'}},
-    rajaTinta:      {name: 'Raja Tinta', lore: 'Raja Tinta adalah hantu paling iseng di Perpustakaan Tua.', sprite: 'ghost', drop: 'kayu', pal: {w: '#566c86', k: '#1a1c2c'}}
+    rajaTinta:      {name: 'Raja Tinta', lore: 'Raja Tinta adalah hantu paling iseng di Perpustakaan Tua.', sprite: 'ghost', drop: 'kayu', pal: {w: '#566c86', k: '#1a1c2c'}},
+    // ===== Kelas 3 (RENCANA §9): makhluk laut Kepulauan Timbang. Peta mana yang memakai monster mana: tahap 3 per peta. =====
+    uburBiru:       {kelas: 3, name: 'Ubur Biru', lore: 'Ubur Biru melayang pelan sambil menghitung ribuan gelembung. Jangan disentuh, gatal!', kat: 'terbang', sprite: 'slime', drop: 'sisikIkan'},
+    uburUngu:       {kelas: 3, name: 'Ubur Merah Jambu', lore: 'Ubur Merah Jambu membagi cahayanya sama rata ke semua tentakel.', kat: 'terbang', sprite: 'slime', drop: 'sisikIkan'},
+    ratuUbur:       {kelas: 3, name: 'Ratu Ubur-ubur', lore: 'Ratu Ubur-ubur kehilangan potongan mahkotanya. Tiap potongan adalah satu pecahan.', kat: 'terbang', sprite: 'slime', drop: 'sisikIkan'},
+    buntalKuning:   {kelas: 3, name: 'Buntal Kuning', lore: 'Buntal Kuning menggembung setiap kali menghitung sampai seribu.', sprite: 'slime', drop: 'sisikIkan'},
+    buntalDuri:     {kelas: 3, name: 'Buntal Duri', lore: 'Buntal Duri berduri tajam. Ia tidak suka sisa: semua harus habis dibagi!', kat: 'keras', sprite: 'slime', drop: 'sisikIkan'},
+    rajaBuntal:     {kelas: 3, name: 'Raja Buntal', lore: 'Raja Buntal menyimpan batu timbang di perutnya yang bulat. Ia hanya mau mengembalikannya kalau kamu jago ribuan.', kat: 'keras', sprite: 'slime', drop: 'sisikIkan'},
+    guritaTinta:    {kelas: 3, name: 'Gurita Tinta', lore: 'Gurita Tinta punya delapan kaki, jadi ia cepat sekali mengalikan dengan 8.', sprite: 'slime', drop: 'tintaGurita'},
+    guritaBatu:     {kelas: 3, name: 'Gurita Batu', lore: 'Gurita Batu menyamar menjadi karang. Kulitnya keras seperti batu timbang.', kat: 'keras', sprite: 'slime', drop: 'tintaGurita'},
+    rajaGurita:     {kelas: 3, name: 'Raja Gurita', lore: 'Raja Gurita membagi ikan ke semua kakinya dengan adil, satu per satu.', sprite: 'slime', drop: 'tintaGurita'},
+    camarUsil:      {kelas: 3, name: 'Camar Usil', lore: 'Camar Usil suka mencuri kue dari Pasar Apung, lalu menghitungnya di atas tiang.', kat: 'terbang', sprite: 'slime', drop: 'buluCamar'},
+    camarBadai:     {kelas: 3, name: 'Camar Badai', lore: 'Camar Badai terbang menembus petir. Ia tahu berapa menit lagi badai berhenti.', kat: 'terbang', sprite: 'slime', drop: 'buluCamar'},
+    rajaCamar:      {kelas: 3, name: 'Raja Camar', lore: 'Raja Camar mengukur jarak antar pulau dalam kilometer dari langit.', kat: 'terbang', sprite: 'slime', drop: 'buluCamar'},
+    kelomangMerah:  {kelas: 3, name: 'Kelomang Merah', lore: 'Kelomang Merah pindah rumah kalau rumahnya kekecilan. Ia selalu menimbang rumah barunya dulu.', kat: 'keras', sprite: 'slime', drop: 'buluCamar'},
+    kelomangEmas:   {kelas: 3, name: 'Kelomang Emas', lore: 'Rumah Kelomang Emas berkilau. Beratnya pas 1 kilogram, katanya.', kat: 'keras', sprite: 'slime', drop: 'buluCamar'},
+    rajaKelomang:   {kelas: 3, name: 'Raja Kelomang', lore: 'Raja Kelomang tinggal di kerang ungu raksasa. Ia ahli menjumlah dan mengurang bersusun.', kat: 'keras', sprite: 'slime', drop: 'buluCamar'},
+    bintangLaut:    {kelas: 3, name: 'Bintang Laut', lore: 'Bintang Laut punya lima lengan. Lima, sepuluh, lima belas... ia suka loncat lima-lima.', sprite: 'slime', drop: 'sisikIkan'},
+    bintangJam:     {kelas: 3, name: 'Bintang Jam', lore: 'Bintang Jam selalu tepat waktu. Lengannya menunjuk jam seperti jarum.', sprite: 'slime', drop: 'sisikIkan'},
+    rajaBintang:    {kelas: 3, name: 'Raja Bintang', lore: 'Raja Bintang bersinar di Pulau Bentuk. Ia kenal semua lingkaran dan segitiga di pantai.', sprite: 'slime', drop: 'sisikIkan'},
+    kepitingKelapa: {kelas: 3, name: 'Kepiting Kelapa', lore: 'Kepiting Kelapa memanjat pohon kelapa dan menghitung buahnya: puluhan kali satuan!', kat: 'keras', sprite: 'crab', drop: 'tintaGurita'}
   },
 
   /* ===== Item =====
@@ -149,6 +169,10 @@ MQ.Data = {
                   desc: 'Bahan khusus AKSESORI Kelas 2. Dari Gua Petir (makin banyak di ⭐⭐⭐).'},
     esAbadi:     {type: 'bahan', name: 'Es Abadi', icon: 'shard', pal: {c: '#73eff7', C: '#f4f4f4'}, from: 'k2istanaSalju', kelas: 2,
                   desc: 'Bahan perlengkapan TERKUAT Kelas 2. Dari Istana Salju.'},
+    // Kelas 3: bahan monster laut (bahan khusus dungeon menyusul di tahap 5)
+    sisikIkan:   {type: 'bahan', name: 'Sisik Berkilau', icon: 'shard', pal: {c: '#73eff7', C: '#f4a3c8'}, kelas: 3, desc: 'Dari ubur-ubur, buntal & bintang laut (Kelas 3).'},
+    tintaGurita: {type: 'bahan', name: 'Tinta Gurita', icon: 'blob', pal: {g: '#29366f', G: '#3b5dc9'}, kelas: 3, desc: 'Dari para Gurita (Kelas 3).'},
+    buluCamar:   {type: 'bahan', name: 'Bulu Camar', icon: 'shard', pal: {c: '#f4f4f4', C: '#94b0c2'}, kelas: 3, desc: 'Dari camar & kelomang (Kelas 3).'},
 
     pedangBesi:      {type: 'senjata', name: 'Pedang Besi', icon: 'sword', pal: {w: '#c7d3de', y: '#566c86'}, price: 150, kelas: 2, atk: 10, crit: 5, upMat: 'rodaGigi',
                       desc: 'Serangan +10. Kritikal +5%. Senjata dasar Kelas 2.'},
@@ -254,6 +278,28 @@ MQ.Data = {
      reward: {coins: 60, items: {ramuan: 3, mahkota: 2, esAbadi: 2}}}
   ],
 
+  /* Kelas 3: Kepulauan Timbang (RENCANA §9, GDD §17). Tahap 1 (2026-12-08): semua tempat masih "soon" (🚧 Segera);
+     spec, mobs & boss diisi di tahap 3–4. Dungeon Kelas 3 menyusul di tahap 5. */
+  fieldsKelas3: [
+    {id: 'k3ribu', kelas: 3, music: 'k2alam', pace: 1.3, name: 'Pantai Ribuan', icon: '🔢', lv: [31, 32], desc: 'Bilangan sampai 10.000: ribuan, nilai tempat, loncat & membandingkan',
+     spec: {kinds: ['ribuan'], max: 10000}, mobs: ['buntalKuning', 'bintangLaut'], mini: 'uburBiru', boss: 'rajaBuntal'}, // tahap 3 (2026-12-08)
+    {id: 'k3susun', kelas: 3, music: 'k2hujan', pace: 1.5, name: 'Teluk Bersusun', icon: '➕', lv: [32, 34], req: 'k3ribu', desc: 'Penjumlahan & pengurangan bersusun 3–4 angka',
+     spec: {kinds: ['susunBesar', 'susunBesar', 'kurangBesar', 'kurangBesar'], max: 10000}, mobs: ['kelomangMerah', 'uburUngu'], boss: 'rajaKelomang'},
+    {id: 'k3kali', kelas: 3, music: 'k2alam', pace: 1.4, name: 'Hutan Kelapa', icon: '✖️', lv: [34, 36], req: 'k3susun', desc: 'Aturan perkalian, kali 10 & 100, puluhan kali satuan',
+     spec: {kinds: ['kaliAturan', 'kaliAturan', 'kaliPuluhan', 'kaliPuluhan', 'kaliTabel'], tabel: [2, 3, 4, 5, 6, 7, 8, 9]}, mobs: ['kepitingKelapa', 'guritaTinta'], boss: 'rajaRobotEmas'}, // bos: teman lama Kelas 2
+    {id: 'k3bagi', kelas: 3, music: 'k2kota', pace: 1.4, name: 'Pasar Apung', icon: '➗', lv: [36, 38], req: 'k3kali', desc: 'Pembagian: bagi rata & kebalikan perkalian',
+     spec: {kinds: ['bagi', 'bagi', 'bagi', 'bagiCerita']}, mobs: ['camarUsil', 'uburBiru'], boss: 'rajaGurita'},
+    {id: 'k3sisa', kelas: 3, music: 'dgGua', pace: 1.4, name: 'Gua Sisa', icon: '🐚', lv: [38, 39], req: 'k3bagi', desc: 'Pembagian bersisa',
+     spec: {kinds: ['bagiSisa', 'bagiSisa', 'bagiSisa', 'bagi', 'bagiCerita']}, mobs: ['buntalDuri', 'guritaBatu'], boss: 'rajaKepiting'}, // bos: teman lama Kelas 1
+    {id: 'k3waktu', kelas: 3, soon: true, name: 'Dermaga Waktu', icon: '⏱️', lv: [39, 41], req: 'k3sisa', desc: 'Jam, menit & detik, lama waktu, panjang (km, m, cm)'},
+    {id: 'k3timbang', kelas: 3, soon: true, name: 'Bukit Timbang', icon: '⚖️', lv: [41, 42], req: 'k3waktu', desc: 'Berat (g, kg), membaca timbangan, tabel & diagram batang'},
+    {id: 'k3pecahan', kelas: 3, soon: true, name: 'Laguna Pecahan', icon: '🍰', lv: [42, 44], req: 'k3timbang', desc: 'Pecahan: membaca, membandingkan & menjumlah pecahan'},
+    {id: 'k3bentuk', kelas: 3, soon: true, name: 'Pulau Bentuk', icon: '⭕', lv: [44, 45], req: 'k3pecahan', desc: 'Lingkaran & bola, segitiga, bilangan yang belum diketahui'},
+    {id: 'k3benteng', kelas: 3, soon: true, name: 'Benteng Ujian', icon: '🌋', lv: [45, 45], exam: true, reqAll: true, boss: 'naga',
+     desc: 'Ujian Naik Kelas 3 di Pulau Gunung Api'}
+  ],
+  dungeonsKelas3: [],
+
   /* Dungeon bercerita (dibuka dari menu 🏰 Dungeon, js/dungeon.js; tingkat ⭐/⭐⭐/⭐⭐⭐ di balance.js "tiers"):
      rooms ruang beruntun, HP tidak pulih; ruang keyRoom = monster kunci (key), ruang terakhir = bos, lalu peti.
      Cerita: adegan "<id>-intro", "<id>-key", "<id>-end" di story.js (tampil sekali). Bisa diulang untuk latihan & XP. */
@@ -278,7 +324,8 @@ MQ.Data = {
 };
 
 /* Dunia per kelas: fields/dungeons yang aktif mengikuti kelas yang sedang dimainkan (S.kelas). */
-MQ.Data.byKelas = {1: {fields: MQ.Data.fields, dungeons: MQ.Data.dungeons}, 2: {fields: MQ.Data.fieldsKelas2, dungeons: MQ.Data.dungeonsKelas2}};
+MQ.Data.byKelas = {1: {fields: MQ.Data.fields, dungeons: MQ.Data.dungeons}, 2: {fields: MQ.Data.fieldsKelas2, dungeons: MQ.Data.dungeonsKelas2},
+                  3: {fields: MQ.Data.fieldsKelas3, dungeons: MQ.Data.dungeonsKelas3}};
 /** Ganti dunia aktif: peta & dungeon kelas k. Kelas yang belum ada → Kelas 1. */
 MQ.Data.useKelas = k => { const w = MQ.Data.byKelas[k] || MQ.Data.byKelas[1]; MQ.Data.fields = w.fields; MQ.Data.dungeons = w.dungeons; return MQ.Data.byKelas[k] ? k : 1; };
 /** Semua dungeon dari semua kelas. */

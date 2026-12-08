@@ -15,7 +15,8 @@ MQ.Tower = (() => {
   /** Simpanan menara kelas k (dibuat bila belum ada). */
   const data = (k = K()) => S.tower[k] || (S.tower[k] = {best: 0, at: 1, cry: 0, atk: 0, hp: 0, def: 0, day: ''});
   /** Terbuka setelah lulus Ujian Legenda ⭐⭐⭐ kelas yang sedang dimainkan. */
-  const isOpen = () => State.bukaSemua() || S.legendCleared.includes(State.examId());
+  const isOpen = () => Data.fields.some(f => f.spec && !f.soon) && // kelas yang masih dibangun (semua 🚧): menara tertutup
+    (State.bukaSemua() || S.legendCleared.includes(State.examId()));
   const startLv = k => T.startLv[k] || 40 + 15 * (k - 1);
   const lvAt = (f, k = Number(K())) => startLv(k) + T.lvPerBlock * Math.floor((f - 1) / T.block);
   /** Tambahan status dari Kristal yang sudah dipakai. */
