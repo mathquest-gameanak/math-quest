@@ -1011,6 +1011,8 @@ svg.groups { max-width: 240px; }
 .shpRow { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; }
 .shpRow svg.shape { width: 30px; height: 30px; }
 svg.shape.big { width: 70px; height: 70px; }
+/* bangun tunggal: tanpa ukuran, Safari/iPad menggambarnya 0×0 */
+#qView > svg.shape:not(.big), .lvVis > svg.shape:not(.big) { width: 70px; height: 70px; flex: none; }
 .picto { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; }
 .pcRow { display: flex; align-items: center; gap: 4px; }
 .pcLbl { padding-right: 4px; border-right: 2px solid #94b0c2; display: inline-flex; }
