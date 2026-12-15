@@ -591,5 +591,9 @@ Baca file ini + `GDD.md` di awal setiap sesi kerja. Perbarui setelah setiap taha
 - Kelas 3 peta 2–3 bisa dimainkan (soal bersusun 3–4 angka baru, diuji 6.000 soal) + Pipo + cerita pembuka & peta 1–3. Diuji: cerita tampil, Pipo menghadap pahlawan, peta 2 & 3 tamat sampai bos tanpa error. SW `mq-v119`.
 - Kelas 3 peta 4–5 bisa dimainkan + 3 pelajaran pembagian + cerita. Diuji: kedua peta tamat sampai bos tanpa error, menu Kelas bab 1–5 terbuka. SW `mq-v120`.
 
+### 2026-12-09 – 2026-12-15 — Bug iPad
+- Gambar bangun tunggal ("Ada berapa sisi?", titik sudut, nama bangun, kubus) tidak tampil di iPad: SVG tanpa ukuran CSS digambar 0×0 oleh Safari. Diberi 70×70 di `#qView` & `.lvVis`. SW `mq-v121`.
+- Scan: semua kelas SVG di visuals.js punya aturan ukuran di tiap wadah; 52 pembuat soal × 5 batas angka tanpa macet/error (Node); 850 gambar soal + petunjuk di ukuran HP & iPad tidak menutupi tombol jawaban; papan nama monster ada di lapisan arena (z 0) sehingga tidak bisa menutupi jawaban. Bug tombol kiri atas Perpustakaan Tua tetap belum bisa diulang; perlu detail dari anak (soal apa, ditekan berkali-kali atau sekali).
+
 ## Catatan dari anak (isi setelah anak bermain)
 - 2026-11-24: terasa kurang menantang → ditambah HP & serangan musuh berwaktu.

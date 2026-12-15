@@ -1,6 +1,6 @@
 # Math Quest — Ringkasan Proyek (untuk memulai sesi baru)
 
-_Terakhir diperbarui: 2026-12-05 · versi `mq-v120`_
+_Terakhir diperbarui: 2026-12-15 · versi `mq-v121`_
 
 ## Inti
 Game RPG matematika pixel art 2D (PWA, Bahasa Indonesia) untuk anak SD, dimulai dari **Kelas 1**. Dibuat ayah untuk anaknya, kelak **dijual**.
@@ -15,6 +15,11 @@ Game RPG matematika pixel art 2D (PWA, Bahasa Indonesia) untuk anak SD, dimulai 
 - Materi **sesuai buku sekolah** (*Matematika 1 SD/MI Kelas I*, Kurikulum Merdeka, 8 bab) dengan **metode ala Singapura** (number bond, bar model, buat 10, dobel). Jangan memakai merek "Singapore Math" di iklan.
 - Rencana jual: iklan IG/FB ke orang tua; nilai jual = sesuai Kurikulum Merdeka + teruji di anak sendiri.
 
+## Status per kelas
+- **Kelas 1:** lengkap (rincian di bawah).
+- **Kelas 2 (Kota Seribu, tokoh Robo):** lengkap: 9 peta, 4 dungeon, ujian, cerita, latar, musik, perlengkapan.
+- **Kelas 3 (Kepulauan Timbang, tokoh Pipo, GDD §17, RENCANA §9):** peta 1–5 bisa dimainkan (Pantai Ribuan, Teluk Bersusun, Hutan Kelapa, Pasar Apung, Gua Sisa), 19 monster laut, materi bab 1–5. Belum: peta 6–9, 4 dungeon, perlengkapan & 3 kostum, Benteng Ujian & ending3, musik, `kelasMul[3]`. Daftar bab belum dicocokkan dengan daftar isi buku asli.
+
 ## Yang sudah ada (Kelas 1)
 - **6 area** (Padang=Bab 1, Hutan=Bab 2–3, Bukit=Bab 4, Danau=Bab 5–6, Lembah=Bab 7, Menara Data=Bab 8) + Kastil Ujian; **3 tingkat** Normal (Lv 1–15) / Pahlawan (16–30) / Legenda (31–40); 3 dungeon ⭐/⭐⭐/⭐⭐⭐.
 - ±24 jenis soal (questions.js `GEN`), gambar soal & petunjuk (visuals.js), **Kelas** (ruang kelas, materi per jenis soal).
@@ -28,16 +33,11 @@ Game RPG matematika pixel art 2D (PWA, Bahasa Indonesia) untuk anak SD, dimulai 
 - iPad: viewport khusus tablet (penuh lebar).
 
 ## Rencana lanjutan (urutan saran)
-1. **Kelas 2: sisa pekerjaan** (soal, 9 peta, monster, dungeon, equipment, ujian sudah ada; keseimbangan anak berlevel tinggi dibuat 2026-12-02):
-   - Pantau anak (Lv 47) dengan aturan baru; HP musuh berlipat (`hpGrowthPct`) masih cadangan bila Legenda tetap terlalu mudah.
-   - Cerita Kelas 2 **sudah dibuat** (2026-12-02, "Jam Besar Kota Seribu", tokoh baru Robo, 32 adegan). Latar cutscene masih memakai latar Kelas 1.
-   - Bug dilaporkan: tombol jawaban kiri atas sempat tidak bisa ditekan di pertarungan Perpustakaan Tua (iPad), belum bisa diulang.
-   - **Latar pertarungan khusus 9 peta Kelas 2 sudah** (2026-12-02, gaya baru: palet tenang + benda pengajar di latar). Latar 4 dungeon Kelas 2 dan 6 lagu suasana Kelas 2 juga sudah. Kelas 2 lengkap; tinggal dipantau saat anak bermain.
-   - Teks HP/damage ratusan (GDD §14 "angka antar kelas") belum dipakai; putuskan perlu atau tidak.
-   - Merapikan gaya visual (palet, dekorasi, UI minimal) sambil jalan; Desa yang bisa dijelajahi sesudahnya.
-2. **Persiapan jual:** versi gratis (2 area) + kode lisensi tanpa server, nama game final (sementara "Math Quest"), beberapa profil anak dalam satu HP, bahan iklan (rekaman layar).
-3. **Bahasa Inggris** (sedang–besar, ±2–3 sesi): sebaiknya setelah Kelas 2 supaya tidak menulis dua bahasa terus.
-4. Opsional: misi dunia nyata bersama orang tua, rekaman suara (pengganti suara HP yang aksennya buruk), gambar ulang benda hitungan di soal (apel/bintang lama).
+1. **Kelas 3: sisa pekerjaan** (lihat Status). Peta 7 paling cepat (soal `berat` + timbangan sudah ada).
+2. **Uji di iPad/HP asli.** Bug iPad 2026-12-09 (gambar bangun 0×0 di Safari) sudah diperbaiki; scan 2026-12-15 tidak menemukan gambar lain tanpa ukuran. Bug tombol kiri atas Perpustakaan Tua belum bisa diulang.
+3. **Persiapan jual:** uji coba keluarga lain, versi gratis (2 area) + kode lisensi tanpa server, nama game final, beberapa profil anak, bahan iklan.
+4. **Menunggu user:** suara pujian ElevenLabs (`docs/SUARA-PUJIAN.md`), titik simpan menara tiap 50 tingkat, balance menara (jangan diubah dulu).
+5. **Bahasa Inggris** (±2–3 sesi), opsional: misi dunia nyata, gambar ulang benda hitungan.
 
 ## Catatan kerja
 - Uji di ukuran HP 375×812 (dan 564×812 + `html.tablet` untuk iPad).
