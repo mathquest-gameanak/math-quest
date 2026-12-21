@@ -246,7 +246,7 @@ MQ.Battle = (() => {
   function start(place, opt = {}) {
     if (MQ.Learn && !MQ.Learn.gate()) return; // pahlawan masih istirahat setelah pingsan
     if (MQ.Daily && !MQ.Daily.gate()) return; // batas main harian / jam tidur dari orang tua
-    B.run++; B.wrongs = {}; B.potUsed = 0; // ramuan yang sudah diminum di pertarungan ini
+    B.run++; B.wrongs = {}; B.retry = []; B.qn = 0; B.potUsed = 0; // ramuan yang sudah diminum di pertarungan ini
     B.field = place; B.combo = 0; B.q = null; B.last = ''; B.room = 0;
     B.mode = place.exam ? 'exam' : place.dungeon ? 'dungeon' : place.tower ? 'tower' : place.id === 'arena' ? 'arena' : 'field';
     B.from = B.mode === 'tower' ? place.from : 1; // tingkat pertama jalan menara ini (awal blok)
@@ -404,8 +404,16 @@ MQ.Battle = (() => {
       // menara: materi gabungan = spec area acak dari kelas itu
       const spec = B.mode === 'tower' ? MQ.Tower.spec(floor()) : B.field.spec || Questions.specForLevel(S.level, S.mode); // menara: makin tinggi makin sulit
       const key = x => x.text + '|' + x.ans + '|' + (x.view || '');
-      let tries = 0;
-      do { q = Questions.make(spec); } while (B.q && key(q) === key(B.q) && ++tries < 5); // hindari soal kembar
+      B.qn++; B.spec = spec;
+      if (B.retry.length && B.retry[0].at <= B.qn) { // soal yang tadi salah: jenis sama, angka baru (balance.js adapt)
+        const r = B.retry.shift();
+        let t = 0;
+        do { q = Questions.make(Object.assign({}, r.spec, {kinds: [r.kind]})); } while (key(q) === r.key && ++t < 5); // angka baru, bukan soal yang sama
+        q.retry = true;
+      } else {
+        let tries = 0;
+        do { q = Questions.make(spec, {adapt: true}); } while (B.q && key(q) === key(B.q) && ++tries < 5); // hindari soal kembar; jenis lemah lebih sering
+      }
     }
     showQuestion(q);
   }
@@ -415,8 +423,9 @@ MQ.Battle = (() => {
     els.question.classList.remove('walking'); els.answers.classList.remove('walking');
     B.answerTime = 0; els.fastFill.style.width = '100%';
     els.fastBar.hidden = B.mode === 'exam' || q.think; // ujian: tanpa kritikal; soal pikir: tanpa KILAT
-    els.thinkTag.hidden = B.mode === 'exam' || !q.think;
-    els.thinkTag.textContent = B.chest ? '📜 Peti Teka-teki: tanpa waktu, pikirkan pelan-pelan!' : '🧠 Soal pikir: serangan musuh lebih lemah, yang penting teliti!';
+    els.thinkTag.hidden = B.mode === 'exam' || !(q.think || q.retry);
+    els.thinkTag.textContent = B.chest ? '📜 Peti Teka-teki: tanpa waktu, pikirkan pelan-pelan!' : q.retry ? '🔁 Soal seperti tadi. Kamu pasti bisa!'
+      : '🧠 Soal pikir: serangan musuh lebih lemah, yang penting teliti!';
     els.qText.textContent = q.text;
     els.qText.classList.toggle('long', q.text.length > 12); // kalimat panjang → huruf sedikit lebih kecil
     els.qText.classList.toggle('story', !!q.story);          // soal cerita: kalimat, huruf biasa
@@ -457,7 +466,7 @@ MQ.Battle = (() => {
     const exam = B.mode === 'exam';
     if (val === q.ans) {
       // BENAR → pahlawan menyerang; 3+ beruntun = kritis (2×). Ujian: tiap benar = -10 HP tetap.
-      stat.b++; State.logDay('b', 1);
+      State.mark(stat, 1); State.logDay('b', 1);
       if (MQ.Daily && MQ.Daily.onCorrect()) showFloat('🌟 Target hari ini tercapai!', 'xp', 0.5); // stempel kalender
       btn.classList.add('benar');
       B.combo++; S.bestCombo = Math.max(S.bestCombo, B.combo);
@@ -482,10 +491,12 @@ MQ.Battle = (() => {
       later(exam ? examNext : B.hp <= 0 ? defeatMonster : nextQuestion, 750);
     } else {
       // SALAH → jawaban benar ditunjukkan, kombo hilang, musuh langsung menyerang. Ujian: tanpa serangan.
-      stat.s++;
+      State.mark(stat, 0);
       btn.classList.add('salah');
       [...els.answers.children].find(b => b.dataset.v === q.ans).classList.add('benar');
       B.combo = 0; B.wrongs[q.kind] = (B.wrongs[q.kind] || 0) + 1;
+      const A = BAL.adapt;
+      if (!exam && A && B.spec && B.retry.length < A.retryMax) B.retry.push({kind: q.kind, spec: B.spec, key: q.text + '|' + q.ans + '|' + (q.view || ''), at: B.qn + A.retryAfter + 1}); // ulangi nanti
       sfx.wrong();
       State.logDay('s', 1);
       if (exam) { Scene.act('hero', 'hurt', 0.6); B.exam.wrong[q.kind] = (B.exam.wrong[q.kind] || 0) + 1; updateHud(); return later(examNext, 1400); }
@@ -588,14 +599,14 @@ MQ.Battle = (() => {
   function chestAnswer(btn, val) {
     const q = B.q, ch = B.chest, C = BAL.chest, stat = S.stats[q.kind] || (S.stats[q.kind] = {b: 0, s: 0});
     if (val !== q.ans) { // tanpa hukuman: tombol itu mati, petunjuk muncul, coba lagi
-      ch.tries++; stat.s++; State.logDay('s', 1);
+      ch.tries++; State.mark(stat, 0); State.logDay('s', 1);
       sfx.wrong(); btn.classList.add('salah'); btn.disabled = true;
       const h = q.hint && q.hint();
       if (h) { els.qView.innerHTML = h; els.qView.hidden = false; }
       B.locked = false;
       return;
     }
-    stat.b++; State.logDay('b', 1); if (MQ.Daily) MQ.Daily.onCorrect();
+    State.mark(stat, 1); State.logDay('b', 1); if (MQ.Daily) MQ.Daily.onCorrect();
     quest('chest');
     btn.classList.add('benar'); sfx.correct();
     const first = ch.tries === 0, mul = mods().rewardMul;

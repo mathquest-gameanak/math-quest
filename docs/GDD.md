@@ -89,6 +89,7 @@ Aturan agar level tetap seimbang:
 - HP monster = 12 + 3,5 × level: Lv 1 = 16, Lv 15 = 65, Lv 30 = 117, Lv 40 = 152 (bos ×1,5). Monster butuh ±3–5 pukulan.
 - HP habis = **Pahlawan Pingsan** (2026-11-26, permintaan orang tua): semua pertarungan terkunci `knockout.lockMin` menit (bawaan 2) DAN sampai anak menyelesaikan 🎓 pelajaran tentang jenis soal yang paling sering salah di pertarungan itu (kartu materi bergambar → latihan tanpa waktu, benar 3 kali). Hitung mundur tampil di beranda. Bila `lockMin` 0 dan `mustLearn` 0: kembali ke cara lama (istirahat sebentar, HP penuh). Pelajaran juga bisa dibuka kapan saja dari ikon 🎓 **Kelas** di beranda. Layar Kelas digambar sebagai ruang kelas: materi & latihan tertulis di papan tulis hijau, Kakek Bilang berdiri menunjuk papan dengan tongkat, pahlawan duduk di bangku depan bersama monster-monster yang pernah ditemui (easter egg: ikut belajar & melompat bersorak saat jawaban benar).
 - Ujian Naik Kelas: musuh tidak menyerang.
+- **Soal menyesuaikan kelemahan** (2026-12-22, `balance.adapt`): tiap jenis soal menyimpan 20 jawaban terakhir (`stats[jenis].r`). Di pertarungan biasa (bukan ujian), jenis soal dipilih berbobot `1 + 2 × (salah/jumlah)` bila sudah ≥ 5 jawaban, jadi jenis yang sering salah muncul sampai 3× lebih sering. Soal yang salah **diulang** 2 soal kemudian (jenis sama, angka baru, tulisan "🔁 Soal seperti tadi. Kamu pasti bisa!"), antrean maks 3.
 
 ### Status pemain
 - HP maks = 20 + 2 × (level − 1) + 3 × poin HP + equipment (Lv 1 = 20, Lv 10 = 38, Lv 20 = 58).
@@ -162,6 +163,7 @@ Lingkaran yang diharapkan membuat anak terus main dan belajar: **dungeon lebih s
 - Dibuka lewat *gerbang orang tua* (soal untuk orang dewasa, mis. `7 × 8`).
 - Isi: penguasaan per topik (% benar), topik yang sering salah, waktu bermain per hari, kemajuan kelas.
 - Data tersimpan di HP saja (tidak dikirim ke mana pun).
+- **Pengaman simpanan** (2026-12-22): game meminta simpanan permanen (`navigator.storage.persist`). Data Permainan menampilkan "💾 Cadangan terakhir: …" dan saran memasang di Layar Utama bila browser belum menjamin simpanan. Bila level ≥ 5 dan cadangan terakhir > 7 hari / belum pernah, tombol Orang Tua di Beranda diberi titik merah.
 - Pengaturan orang tua: **Mode Santai** (musuh tidak menyerang berwaktu), **Bacakan soal otomatis**, **Kurangi getar & kilatan** (layar tidak bergetar/berkedip di pertarungan & cerita; otomatis nyala bila perangkat meminta gerak dikurangi). (Sudah dibuat.)
 
 ## 9. Seni & suara
@@ -171,6 +173,7 @@ Lingkaran yang diharapkan membuat anak terus main dan belajar: **dungeon lebih s
 - Sprite ditulis langsung di kode sebagai baris karakter, tanpa file gambar. Musuh biasa 16×16, bos 24×24, pahlawan 16×16.
 - Latar digambar di kanvas resolusi rendah lalu diperbesar tanpa blur.
 - **Teks dan angka tetap pakai font tebal yang mudah dibaca**, bukan font pixel kecil (pembacanya anak 6 tahun).
+- **Ikon pengganti emoji** (2026-12-22, `js/emoji.js`): emoji bawaan perangkat berbeda di tiap HP/iPad (mis. 🪙), jadi 98 emoji yang sering dipakai digambar ulang sebagai ikon pixel 16×16 (palet game, garis tepi gelap). Pengamat DOM menukar emoji di semua teks dengan `<img class="emo">` secara otomatis; kode tetap menulis emoji biasa. Emoji tanpa ikon tetap emoji perangkat. Emoji baru yang sering tampil → tambahkan gambarnya di `emoji.js` (DRAW + MAP).
 - Suara: efek chiptune dengan Web Audio API. Musik chiptune orisinal (audio.js SONGS): menu ceria, **Peta Petualangan mars bersemangat**, pertarungan/bos/dungeon/ujian, dan **musik cutscene per suasana** (tenang, Penyihir licik, sedih, menang) yang bisa berganti di tengah adegan.
 - Musik MP3 (2026-12-04): lagu Ninja Adventure (CC0) menggantikan chiptune Kelas 1, Desa, dungeon, boss, ujian & cutscene; Kelas 2 tetap chiptune per peta. Orang Tua → **Musik baru** (Nyala/Mati); mati = semua kembali ke chiptune buatan sendiri.
 

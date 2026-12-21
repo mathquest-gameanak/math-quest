@@ -132,6 +132,7 @@ MQ.UI = (() => {
     $('homeName').textContent = (S.hero && S.hero.name) || 'Pahlawan'; // nama dari pemain → textContent
     $('homeInfo').textContent = `LV ${S.level} · 💎 ${State.shards()}/6`;
     $('homeCoins').textContent = `🪙 ${S.coins}`;
+    document.querySelector('#scr-home [data-go="parent"]').classList.toggle('due', !!(MQ.Parent && MQ.Parent.backupDue())); // titik merah: waktunya cadangan
     $('musicIco').src = MQ.ItemArt.url(S.settings.music > 0 ? 'ui_music' : 'ui_mute', 3);
     // tombol Petualangan: potret bos tujuan berikutnya
     if (MQ.WorldMap && MQ.WorldMap.nextGoal) {

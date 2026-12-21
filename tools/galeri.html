@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math Quest · Galeri Soal (uji tampilan)</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/skin-kenney.css">
+<!-- Galeri uji: semua jenis soal (gambar soal, pilihan jawaban, petunjuk) dari peta & dungeon asli, digambar dengan CSS game.
+     Buka di iPad/HP untuk menemukan bug khusus perangkat (mis. gambar 0×0 di Safari). Kartu merah = ada gambar berukuran 0.
+     Id kembar (#scr-battle, #qView, #answers) disengaja: aturan CSS pertarungan memakai id tersebut. Tidak menyentuh simpanan. -->
+<style>
+  body { display: block; overflow: auto; height: auto; padding: 10px; background: #1a1c2c; color: #f4f4f4; }
+  .galTop { position: sticky; top: 0; z-index: 9; background: #1a1c2c; padding: 6px 0 8px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .galTop h1 { font-size: 18px; margin: 0 8px 0 0; }
+  .galTop button { padding: 6px 10px; font-weight: 900; border: 2px solid #94b0c2; background: #333c57; color: #f4f4f4; border-radius: 6px; }
+  .galTop button.on { background: #38b764; }
+  #sum { width: 100%; font-weight: 900; font-size: 14px; }
+  #sum.bad { color: #ff6b6b; }
+  #grid { display: flex; flex-wrap: wrap; gap: 12px; }
+  .galCard { width: var(--cw, 375px); border: 3px solid #566c86; border-radius: 8px; padding: 6px; background: #29366f; }
+  .galCard.bad { border-color: #e43b44; background: #5d275d; }
+  .galCard h3 { font-size: 12px; margin: 0 0 4px; color: #ffcd75; }
+  .galCard h3 small { color: #94b0c2; font-weight: 700; }
+  .galCard .err { color: #ff6b6b; font-size: 12px; font-weight: 900; }
+  .galCard #scr-battle { display: block; position: static; height: auto; padding: 0; }
+  .galCard #scr-battle .qa { margin-top: 0; }
+</style>
+</head>
+<body>
+<div class="galTop">
+  <h1>🧪 Galeri Soal</h1>
+  <span id="kelasBtns"></span>
+  <button id="btnWide">Lebar iPad</button>
+  <button id="btnAgain">Acak ulang</button>
+  <div id="sum">Memuat…</div>
+</div>
+<div id="grid"></div>
+
+<script src="../js/questions.js"></script>
+<script src="../js/sprites.js"></script>
+<script src="../js/visuals.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/balance.js"></script>
+<script src="../js/pixelart.js"></script>
+<script src="../js/monsters.js"></script>
+<script src="../js/itemart.js"></script>
+<script src="../js/emoji.js"></script>
+<script>
+'use strict';
+(() => {
+  const D = MQ.Data, $ = id => document.getElementById(id);
+  let kelas = 0, wide = false;
+  const esc = t => String(t).replace(/[&<>]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c]));
+
+  /** Satu contoh per jenis soal per kelas, memakai spesifikasi peta/dungeon pertama yang memuat jenis itu. */
+  function jobs() {
+    const out = [], seen = new Set();
+    for (const k of Object.keys(D.byKelas)) {
+      if (kelas && +k !== kelas) continue;
+      const w = D.byKelas[k];
+      for (const p of w.fields.concat(w.dungeons)) {
+        if (!p.spec || !p.spec.kinds || p.soon) continue;
+        for (const kind of p.spec.kinds) {
+          if (seen.has(k + kind)) continue;
+          seen.add(k + kind);
+          out.push({k, kind, place: p.name, spec: Object.assign({}, p.spec, {kinds: [kind]})});
+        }
+      }
+    }
+    return out;
+  }
+  /** Kartu seperti panel soal di pertarungan (struktur & kelas sama dengan battle.js showQuestion). */
+  function card(title, sub, q, view) {
+    const pics = q.choices[0].html.startsWith('<svg') ? ' pics' : '';
+    const btns = q.choices.map(c => `<button class="ans${/^[^<]{7,}$/.test(c.html) ? ' word' : ''}">${c.html}</button>`).join('');
+    return `<div class="galCard"><h3>${esc(title)} <small>${esc(sub)}</small></h3>
+      <div id="scr-battle"><div class="qa"><div id="question" class="panel">
+        ${view ? `<div id="qView">${view}</div>` : ''}
+        <div class="qLine"><span id="qText" class="${q.text.length > 12 ? 'long' : ''} ${q.story ? 'story' : ''}">${esc(q.text)}</span></div>
+      </div><div id="answers" class="cols${q.cols}${pics}">${btns}</div></div></div><div class="err"></div></div>`;
+  }
+  function render() {
+    const html = [];
+    for (const j of jobs()) {
+      let q;
+      try { q = MQ.Questions.make(j.spec); } catch (e) { html.push(`<div class="galCard bad"><h3>${esc(j.kind)}</h3><div class="err">ERROR: ${esc(e.message)}</div></div>`); continue; }
+      const name = (MQ.Questions.NAMES[j.kind] || j.kind), sub = `K${j.k} · ${j.place}`;
+      html.push(card(name, sub, q, q.view || ''));
+      const h = q.hint && q.hint();
+      if (h) html.push(card(name + ' · petunjuk', sub, q, h));
+    }
+    $('grid').innerHTML = html.join('');
+    $('grid').style.setProperty('--cw', wide ? '564px' : '375px');
+    document.documentElement.classList.toggle('tablet', wide);
+    setTimeout(check, 600); // tunggu gambar sprite termuat
+  }
+  /** Tandai gambar (svg/img) yang tergambar 0×0 atau gagal dimuat. */
+  function check() {
+    let bad = 0, n = 0;
+    document.querySelectorAll('.galCard').forEach(c => {
+      const errs = [];
+      c.querySelectorAll('svg, img').forEach(e => {
+        if (e.parentElement.closest('svg')) return;
+        n++;
+        const r = e.getBoundingClientRect(), cls = e.getAttribute('class') || e.tagName.toLowerCase();
+        if (r.width < 2 || r.height < 2) errs.push(`${cls}: ${Math.round(r.width)}×${Math.round(r.height)}`);
+        else if (e.tagName === 'IMG' && e.complete && !e.naturalWidth) errs.push(`${cls}: gagal dimuat`);
+      });
+      if (errs.length) { bad++; c.classList.add('bad'); c.querySelector('.err').textContent = 'Gambar bermasalah: ' + errs.join(', '); }
+    });
+    const cards = document.querySelectorAll('.galCard').length;
+    $('sum').textContent = `${cards} kartu, ${n} gambar · ` + (bad ? `${bad} kartu bermasalah (merah)` : 'semua gambar tampil ✔') +
+      ` · ${navigator.userAgent.match(/(iPad|iPhone|Android|Windows|Mac OS X)[^;)]*/)?.[0] || ''}`;
+    $('sum').classList.toggle('bad', !!bad);
+  }
+
+  $('kelasBtns').innerHTML = [0, ...Object.keys(D.byKelas).map(Number)].map(k => `<button data-k="${k}">${k ? 'Kelas ' + k : 'Semua'}</button>`).join(' ');
+  $('kelasBtns').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    kelas = +b.dataset.k;
+    document.querySelectorAll('#kelasBtns button').forEach(x => x.classList.toggle('on', x === b));
+    render();
+  });
+  $('btnWide').addEventListener('click', () => { wide = !wide; $('btnWide').classList.toggle('on', wide); render(); });
+  $('btnAgain').addEventListener('click', render);
+  document.querySelector('#kelasBtns button').classList.add('on');
+  render();
+})();
+</script>
+</body>
+</html>

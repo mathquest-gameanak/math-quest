@@ -19,6 +19,8 @@ else MQ.Create.open('home');
 
 /* Main offline (PWA): daftarkan service worker jika diizinkan (HTTPS / localhost).
    Di tempat yang tidak mengizinkan (mis. pratinjau artifact), gagal diam-diam: game tetap jalan online. */
+// minta simpanan permanen agar browser tidak menghapus progress bila game lama tidak dibuka (Safari: 7 hari)
+try { const st = navigator.storage; if (st && st.persist) st.persisted().then(p => p || st.persist()).catch(() => {}); } catch (e) { /* - */ }
 if ('serviceWorker' in navigator && window.isSecureContext) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
   // Versi baru terpasang → muat ulang sekali agar langsung dipakai (tidak perlu buka aplikasi dua kali).

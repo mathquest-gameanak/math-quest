@@ -129,10 +129,13 @@ MQ.State = (() => {
 
   const save = () => MQ.Save.save(S);
 
+  /** Catat satu jawaban di statistik jenis soal: total benar/salah + 20 jawaban terakhir (r, untuk soal menyesuaikan kelemahan). */
+  const mark = (st, ok) => { if (ok) st.b++; else st.s++; st.r = ((st.r || '') + (ok ? '1' : '0')).slice(-((MQ.Balance.adapt || {}).recentN || 20)); };
+
   /** Nama item beserta tingkatnya, mis. "Pedang Kayu +2". */
   const itemName = id => items[id].name + (upLevel(id) ? ` +${upLevel(id)}` : '');
 
-  return {S, POINTS_PER_LEVEL, itemPower, heroPower, upLevel, upSteps, upBonus, itemName, maxHp, atk, def, critChance, critMul, xpNeed, bonusFor, effect, gear, addXp, spendPoint,
+  return {S, mark, POINTS_PER_LEVEL, itemPower, heroPower, upLevel, upSteps, upBonus, itemName, maxHp, atk, def, critChance, critMul, xpNeed, bonusFor, effect, gear, addXp, spendPoint,
           count, addItem, removeItem, equip, unequip, isEquipped, unlocked, mainFields, shards, save, modeList, modeOpen, storyMode, unlockedIn, examId, bukaSemua,
           today, dateKey, logDay, setTowerBuff};
 })();

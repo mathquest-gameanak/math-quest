@@ -595,5 +595,11 @@ Baca file ini + `GDD.md` di awal setiap sesi kerja. Perbarui setelah setiap taha
 - Gambar bangun tunggal ("Ada berapa sisi?", titik sudut, nama bangun, kubus) tidak tampil di iPad: SVG tanpa ukuran CSS digambar 0×0 oleh Safari. Diberi 70×70 di `#qView` & `.lvVis`. SW `mq-v121`.
 - Scan: semua kelas SVG di visuals.js punya aturan ukuran di tiap wadah; 52 pembuat soal × 5 batas angka tanpa macet/error (Node); 850 gambar soal + petunjuk di ukuran HP & iPad tidak menutupi tombol jawaban; papan nama monster ada di lapisan arena (z 0) sehingga tidak bisa menutupi jawaban. Bug tombol kiri atas Perpustakaan Tua tetap belum bisa diulang; perlu detail dari anak (soal apa, ditekan berkali-kali atau sekali).
 
+### 2026-12-22 — Soal menyesuaikan kelemahan, pengaman simpanan, alat uji, ikon pengganti emoji
+- **Soal menyesuaikan kelemahan** (GDD §5, `balance.adapt`): `stats[jenis].r` = 20 jawaban terakhir (simpanan v15, dicatat lewat `State.mark` di pertarungan, peti, Latihan Teman, Kelas). Pertarungan biasa memilih jenis soal berbobot kelemahan (`Questions.make(spec, {adapt: true})`); soal salah diulang 2 soal kemudian dengan angka baru + tulisan 🔁. Ujian tidak ikut. Diuji: soal `hitung` salah di soal ke-1 muncul lagi di soal ke-4.
+- **Pengaman simpanan** (GDD §8): `navigator.storage.persist()` saat game dibuka; Data Permainan menampilkan umur cadangan (`S.backupAt`) + saran pasang di Layar Utama; titik merah di tombol Orang Tua bila Lv ≥ 5 dan cadangan > 7 hari.
+- **Alat uji**: `node tools/uji-soal.js [n]` (spesifikasi asli semua peta & dungeon; jawaban ada di pilihan, tanpa kembar, tanpa undefined/NaN, tanpa macet; 144 pasangan × 300 = 43.200 soal aman) dan `tools/galeri.html` (semua jenis soal + petunjuk dengan CSS game, kartu merah bila gambar 0×0; untuk dibuka di iPad).
+- **Ikon pengganti emoji** (GDD §9, `js/emoji.js`): 98 emoji (86%+ pemakaian, termasuk semua ikon area peta) jadi ikon pixel 16×16; pengamat DOM menukar otomatis. Efek ketik cutscene memotong per karakter utuh (emoji tidak jadi kotak sesaat). Diuji semua layar: tidak ada ikon 0×0, tanpa error baru. SW `mq-v122`.
+
 ## Catatan dari anak (isi setelah anak bermain)
 - 2026-11-24: terasa kurang menantang → ditambah HP & serangan musuh berwaktu.

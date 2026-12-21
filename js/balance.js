@@ -137,6 +137,10 @@ MQ.Balance = {
     soft: 1,          // damage musuh dibagi (pengali waktu ^ soft): pola/ukur ×2 → damage 50%, cerita/teka ×3 → 33%
     slow: 0           // bar serangan musuh dibagi (pengali waktu ^ slow): 0 = kecepatan tetap normal (pilihan orang tua 2026-11-26)
   },
+  /* Soal menyesuaikan kelemahan (2026-12-22, GDD §5): jenis soal dipilih berbobot dari 20 jawaban terakhir per jenis.
+     bobot = 1 + boost × (salah / jumlah), hanya bila sudah ≥ minN jawaban; jenis yang belum dikenal bobot 1.
+     Soal yang salah diulang (jenis sama, angka baru) setelah `retryAfter` soal lain; antrean maks `retryMax`. Ujian tidak ikut. */
+  adapt: {recentN: 20, minN: 5, boost: 2, retryAfter: 2, retryMax: 3},
   /* Peti Teka-teki (2026-11-26): kadang muncul di jalur area setelah titik 2 / titik 4. Soal teka-teki TANPA waktu;
      salah = coba lagi (tanpa hukuman), hadiah penuh bila benar pada percobaan pertama. Paling banyak 1 peti per jalan. */
   chest: {

@@ -72,7 +72,7 @@ MQ.Parent = (() => {
       ? weak.map(sk => `${Questions.NAMES[sk.k] || sk.k} masih ${sk.p}% benar: ajak berlatih di ${whereKind(sk.k)}.`).join(' ')
       : skills.length ? 'Bagus! Semua jenis soal yang sudah cukup sering dikerjakan berada di atas 70% benar.' : 'Belum ada saran.';
 
-    renderSettings(); renderLimits();
+    renderSettings(); renderLimits(); renderBackupAge();
     const n = MQ.Tuner ? MQ.Tuner.changedCount() : 0;
     $('tunBadge').textContent = n ? `${n} angka sedang diubah` : '';
   }
@@ -164,10 +164,30 @@ MQ.Parent = (() => {
 
   /* ===== Data permainan: cadangkan, pulihkan, hapus ===== */
   const msg = t => ($('dataMsg').textContent = t);
+  const DAY_MS = 864e5;
+  /** Perlu diingatkan mencadangkan? (sudah main cukup lama dan cadangan terakhir > 7 hari / belum pernah) */
+  const backupDue = () => S.level >= 5 && Date.now() - (S.backupAt || 0) > 7 * DAY_MS;
+  const backedUp = () => { S.backupAt = Date.now(); State.save(); renderBackupAge(); };
+  /** Umur cadangan + apakah browser menjamin simpanan tidak dihapus (navigator.storage.persisted). */
+  function renderBackupAge() {
+    const el = $('backupAge');
+    if (!el) return;
+    const d = S.backupAt ? Math.floor((Date.now() - S.backupAt) / DAY_MS) : -1;
+    const age = d < 0 ? 'belum pernah' : d === 0 ? 'hari ini' : `${d} hari lalu`;
+    el.classList.toggle('due', backupDue());
+    const base = `💾 Cadangan terakhir: ${age}.` + (backupDue() ? ' Sebaiknya cadangkan sekarang.' : '');
+    el.textContent = base;
+    const st = navigator.storage;
+    if (st && st.persisted) st.persisted().then(ok => {
+      const home = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+      if (!ok && !home) el.textContent = base + ' Simpanan bisa terhapus browser bila lama tidak dibuka: pasang game di Layar Utama.';
+    }).catch(() => {});
+  }
   $('btnBackupCopy').addEventListener('click', async () => {
     State.save();
     const code = MQ.Save.exportCode();
     $('backupText').value = code;
+    backedUp();
     try { await navigator.clipboard.writeText(code); msg('Kode cadangan disalin. Simpan di catatan/WhatsApp.'); }
     catch (e) { $('backupText').select(); msg('Kode ada di kotak di atas. Tekan lama untuk menyalin.'); }
   });
@@ -180,7 +200,7 @@ MQ.Parent = (() => {
       a.download = `math-quest-cadangan-${State.today()}.txt`;
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-      msg('File cadangan diunduh.');
+      backedUp(); msg('File cadangan diunduh.');
     } catch (e) { msg('Tidak bisa mengunduh di sini. Pakai "Salin kode cadangan".'); }
   });
   /** Pulihkan lalu muat ulang game agar semua layar memakai data baru. */
@@ -238,5 +258,5 @@ MQ.Parent = (() => {
       cb2: () => { MQ.Save.reset(); msg('Semua progress dihapus. Memuat ulang...'); setTimeout(() => location.reload(), 600); }});
   });
 
-  return {};
+  return {backupDue};
 })();

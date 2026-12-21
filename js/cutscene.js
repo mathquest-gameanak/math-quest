@@ -98,10 +98,11 @@ MQ.Cutscene = (() => {
     fullText = st.text.replace(/\{nama\}/g, heroName());
     els.text.textContent = '';
     let i = 0;
+    const chars = Array.from(fullText); // per karakter utuh: emoji (2 unit UTF-16) tidak terpotong jadi kotak sesaat
     clearInterval(typing);
     typing = setInterval(() => {
-      i += 1; els.text.textContent = fullText.slice(0, i);
-      if (i >= fullText.length) { clearInterval(typing); typing = null; }
+      i += 1; els.text.textContent = chars.slice(0, i).join('');
+      if (i >= chars.length) { clearInterval(typing); typing = null; }
     }, 28);
     // Suara
     stopVoice();

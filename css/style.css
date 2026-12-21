@@ -875,6 +875,10 @@ body.skinK #scr-battle #mName, body.skinK #scr-battle #mName2 { color: #f4f4f4; 
 img[data-ui], #musicIco { image-rendering: pixelated; }
 .sideBtn img { width: 40px; height: 40px; filter: drop-shadow(2px 2px 0 #1a1c2c88); }
 .parentBtn img { width: 30px; height: 30px; }
+.parentBtn { position: relative; }
+.parentBtn.due::after { content: ''; position: absolute; top: -6px; left: -6px; width: 13px; height: 13px; background: #e43b44; border: 2px solid #f4f4f4; border-radius: 50%; box-shadow: 0 0 0 2px #1a1c2c; }
+.backupAge { font-size: 13px; font-weight: 800; margin: 4px 0 6px; }
+.backupAge.due { color: #ffcd75; }
 .tabbar img[data-ui] { width: 34px; height: 34px; }
 .who img[data-ui] { background: #29366f; padding: 2px; }
 
@@ -1367,3 +1371,7 @@ svg.frac { width: 150px; height: auto; }
 .tmGo { position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 2; }
 .tmGo .dGo { position: static; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px; }
 .tmGo .dGo small { font-size: 13px; font-weight: 800; color: #fff3b0; opacity: .9; }
+
+/* Ikon pixel pengganti emoji (js/emoji.js): ukuran ikut huruf di sekitarnya, tidak bisa diketuk (ketukan ke tombolnya) */
+img.emo { display: inline-block; width: 1.2em !important; height: 1.2em !important; min-width: 0 !important; max-width: none !important; max-height: none !important;
+  margin: 0 .04em; padding: 0; border: 0; vertical-align: -0.22em; image-rendering: pixelated; pointer-events: none; background: none; box-shadow: none; }

@@ -743,8 +743,23 @@ MQ.Questions = (() => {
 
   /** Membuat satu soal dari spesifikasi { kinds[], max, mulA?, mulB? }. */
   /** Buat soal; q.time = pengali waktu jenisnya (balance.js think.time), q.think = soal pikir (tanpa buru-buru). */
-  const make = spec => {
-    const q = GEN[pick(spec.kinds)](spec), T = MQ.Balance && MQ.Balance.think;
+  /** Bobot jenis soal dari 20 jawaban terakhir (balance.js adapt): makin sering salah, makin sering muncul. */
+  const weakWeight = k => {
+    const A = MQ.Balance && MQ.Balance.adapt, st = MQ.State && MQ.State.S.stats[k];
+    const r = (st && st.r) || '';
+    if (!A || r.length < A.minN) return 1;
+    return 1 + A.boost * (r.split('0').length - 1) / r.length;
+  };
+  const pickKind = (kinds, adapt) => {
+    if (!adapt || kinds.length < 2) return pick(kinds);
+    const w = kinds.map(weakWeight), sum = w.reduce((x, y) => x + y, 0);
+    let t = Math.random() * sum;
+    for (let i = 0; i < kinds.length; i++) if ((t -= w[i]) < 0) return kinds[i];
+    return kinds[kinds.length - 1];
+  };
+  /** opt.adapt: pilih jenis berbobot kelemahan anak (pertarungan biasa, bukan ujian). */
+  const make = (spec, opt = {}) => {
+    const q = GEN[pickKind(spec.kinds, opt.adapt)](spec), T = MQ.Balance && MQ.Balance.think;
     q.time = (T && T.time[q.kind]) || 1;
     q.think = !!T && q.time >= T.from;
     return q;
@@ -758,5 +773,5 @@ MQ.Questions = (() => {
                  susun: 'Menyusun bangun', belasan: 'Bilangan 11–20', dobel: 'Dobel', data: 'Diagram gambar', turus: 'Tabel turus',
                  ratusan: 'Ratusan', nilai: 'Nilai tempat', lompat: 'Loncat 10 & 100', bersusun: 'Tambah bersusun', hitungCepat: 'Berhitung cepat', kurangSusun: 'Kurang bersusun', kurangCepat: 'Mengurang cepat', cm: 'Panjang (cm & m)', air: 'Banyaknya air (L & dL)', jam: 'Membaca jam', durasi: 'Lama waktu', uang: 'Uang', kaliArti: 'Arti perkalian', kaliTabel: 'Perkalian', kaliCerita: 'Cerita perkalian', kaliPola: 'Pola perkalian', segi: 'Segitiga & segiempat', kotak: 'Kubus & balok', ribuan: 'Bilangan sampai 10.000', pecahan: 'Pecahan', bagi: 'Pembagian', bagiSisa: 'Pembagian bersisa', bagiCerita: 'Cerita 2 langkah', susunBesar: 'Tambah bersusun besar', kurangBesar: 'Kurang bersusun besar', kaliAturan: 'Aturan perkalian', kaliPuluhan: 'Puluhan × satuan', berat: 'Berat (g & kg)'};
 
-  return {make, GEN, NAMES, maxFor, specForLevel, nearChoices};
+  return {make, GEN, NAMES, maxFor, specForLevel, nearChoices, weakWeight};
 })();

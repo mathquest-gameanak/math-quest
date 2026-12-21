@@ -202,11 +202,11 @@ MQ.Kiki = (() => {
     if (btn.disabled) return;
     const q = run.q, st = S.stats[q.kind] || (S.stats[q.kind] = {b: 0, s: 0});
     if (v !== q.ans) {
-      st.s++; State.logDay('s', 1); sfx().wrong(); btn.classList.add('salah'); btn.disabled = true;
+      State.mark(st, 0); State.logDay('s', 1); sfx().wrong(); btn.classList.add('salah'); btn.disabled = true;
       const h = q.hint && q.hint(); if (h) $('kikiHint').innerHTML = h;
       return;
     }
-    st.b++; State.logDay('b', 1); if (MQ.Daily) MQ.Daily.onCorrect();
+    State.mark(st, 1); State.logDay('b', 1); if (MQ.Daily) MQ.Daily.onCorrect();
     P().seen[q.kind] = today();
     sfx().correct(); btn.classList.add('benar');
     $('kikiAns').querySelectorAll('button').forEach(b => (b.disabled = true));

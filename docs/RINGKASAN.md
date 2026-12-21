@@ -1,6 +1,6 @@
 # Math Quest — Ringkasan Proyek (untuk memulai sesi baru)
 
-_Terakhir diperbarui: 2026-12-15 · versi `mq-v121`_
+_Terakhir diperbarui: 2026-12-22 · versi `mq-v122`_
 
 ## Inti
 Game RPG matematika pixel art 2D (PWA, Bahasa Indonesia) untuk anak SD, dimulai dari **Kelas 1**. Dibuat ayah untuk anaknya, kelak **dijual**.
@@ -31,13 +31,16 @@ Game RPG matematika pixel art 2D (PWA, Bahasa Indonesia) untuk anak SD, dimulai 
 - **🏡 Desa yang bisa dijelajahi** (tombol "Jalan-jalan" di Beranda, `desa.js`): ketuk untuk berjalan, ketuk bangunan untuk masuk Toko/Kelas/Pandai Besi/Misi/Buku/Medali/Kiki/Peta/Dungeon; bangunan Bangun Desa muncul di lahannya.
 - Orang Tua (gerbang soal perkalian): laporan, target harian, batas main/hari, jam tidur, uang saku 500 koin/minggu, cadangan simpanan, 🧪 Atur Angka.
 - iPad: viewport khusus tablet (penuh lebar).
+- Soal menyesuaikan kelemahan anak (20 jawaban terakhir per jenis, soal salah diulang), pengingat cadangan, ikon pixel pengganti emoji (`js/emoji.js`).
+- Alat uji: `node tools/uji-soal.js` dan `tools/galeri.html` (buka di iPad/HP).
 
 ## Rencana lanjutan (urutan saran)
 1. **Kelas 3: sisa pekerjaan** (lihat Status). Peta 7 paling cepat (soal `berat` + timbangan sudah ada).
-2. **Uji di iPad/HP asli.** Bug iPad 2026-12-09 (gambar bangun 0×0 di Safari) sudah diperbaiki; scan 2026-12-15 tidak menemukan gambar lain tanpa ukuran. Bug tombol kiri atas Perpustakaan Tua belum bisa diulang.
+2. **Uji di iPad/HP asli** (buka `…/math-quest/tools/galeri.html` di iPad). Bug iPad 2026-12-09 (gambar bangun 0×0 di Safari) sudah diperbaiki; scan 2026-12-15 tidak menemukan gambar lain tanpa ukuran. Bug tombol kiri atas Perpustakaan Tua belum bisa diulang.
 3. **Persiapan jual:** uji coba keluarga lain, versi gratis (2 area) + kode lisensi tanpa server, nama game final, beberapa profil anak, bahan iklan.
 4. **Menunggu user:** suara pujian ElevenLabs (`docs/SUARA-PUJIAN.md`), titik simpan menara tiap 50 tingkat, balance menara (jangan diubah dulu).
-5. **Bahasa Inggris** (±2–3 sesi), opsional: misi dunia nyata, gambar ulang benda hitungan.
+5. **Saran 2026-12-22 yang belum:** soal "ketik sendiri" (papan angka) untuk Kelas 2–3, bintang penguasaan per jenis soal, bos dengan fase/perisai, ringkasan mingguan untuk orang tua, kenalan jenis soal baru.
+6. **Bahasa Inggris** (±2–3 sesi), opsional: misi dunia nyata, gambar ulang benda hitungan.
 
 ## Catatan kerja
 - Uji di ukuran HP 375×812 (dan 564×812 + `html.tablet` untuk iPad).
