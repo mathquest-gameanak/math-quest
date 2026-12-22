@@ -95,6 +95,8 @@ MQ.UI = (() => {
     $('ovBtn').textContent = o.btn || 'Oke'; cb1 = o.cb || null;
     $('ovBtn2').hidden = !o.btn2; $('ovBtn2').textContent = o.btn2 || ''; cb2 = o.cb2 || null;
     $('overlay').hidden = false;
+    const t = $('ovTitle'); // judul panjang (mis. "Soal baru: Cerita Bentuk 2 Langkah!"): kecilkan sampai muat di pita
+    for (let px = parseFloat(getComputedStyle(t).fontSize); px > 11 && t.scrollWidth > t.clientWidth + 1;) t.style.fontSize = (px -= 1) + 'px';
   }
   function quiz(o) {
     overlay(Object.assign({}, o, {btn: 'Batal', cb: null, btn2: null}));

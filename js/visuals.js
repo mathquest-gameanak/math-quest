@@ -315,7 +315,26 @@ MQ.Vis = (() => {
     return svg('0 0 64 48', row(2, n1, k1, '#ef7d57') + row(26, n2, k2, '#41a6f6'), 'frac pair');
   }
 
-  return {clock, scale, bars, frac, pie, fracPair, queue, groups, frameMix, tens20, hintMake10, shapeC, shapeRow, split, pieces, FRUITS, fruit, picto, tally, tallyTable,
+  /** Lingkaran (Kelas 3): mode 'r' = jari-jari, 'd' = diameter, 'p' = titik pusat, diberi warna merah; label = panjang garis (opsional). */
+  function circ(mode, label) {
+    const R = '#e43b44', ln = (x1, x2) => `<line x1="${x1}" y1="26" x2="${x2}" y2="26" stroke="${R}" stroke-width="2.6" stroke-linecap="round"/>`;
+    let inner = `<circle cx="26" cy="26" r="21" fill="#a6f4f9" stroke="${K}" stroke-width="2.4"/>`;
+    if (mode === 'r') inner += ln(26, 47);
+    if (mode === 'd') inner += ln(5, 47);
+    inner += `<circle cx="26" cy="26" r="${mode === 'p' ? 3 : 2}" fill="${mode === 'p' ? R : K}"/>`;
+    if (label !== undefined) inner += `<text x="${mode === 'r' ? 36.5 : 26}" y="21" text-anchor="middle" font-size="10" font-weight="900" fill="${K}">${label}</text>`;
+    return svg('0 0 52 52', `<g shape-rendering="auto">${inner}</g>`, 'circ');
+  }
+  /** Segitiga (Kelas 3): type 'samaSisi' | 'samaKaki' | 'sembarang'; L = [kiri, kanan, alas] (angka atau '?', boleh kosong). */
+  const TRI = {samaSisi: [[36, 4], [12, 44], [60, 44]], samaKaki: [[36, 2], [22, 44], [50, 44]], sembarang: [[24, 6], [10, 44], [56, 44]]};
+  function tri(type, L = []) {
+    const [[tx, ty], [lx, ly], [rx, ry]] = TRI[type], T = (x, y, a, v) => v === undefined ? '' :
+      `<text x="${x}" y="${y}" text-anchor="${a}" font-size="11" font-weight="900" fill="${v === '?' ? '#e43b44' : K}">${v}</text>`;
+    return svg('0 0 72 56', `<rect x="0" y="0" width="72" height="56" fill="#f4f4f4"/><g shape-rendering="auto"><polygon points="${tx},${ty} ${lx},${ly} ${rx},${ry}" fill="#ffcd75" stroke="${K}" stroke-width="2.4" stroke-linejoin="round"/>` +
+      T((tx + lx) / 2 - 4, (ty + ly) / 2 + 3, 'end', L[0]) + T((tx + rx) / 2 + 4, (ty + ry) / 2 + 3, 'start', L[1]) + T((lx + rx) / 2, 55, 'middle', L[2]) + '</g>', 'tri');
+  }
+
+  return {clock, scale, bars, frac, pie, fracPair, circ, tri, queue, groups, frameMix, tens20, hintMake10, shapeC, shapeRow, split, pieces, FRUITS, fruit, picto, tally, tallyTable,
           count, SHAPES, shape, COLORS, token, patternRow, pencils, ruler, lidi, story, bar, bond, tenFrame,
           hintAdd, hintSub, hintCompare, hintCount, hintTens, hintLine, hintRuler, hintBond, hintTen, hintBar, hintBar2, hintSeq, hintNote, hintEqual};
 })();

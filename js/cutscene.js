@@ -50,7 +50,7 @@ MQ.Cutscene = (() => {
                  seribu: 'k2ribu', k2susun: 'k2susun', k2kurang: 'k2kurang', k2ukur: 'k2ukur', k2waktu: 'k2waktu', // Kelas 2: latar cerita = latar pertarungan petanya
                  k2kali1: 'k2kali1', k2kali2: 'k2kali2', k2bangun: 'k2bangun', k2pecahan: 'k2pecahan',
                  k2pabrik: 'k2pabrik', k2menaraJam: 'k2menaraJam', k2guaPetir: 'k2guaPetir', k2istanaSalju: 'k2istanaSalju',
-                 k3ribu: 'k3ribu', k3susun: 'k3susun', k3kali: 'k3kali', k3bagi: 'k3bagi', k3sisa: 'k3sisa', k3timbang: 'k3timbang', k3waktu: 'k3waktu', k3pecahan: 'k3pecahan'}; // Kelas 3
+                 k3ribu: 'k3ribu', k3susun: 'k3susun', k3kali: 'k3kali', k3bagi: 'k3bagi', k3sisa: 'k3sisa', k3timbang: 'k3timbang', k3waktu: 'k3waktu', k3pecahan: 'k3pecahan', k3bentuk: 'k3bentuk'}; // Kelas 3
   let bgT0 = 0, lastBg = 0;
   const csScale = () => Math.max(3, Math.min(6, Math.round(els.stage.clientWidth / 110)));
   function paintBg(ms) {

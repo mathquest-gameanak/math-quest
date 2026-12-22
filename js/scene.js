@@ -89,6 +89,9 @@ MQ.Scene = (() => {
     // Laguna Pecahan: air hijau toska yang tenang, gosong pasir, karang merah jambu
     k3pecahan: T({sky: ['#5ab4e6', '#6cc0ea', '#80cbee', '#97d7f1', '#b2e3f4'], far: ['#257179', '#38b764'], mid: ['#41a6f6', '#73eff7'],
                   tree: ['#b06fd0', '#f4a3c8', '#5d275d'], treeShape: 'karang', trees: 0.6, grass: ['#73eff7', '#a6f4f9'], path: ['#ffe4c4', '#fff3b0', '#d4a373'], deco: 'shells', sign: '#ffcd75'}),
+    // Pulau Bentuk: pantai siang, batu bulat (bola) & batu segitiga di antara pohon kelapa
+    k3bentuk: T({sky: ['#41a6f6', '#5ab4e6', '#73c8f0', '#94d8f4', '#b4e8f6'], far: ['#3b5dc9', '#73eff7'], mid: ['#e8c49a', '#fff3b0'],
+                 tree: ['#ef7d57', '#ffcd75', '#b13e53'], treeShape: 'bentuk', trees: 0.5, grass: ['#e8c49a', '#ffe4c4'], path: ['#ffe4c4', '#fff3b0', '#d4a373'], deco: 'shells', sign: '#ffcd75'}),
     // Bukit Timbang: bukit rumput berbatu, neraca-neraca kayu di antara batu besar
     k3timbang: T({sky: ['#7ec4e8', '#8ccbea', '#9fd4ee', '#b4def2', '#cde9f5'], far: ['#38b764', '#7fdc84'], mid: ['#5a9e4a', '#8fbf6a'],
                   tree: ['#566c86', '#94b0c2', '#ab5236'], treeShape: 'neraca', trees: 0.55, grass: ['#8fbf6a', '#a7f070'], path: ['#d4a373', '#e8c49a', '#ab5236'], deco: 'rocks', sign: '#ffcd75'})
@@ -192,6 +195,13 @@ MQ.Scene = (() => {
         [[-6, 0.45], [5, 0.65], [-4, 0.8]].forEach(([dx, f], i) => { const yy = y - Math.round(hgt * f), x0 = Math.min(sx, sx + dx), w = Math.abs(dx) + 1;
           R(K, x0 - 1, yy - 1, w + 2, 3); R(c, x0, yy, w, 1); R(K, sx + dx - 1, yy - 6 + i, 3, 6 - i); R(c, sx + dx, yy - 5 + i, 1, 5 - i); });
         circle(sx, y - hgt - 1, 2, K); circle(sx, y - hgt - 1, 1, c); break; }
+      case 'bentuk': // Pulau Bentuk: batu bola, batu segitiga, pohon kelapa bergantian
+        if (k % 3 === 0) { circle(sx, y - 7, 7, K); circle(sx, y - 7, 6, d); circle(sx - 2, y - 9, 2, '#fff3b0'); break; }
+        if (k % 3 === 1) { for (let i = 0; i <= 12; i++) { R(K, sx - i - 1, y - 13 + i, 2 * i + 3, 1); if (i && i < 12) { R(l, sx - i, y - 13 + i, 2 * i + 1, 1); R(t, sx + Math.ceil(i / 2), y - 13 + i, Math.floor(i / 2) + 1, 1); } } break; }
+        { const lean = k % 2 ? 1 : -1; for (let i = 0; i < 18; i++) R(i % 4 ? '#ab5236' : '#6d4b27', sx + Math.round(lean * i * i / 60), y - i, 2, 1);
+          const tx = sx + Math.round(lean * 5.4), ty = y - 18; [[-7, 1], [-4, -1], [1, -2], [4, 0], [6, 2]].forEach(([dx, dy]) => { R(K, tx + dx - 1, ty + dy - 1, 5, 3); R('#38b764', tx + dx, ty + dy, 3, 1); R('#a7f070', tx + dx, ty + dy + 1, 2, 1); });
+          R('#5d3a28', tx, ty + 1, 2, 2); }
+        break;
       case 'neraca': // batu besar, tiap ketiga diganti neraca kayu (tiang, lengan, dua piring)
         if (k % 3) { circle(sx, y - r + 2, r + 1, K); circle(sx, y - r + 2, r, d); circle(sx - 2, y - r, r - 2, l); break; }
         R(K, sx - 2, y - 24, 4, 24); R(t, sx - 1, y - 23, 2, 23); R(K, sx - 5, y - 2, 10, 2);

@@ -94,7 +94,17 @@
     $('grid').innerHTML = html.join('');
     $('grid').style.setProperty('--cw', wide ? '564px' : '375px');
     document.documentElement.classList.toggle('tablet', wide);
+    document.querySelectorAll('#grid #answers').forEach(fitWords); // sama seperti pertarungan (screens.js fitWords)
     setTimeout(check, 600); // tunggu gambar sprite termuat
+  }
+  /** Salinan MQ.UI.fitWords (screens.js tidak dimuat di sini): kecilkan huruf jawaban kata sampai muat, semua tombol sama besar. */
+  function fitWords(box) {
+    const bs = [...box.querySelectorAll('.ans.word')];
+    let min = 99;
+    bs.forEach(b => { b.style.fontSize = ''; let px = parseFloat(getComputedStyle(b).fontSize);
+      while (px > 11 && (b.scrollWidth > b.clientWidth + 1 || b.scrollHeight > b.clientHeight + 1)) b.style.fontSize = (px -= 1) + 'px';
+      min = Math.min(min, px); });
+    bs.forEach(b => { b.style.fontSize = min + 'px'; });
   }
   /** Tandai gambar (svg/img) yang tergambar 0×0 atau gagal dimuat. */
   function check() {
@@ -108,6 +118,7 @@
         if (r.width < 2 || r.height < 2) errs.push(`${cls}: ${Math.round(r.width)}×${Math.round(r.height)}`);
         else if (e.tagName === 'IMG' && e.complete && !e.naturalWidth) errs.push(`${cls}: gagal dimuat`);
       });
+      c.querySelectorAll('.ans.word').forEach(b => { if (b.scrollWidth > b.clientWidth + 1) errs.push(`kata keluar tombol: ${b.textContent}`); });
       if (errs.length) { bad++; c.classList.add('bad'); c.querySelector('.err').textContent = 'Gambar bermasalah: ' + errs.join(', '); }
     });
     const cards = document.querySelectorAll('.galCard').length;

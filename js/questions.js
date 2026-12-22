@@ -831,6 +831,88 @@ MQ.Questions = (() => {
       `${who} punya ${x} ${X}. ${fracName(k, n)} ${verb}. ${left ? 'Sisanya' : `Yang ${verb}`} berapa ${X}?`, ans, [u, left ? eat : x - eat, x - u, k * n].filter(v => v !== ans && v > 0), 1), bar);
   };
 
+  /* ===== KELAS 3 — Bab 9: Lingkaran, segitiga & bilangan □ ===== */
+  /** Lingkaran & bola: jari-jari ↔ diameter, nama bagian lingkaran, benda berbentuk lingkaran atau bola. */
+  GEN.lingkaran = () => {
+    const t = pick([0, 0, 1, 1, 2, 2, 3, 4]);
+    const note = () => V().hintNote('Diameter = 2 × jari-jari. Jari-jari = diameter : 2.');
+    if (t === 0) { const r = rand(2, 12);
+      return hint(numQ('lingkaran', `Jari-jari ${r} cm. Diameter?`, `Jari-jarinya ${r} sentimeter. Diameternya berapa sentimeter?`, 2 * r, [r, r + 2, 4 * r].filter(v => v !== 2 * r), 1, V().circ('r', r)),
+        () => V().hintNote(`Diameter = 2 jari-jari: ${r} + ${r} = ${2 * r} cm.`)); }
+    if (t === 1) { const d = rand(2, 12) * 2;
+      return hint(numQ('lingkaran', `Diameter ${d} cm. Jari-jari?`, `Diameternya ${d} sentimeter. Jari-jarinya berapa sentimeter?`, d / 2, [d, 2 * d, d / 2 + 2].filter(v => v !== d / 2), 1, V().circ('d', d)),
+        () => V().hintNote(`Jari-jari = setengah diameter: ${d} : 2 = ${d / 2} cm.`)); }
+    if (t === 2) { const m = pick(['r', 'd', 'p']), ans = {r: 'Jari-jari', d: 'Diameter', p: 'Titik pusat'}[m];
+      return hint(textQ('lingkaran', m === 'p' ? 'Titik merah namanya?' : 'Garis merah namanya?', m === 'p' ? 'Titik merah di tengah lingkaran namanya apa?' : 'Garis merah ini namanya apa?',
+        ans, ['Jari-jari', 'Diameter', 'Titik pusat', 'Sisi'], V().circ(m)),
+        () => V().hintNote('Titik pusat = titik tengah. Jari-jari = dari titik pusat ke tepi. Diameter = dari tepi ke tepi lewat titik pusat.')); }
+    if (t === 3) { const bola = rand(0, 1), B = ['Kelereng', 'Jeruk', 'Bola sepak', 'Semangka'], L = ['Koin', 'Piring', 'Roda', 'Jam dinding', 'Tutup botol'];
+      return hint(textQ('lingkaran', bola ? 'Benda berbentuk bola?' : 'Benda berbentuk lingkaran?', bola ? 'Benda mana yang berbentuk bola?' : 'Benda mana yang berbentuk lingkaran?',
+        pick(bola ? B : L), shuffle(bola ? L : B).slice(0, 3)),
+        () => V().hintNote('Lingkaran itu datar, seperti koin. Bola itu bulat ke segala arah, bisa menggelinding, seperti kelereng.')); }
+    return hint(numQ('lingkaran', 'Diameter = ? × jari-jari', 'Diameter sama dengan berapa kali jari-jari?', 2, [1, 3, 4], 1, V().circ('d')), note);
+  };
+  /** Segitiga sama sisi, sama kaki, sembarang: nama, sisi yang belum diketahui, keliling, ciri-ciri. */
+  const TRI_N = {samaSisi: 'Sama sisi', samaKaki: 'Sama kaki', sembarang: 'Sembarang'};
+  const triSides = type => {
+    if (type === 'samaSisi') { const s = rand(3, 12); return [s, s, s]; }
+    if (type === 'samaKaki') { const k = rand(5, 12); let b = rand(2, 12); while (b === k) b = rand(2, 12); return [k, k, b]; }
+    const a = rand(5, 10), b = a + rand(1, 3), c = b + rand(1, 3); return [a, c, b]; // kiri terpendek, kanan terpanjang (seperti gambarnya)
+  };
+  GEN.segitiga = () => {
+    const type = pick(Object.keys(TRI_N)), L = triSides(type), t = pick([0, 0, 1, 2, 2, 3]), sum = L[0] + L[1] + L[2];
+    const ciri = () => V().hintNote('Sama sisi: 3 sisi sama panjang. Sama kaki: 2 sisi sama panjang. Sembarang: semua sisi berbeda.');
+    if (t === 0) return hint(textQ('segitiga', 'Segitiga apa ini?', 'Lihat panjang sisinya. Segitiga apa ini?', TRI_N[type], [...Object.values(TRI_N), 'Persegi'], V().tri(type, L)), ciri);
+    if (t === 1) { const T = type === 'sembarang' ? 'samaKaki' : type, M = T === 'samaSisi' ? triSides(T) : triSides('samaKaki'), ans = M[0];
+      return hint(numQ('segitiga', `Segitiga ${TRI_N[T].toLowerCase()}. Sisi ? (cm)`, `Ini segitiga ${TRI_N[T].toLowerCase()}. Sisi yang bertanda tanya panjangnya berapa sentimeter?`,
+        ans, [M[2], ans + 1, ans + M[2]].filter(v => v !== ans), 1, V().tri(T, T === 'samaSisi' ? [M[0], '?', '?'] : [M[0], '?', M[2]])),
+        () => V().hintNote(T === 'samaSisi' ? `Sama sisi: semua sisi sama, ${ans} cm.` : `Sama kaki: dua sisi miring sama panjang, ${ans} cm.`)); }
+    if (t === 2) return hint(numQ('segitiga', 'Keliling segitiga? (cm)', 'Keliling adalah jumlah panjang semua sisi. Berapa keliling segitiga ini?', sum,
+        [sum - L[2], sum + L[0], L[0] * 3 === sum ? sum + 3 : L[0] * 3].filter(v => v !== sum), 1, V().tri(type, L)),
+      () => V().hintNote(`Keliling = jumlah semua sisi: ${L[0]} + ${L[1]} + ${L[2]} = ${sum} cm.`));
+    const c = pick(Object.keys(TRI_N));
+    return hint(textQ('segitiga', {samaSisi: '3 sisi sama panjang?', samaKaki: '2 sisi sama panjang?', sembarang: 'Semua sisi berbeda?'}[c],
+      {samaSisi: 'Segitiga yang ketiga sisinya sama panjang namanya apa?', samaKaki: 'Segitiga yang dua sisinya sama panjang namanya apa?', sembarang: 'Segitiga yang semua sisinya berbeda panjang namanya apa?'}[c],
+      TRI_N[c], [...Object.values(TRI_N), 'Persegi']), ciri);
+  };
+  /** Bilangan yang belum diketahui (□): pakai kebalikan operasinya. */
+  GEN.isiKotak = () => {
+    const t = rand(0, 5), b = rand(2, 9), a = rand(2, 10), c = a * b, P = (v, l, col) => ({n: v, label: l, c: col}), Y = '#ffcd75', C = '#73eff7';
+    if (t === 0) return hint(numQ('isiKotak', `□ × ${b} = ${c}`, `Berapa kali ${b} sama dengan ${c}?`, a, [c - b, a + 1, a - 1].filter(v => v !== a), 1),
+      () => V().hintNote(`Kebalikan kali = bagi: □ = ${c} : ${b} = ${a}`));
+    if (t === 1) return hint(numQ('isiKotak', `${a} × □ = ${c}`, `${a} kali berapa sama dengan ${c}?`, b, [c - a, b + 1, b - 1].filter(v => v !== b), 1),
+      () => V().hintNote(`Kebalikan kali = bagi: □ = ${c} : ${a} = ${b}`));
+    if (t === 2) return hint(numQ('isiKotak', `□ : ${b} = ${a}`, `Berapa dibagi ${b} sama dengan ${a}?`, c, [a + b, c + b, c - b].filter(v => v !== c), 1),
+      () => V().hintNote(`Kebalikan bagi = kali: □ = ${a} × ${b} = ${c}`));
+    if (t === 3) return hint(numQ('isiKotak', `${c} : □ = ${a}`, `${c} dibagi berapa sama dengan ${a}?`, b, [c - a, b + 1, b - 1].filter(v => v !== b), 1),
+      () => V().hintNote(`${c} dibagi sama rata jadi ${a}: □ = ${c} : ${a} = ${b}`));
+    const tot = pick([rand(20, 99) * 10, 1000]), x = rand(1, tot / 10 - 1) * 10, y = tot - x;
+    if (t === 4) return hint(bigQ('isiKotak', `□ + ${ribu(x)} = ${ribu(tot)}`, `Berapa tambah ${x} sama dengan ${tot}?`, y, [tot + x, y + 100, y - 100, y + 10]),
+      () => V().hintBar([P(x, ribu(x), Y), P(y, '?', C)], `semua = ${ribu(tot)}`, `□ = ${ribu(tot)} − ${ribu(x)} = ${ribu(y)}`));
+    return hint(bigQ('isiKotak', `□ − ${ribu(x)} = ${ribu(y)}`, `Berapa dikurangi ${x} sama dengan ${y}?`, tot, [y - x, tot + 100, tot - 100, tot + 10]),
+      () => V().hintBar([P(x, ribu(x), Y), P(y, ribu(y), C)], 'semua = ?', `□ = ${ribu(y)} + ${ribu(x)} = ${ribu(tot)}`));
+  };
+  /** Cerita bentuk 2 langkah (bar model): berkeliling taman segitiga, pita di tepi segitiga, koin berjajar, kerang mula-mula. */
+  GEN.bentukCerita = () => {
+    const t = rand(0, 3), P = (v, l, c) => ({n: v, label: l, c}), Y = '#ffcd75', C = '#73eff7', who = pick(['Pipo', 'Kiki', 'Momo']);
+    if (t === 0) { const s = rand(3, 15), k = rand(2, 4), p = 3 * s, ans = p * k;
+      return hint(numQ('bentukCerita', `Taman segitiga sama sisi, sisi ${s} m. ${who} berkeliling ${k} kali. Berapa m?`,
+        `Taman berbentuk segitiga sama sisi, tiap sisi ${s} meter. ${who} berjalan mengelilingi taman ${k} kali. Berapa meter jalannya?`, ans, [p, s * k, p + k].filter(v => v !== ans), 1),
+        () => V().hintBar(Array.from({length: k}, () => P(p, p, Y)), `semua = ${ans} m`, `1) ${s} + ${s} + ${s} = ${p}   2) ${k} × ${p} = ${ans}`)); }
+    if (t === 1) { const kaki = rand(6, 15), alas = rand(3, kaki - 1), p = 2 * kaki + alas, pita = p + rand(1, 6) * 5, ans = pita - p;
+      return hint(numQ('bentukCerita', `Pita ${pita} cm untuk tepi segitiga: kaki ${kaki} cm, alas ${alas} cm. Sisa pita?`,
+        `Pita ${pita} sentimeter dipasang di tepi segitiga sama kaki. Kakinya ${kaki} sentimeter, alasnya ${alas} sentimeter. Sisa pitanya berapa?`, ans, [pita - kaki - alas, p, ans + kaki].filter(v => v !== ans && v > 0), 1),
+        () => V().hintBar([P(p, p, Y), P(ans, '?', C)], `pita = ${pita}`, `1) ${kaki} + ${kaki} + ${alas} = ${p}   2) ${pita} − ${p} = ${ans}`)); }
+    if (t === 2) { const r = rand(1, 5), n = rand(3, 8), d = 2 * r, ans = d * n;
+      return hint(numQ('bentukCerita', `Jari-jari koin ${r} cm. ${n} koin dijajarkan berdempetan. Panjangnya?`,
+        `Jari-jari sebuah koin ${r} sentimeter. ${n} koin dijajarkan berdempetan. Berapa sentimeter panjang jajarannya?`, ans, [r * n, d + n, ans + d].filter(v => v !== ans), 1),
+        () => V().hintBar(Array.from({length: n}, () => P(d, d, Y)), `semua = ${ans} cm`, `1) diameter = 2 × ${r} = ${d}   2) ${n} × ${d} = ${ans}`)); }
+    const k = rand(2, 5), u = rand(3, 9), g = k * u, ans = rand(5, 40), tot = ans + g;
+    return hint(numQ('bentukCerita', `${who} punya □ kerang. Ia dapat ${k} kantong, isi ${u}. Sekarang ${tot}. Mula-mula?`,
+      `${who} punya beberapa kerang. Lalu ia dapat ${k} kantong, tiap kantong isinya ${u}. Sekarang kerangnya ${tot}. Mula-mula berapa?`, ans, [tot - u, g, tot - k].filter(v => v !== ans && v > 0), 1),
+      () => V().hintBar([P(ans, '?', C), P(g, g, Y)], `sekarang = ${tot}`, `1) ${k} × ${u} = ${g}   2) ${tot} − ${g} = ${ans}`));
+  };
+
   /** Pola perkalian: tambah satu kelompok, urutan ditukar, atau mencari bilangan yang hilang. */
   GEN.kaliPola = s => {
     const a = pick(s.tabel || [6, 7, 8, 9]), b = rand(2, 8), c = a * b, t = rand(0, 2);
@@ -934,7 +1016,7 @@ MQ.Questions = (() => {
                  pasangan: 'Pasangan bilangan', cerita: 'Soal cerita', teka: 'Teka-teki',
                  posisi: 'Bilangan urutan', berulang: 'Tambah berulang', keluarga: 'Hubungan + dan −', kelompok: 'Mengelompokkan bentuk',
                  susun: 'Menyusun bangun', belasan: 'Bilangan 11–20', dobel: 'Dobel', data: 'Diagram gambar', turus: 'Tabel turus',
-                 ratusan: 'Ratusan', nilai: 'Nilai tempat', lompat: 'Loncat 10 & 100', bersusun: 'Tambah bersusun', hitungCepat: 'Berhitung cepat', kurangSusun: 'Kurang bersusun', kurangCepat: 'Mengurang cepat', cm: 'Panjang (cm & m)', air: 'Banyaknya air (L & dL)', jam: 'Membaca jam', durasi: 'Lama waktu', uang: 'Uang', kaliArti: 'Arti perkalian', kaliTabel: 'Perkalian', kaliCerita: 'Cerita perkalian', kaliPola: 'Pola perkalian', segi: 'Segitiga & segiempat', kotak: 'Kubus & balok', ribuan: 'Bilangan sampai 10.000', pecahan: 'Pecahan', bagi: 'Pembagian', bagiSisa: 'Pembagian bersisa', bagiCerita: 'Cerita 2 langkah', susunBesar: 'Tambah bersusun besar', kurangBesar: 'Kurang bersusun besar', kaliAturan: 'Aturan perkalian', kaliPuluhan: 'Puluhan × satuan', berat: 'Berat (g & kg)', batang: 'Diagram batang', beratCerita: 'Cerita berat', jamMenit: 'Jam, menit & detik', lamaWaktu: 'Lama waktu', km: 'Kilometer & meter', jarakCerita: 'Cerita jarak & waktu', pecahanBaca: 'Membaca pecahan', pecahanBanding: 'Membandingkan pecahan', pecahanJumlah: 'Jumlah & kurang pecahan', pecahanCerita: 'Cerita pecahan'};
+                 ratusan: 'Ratusan', nilai: 'Nilai tempat', lompat: 'Loncat 10 & 100', bersusun: 'Tambah bersusun', hitungCepat: 'Berhitung cepat', kurangSusun: 'Kurang bersusun', kurangCepat: 'Mengurang cepat', cm: 'Panjang (cm & m)', air: 'Banyaknya air (L & dL)', jam: 'Membaca jam', durasi: 'Lama waktu', uang: 'Uang', kaliArti: 'Arti perkalian', kaliTabel: 'Perkalian', kaliCerita: 'Cerita perkalian', kaliPola: 'Pola perkalian', segi: 'Segitiga & segiempat', kotak: 'Kubus & balok', ribuan: 'Bilangan sampai 10.000', pecahan: 'Pecahan', bagi: 'Pembagian', bagiSisa: 'Pembagian bersisa', bagiCerita: 'Cerita 2 langkah', susunBesar: 'Tambah bersusun besar', kurangBesar: 'Kurang bersusun besar', kaliAturan: 'Aturan perkalian', kaliPuluhan: 'Puluhan × satuan', berat: 'Berat (g & kg)', batang: 'Diagram batang', beratCerita: 'Cerita berat', jamMenit: 'Jam, menit & detik', lamaWaktu: 'Lama waktu', km: 'Kilometer & meter', jarakCerita: 'Cerita jarak & waktu', pecahanBaca: 'Membaca pecahan', pecahanBanding: 'Membandingkan pecahan', pecahanJumlah: 'Jumlah & kurang pecahan', pecahanCerita: 'Cerita pecahan', lingkaran: 'Lingkaran', segitiga: 'Jenis segitiga', isiKotak: 'Bilangan □', bentukCerita: 'Cerita bentuk'};
 
   return {make, GEN, NAMES, maxFor, specForLevel, nearChoices, weakWeight};
 })();

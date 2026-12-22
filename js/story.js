@@ -206,6 +206,18 @@ MQ.Story = (() => {
       {bg: 'k3pecahan', actors: {hero: 30, ratuUbur: 72}, who: 'ratuUbur', text: '4/4 potong kembali, mahkotaku utuh lagi! Terimalah batu timbang kedelapan.'},
       {actors: {ratuUbur: null, pipo: 60, shard: 78}, fx: 'sparkle', who: 'pipo', text: 'Delapan batu! Tinggal satu lagi di Pulau Bentuk.'}
     ],
+    'k3bentuk-intro': [
+      {bg: 'k3bentuk', actors: {hero: 30, pipo: 55}, who: 'pipo', text: 'Pulau Bentuk! Batunya ada yang bulat seperti bola, ada yang runcing seperti segitiga.'},
+      {actors: {rajaBintang: 80}, fx: 'shake', who: 'rajaBintang', text: 'Batu timbang terakhir ada padaku. Kenal lingkaran dan segitiga? Buktikan!'},
+      {actors: {rajaBintang: null, bintangSegitiga: 80}, who: 'kiki', text: 'Jari-jari: dari titik pusat ke tepi. Diameter: dari tepi ke tepi, panjangnya 2 jari-jari!'}
+    ],
+    'k3bentuk-shard': [
+      {bg: 'k3bentuk', actors: {hero: 30, rajaBintang: 72}, who: 'rajaBintang', text: 'Kamu kenal semua bentukku! Terimalah batu timbang kesembilan.'},
+      {actors: {rajaBintang: null, pipo: 55, shard: 75}, fx: 'sparkle', who: 'pipo', text: 'Sembilan batu sudah kembali! Neraca Emas bisa seimbang lagi!'},
+      {actors: {penyihir: 80, shard: null}, fx: 'flash', music: 'csVillain', who: 'penyihir', text: 'Grr! Kamu lagi! Batunya kembali, tapi Neraca Emas masih kukunci!'},
+      {who: 'penyihir', text: 'Datanglah ke Benteng Ujian di Pulau Gunung Api. Naga Laut menunggumu!'},
+      {actors: {penyihir: null}, music: 'map', who: 'kiki', text: 'Kita bersiap dulu! Berlatih di peta dan dungeon supaya makin kuat.'}
+    ],
     'k3waktu-intro': [
       {bg: 'k3waktu', actors: {hero: 30, pipo: 55}, music: 'csSad', who: 'pipo', text: 'Gawat! Semua jam di Dermaga Waktu kacau. Kapal-kapal jadi terlambat.'},
       {actors: {rajaCamar: 80}, fx: 'shake', who: 'rajaCamar', text: 'Kaak! Aku terbang 3 kilometer tiap pagi. Kamu pasti kalah cepat!'},
@@ -401,7 +413,7 @@ MQ.Story = (() => {
   };
   // Kelas 2: cadangan latar sederhana (bila mesin latar pertarungan tidak ada) = latar Kelas 1 yang mirip
   BG.k2susun = BG.hutan; BG.k2kurang = BG.danau; BG.k2ukur = BG.lembah; BG.k2waktu = BG.desa; BG.k2kali1 = BG.padang; BG.k2kali2 = BG.gua; BG.k2bangun = BG.bukit; BG.k2pecahan = BG.malam; BG.k2pabrik = BG.gua; BG.k2menaraJam = BG.menara; BG.k2guaPetir = BG.gua; BG.k2istanaSalju = BG.kastil;
-  BG.k3ribu = BG.kapal; BG.k3susun = BG.lembah; BG.k3kali = BG.hutan; BG.k3bagi = BG.kapal; BG.k3sisa = BG.gua; BG.k3timbang = BG.lembah; BG.k3waktu = BG.kapal; BG.k3pecahan = BG.danau; // Kelas 3
+  BG.k3ribu = BG.kapal; BG.k3susun = BG.lembah; BG.k3kali = BG.hutan; BG.k3bagi = BG.kapal; BG.k3sisa = BG.gua; BG.k3timbang = BG.lembah; BG.k3waktu = BG.kapal; BG.k3pecahan = BG.danau; BG.k3bentuk = BG.kapal; // Kelas 3
   function drawBg(canvas, kind) {
     // Kanvas tegak (160×230) agar pas di layar HP; pemandangan digambar di 96 baris bawah (OFF = geser ke bawah)
     const W = 160, H = 230, OFF = H - 96, SC = 4, b = BG[kind] || BG.desa;

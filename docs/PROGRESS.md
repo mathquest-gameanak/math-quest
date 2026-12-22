@@ -639,5 +639,11 @@ Baca file ini + `GDD.md` di awal setiap sesi kerja. Perbarui setelah setiap taha
 - Monster baru **Ubur Seperempat** (`jelly` dengan `slices`: kubah dibagi 4, seperempat emas) & Ubur Merah Jambu, bos Ratu Ubur-ubur. Latar `THEMES.k3pecahan`: gosong pasir, air toska, karang bercabang (`treeShape: 'karang'`). Cerita intro & batu kedelapan. Materi bab 8 Kelas: Membaca, Membandingkan, Jumlah & Kurang, Cerita Pecahan.
 - Uji: `node tools/uji-soal.js 300` (49.200 soal) aman; galeri Kelas 3 semua tampil; pertarungan HP, cerita & latar iPad, urutan buka (setelah Bukit Timbang). SW `mq-v127`.
 
+### 2026-12-22 — Cek balance XP/level/damage & Peta 9 Pulau Bentuk (Kelas 3)
+- **Cek balance (tanpa mengubah angka):** simulasi menamatkan semua peta Kelas 1–3 (80% benar, perlengkapan terbaik saat itu). XP & level sehat: tiap peta baru ±2 level, pahlawan 2–3 level di bawah monster; peralihan Kelas 2 → 3 mulus. Temuan: Kelas 2–3 Normal mudah (monster 2–3 jawaban benar, bos 2–4, HP sisa 80–100%); `kelasMul[3]` belum ada sehingga Pahlawan/Legenda Kelas 3 lebih mudah dari Kelas 2; HP ribuan Kelas 3 (§14) belum dibuat. Saran (menunggu keputusan user): HP Kelas 3 Normal ×1,5, `kelasMul[3]` disetel bersama perlengkapan Kelas 3, tampilan HP/damage ×10.
+- **Peta 9 bisa dimainkan** (GDD §17): soal `lingkaran`, `segitiga`, `isiKotak`, `bentukCerita` (rincian di GDD). Gambar baru `Vis.circ` (lingkaran dengan garis merah & label) dan `Vis.tri` (segitiga berlatar terang, label sisi; ukuran tetap di CSS supaya tampil di Safari). Monster baru Bintang Segitiga (`star` dengan `arms: 3`), Buntal Kuning, bos Raja Bintang. Latar `THEMES.k3bentuk`. Cerita intro & batu kesembilan + tantangan Penyihir ke Benteng Ujian. Materi bab 9 (4 pelajaran).
+- Perbaikan umum: judul kotak pesan yang panjang ("Soal baru: Mencari Bilangan □!") dikecilkan otomatis sampai muat di pita (`UI.overlay`). Galeri sekarang memakai cara pengecilan kata yang sama dengan pertarungan (`fitWords`) dan menandai merah kata yang keluar dari tombol.
+- Uji: `node tools/uji-soal.js 300` (51.300 soal) aman; galeri Kelas 3 semua tampil; pertarungan HP, cerita & pelajaran iPad, urutan buka (setelah Laguna Pecahan). SW `mq-v128`.
+
 ## Catatan dari anak (isi setelah anak bermain)
 - 2026-11-24: terasa kurang menantang → ditambah HP & serangan musuh berwaktu.

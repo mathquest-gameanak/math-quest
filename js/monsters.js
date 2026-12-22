@@ -345,13 +345,14 @@ window.MQ = window.MQ || {};
   }
   /** Bintang laut: lima lengan, bintik-bintik. */
   function star(o) {
-    const big = o.boss, s = big ? 1.4 : 1, P = grid(big ? 38 : 27, big ? 38 : 26), R = 12.5 * s, cx = P.w / 2, cy = Math.round(R + (big ? 2 : 2.5));
+    const big = o.boss, s = big ? 1.4 : 1, P = grid(big ? 38 : 27, big ? 38 : 26), R = 12.5 * s, cx = P.w / 2, A = o.arms || 5;
+    const cy = A === 3 ? Math.round(P.h - 2 - R * 0.5) : Math.round(R + (big ? 2 : 2.5)); // 3 lengan: lengan bawah menyentuh tanah
     for (let y = 0; y < P.h; y++) for (let x = 0; x < P.w; x++) {
       const dx = x + 0.5 - cx, dy = y + 0.5 - cy, d = Math.hypot(dx, dy), t = Math.atan2(dx, -dy);
-      const k = Math.abs(Math.cos(2.5 * t)), r = R * (0.42 + 0.58 * Math.pow(k, 2.2));
+      const k = Math.abs(Math.cos(A / 2 * t)), r = R * ((A === 3 ? 0.38 : 0.42) + (A === 3 ? 0.62 : 0.58) * Math.pow(k, 2.2));
       if (d <= r) P.px(x, y, d > r - 1.6 && d > R * 0.5 ? o.d : o.b);
     }
-    [[0, -8], [7, -3], [5, 6], [-5, 6], [-7, -3]].forEach(([dx, dy]) => P.px(cx + dx * s, cy + dy * s, o.l));
+    (A === 3 ? [[0, -8], [6, 4], [-6, 4]] : [[0, -8], [7, -3], [5, 6], [-5, 6], [-7, -3]]).forEach(([dx, dy]) => P.px(cx + dx * s, cy + dy * s, o.l));
     P.ell(cx - 3 * s, cy - 4 * s, 1.5 * s, 1, W);
     eyes(P, cx, cy - 2, big ? 3 : 2, {angry: o.angry});
     mouth(P, cx, cy + 2, o.angry ? 'grin' : 'smile');
@@ -460,6 +461,7 @@ window.MQ = window.MQ || {};
     rajaKelomang:  () => hermit({boss: true, b: '#e43b44', d: '#5d275d', shell: '#b06fd0', shSh: '#5d275d', angry: true, crown: true}),
     bintangLaut:   () => star({b: '#ef7d57', d: '#b13e53', l: '#ffcd75'}),
     bintangJam:    () => star({b: '#73eff7', d: '#3b5dc9', l: W, clock: true}),
+    bintangSegitiga: () => star({arms: 3, b: '#41a6f6', d: '#3b5dc9', l: '#73eff7'}),
     rajaBintang:   () => star({boss: true, b: '#ffcd75', d: '#ef7d57', l: W, angry: true, crown: true, gem: '#3b5dc9'}),
     rajaKura:       () => tortoise({shell: '#566c86', shSh: '#333c57', hi: '#94b0c2', plate: '#333c57', rim: '#ffcd75', rimSh: '#ab5236', skin: '#d4a373', skinSh: '#ab5236', gem: '#38b764'}),
     pipo:           () => turtle({shell: '#38b764', shSh: '#257179', rim: '#ffcd75', skin: '#a7f070'}), // tokoh cerita Kelas 3 (bukan monster)

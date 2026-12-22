@@ -1450,3 +1450,10 @@ svg.clock.fine { width: 120px; height: 120px; }
 svg.pie { width: 84px; height: 84px; }
 .lvVis svg.pie { width: 110px; height: 110px; }
 .lvVis svg.frac { width: 180px; height: auto; }
+/* Kelas 3 Pulau Bentuk: lingkaran berlabel & segitiga berlabel (ukuran tetap supaya tampil di Safari) */
+svg.circ { width: 84px; height: 84px; }
+svg.tri { width: 108px; height: 84px; border: 2px solid var(--hitam); }
+#scr-battle #qView > svg.circ { width: 70px; height: 70px; }
+#scr-battle #qView > svg.tri { width: 90px; height: 70px; }
+.lvVis svg.circ { width: 110px; height: 110px; }
+.lvVis svg.tri { width: 140px; height: 109px; }

@@ -178,6 +178,21 @@ MQ.Learn = (() => {
       {t: '1 utuh = 5/5. Jadi 1 − 2/5 = 5/5 − 2/5 = 3/5.', v: () => V().frac(5, 2)}]},
     pecahanCerita: {title: 'Cerita Pecahan 2 Langkah', icon: '📖', cards: [
       {t: '3/4 dari 12 kue dimakan. Langkah 1: bagi 4 sama banyak: 12 : 4 = 3. Langkah 2: ambil 3 bagian: 3 × 3 = 9.', v: () => V().hintBar([3, 3, 3, 3].map((v, i) => ({n: v, label: v, c: i < 3 ? '#ffcd75' : '#73eff7'})), 'semua = 12', '1) 12 : 4 = 3   2) 3 × 3 = 9')}]},
+    lingkaran: {title: 'Lingkaran & Bola', icon: '⭕', cards: [
+      {t: 'Titik di tengah lingkaran = TITIK PUSAT. Garis dari titik pusat ke tepi = JARI-JARI, di gambar 3 cm.', v: () => V().circ('r', 3)},
+      {t: 'Garis dari tepi ke tepi lewat titik pusat = DIAMETER. Diameter = 2 × jari-jari = 6 cm.', v: () => V().circ('d', 6)},
+      {t: 'Lingkaran itu datar, seperti koin. Bola bulat ke segala arah dan bisa menggelinding, seperti kelereng.', v: () => V().shape('lingkaran') + V().shape('bola')}]},
+    segitiga: {title: 'Jenis Segitiga', icon: '🔺', cards: [
+      {t: 'SAMA SISI: ketiga sisinya sama panjang.', v: () => V().tri('samaSisi', [5, 5, 5])},
+      {t: 'SAMA KAKI: dua sisi miring (kakinya) sama panjang. Alasnya boleh berbeda.', v: () => V().tri('samaKaki', [7, 7, 4])},
+      {t: 'SEMBARANG: ketiga sisinya berbeda panjang.', v: () => V().tri('sembarang', [5, 8, 6])},
+      {t: 'KELILING = jumlah panjang semua sisi: 5 + 5 + 5 = 15 cm.', v: () => V().tri('samaSisi', [5, 5, 5])}]},
+    isiKotak: {title: 'Mencari Bilangan □', icon: '□', cards: [
+      {t: '□ × 6 = 42. Pakai kebalikannya, yaitu bagi: □ = 42 : 6 = 7.', v: () => V().hintNote('□ × 6 = 42 → 42 : 6 = 7')},
+      {t: '□ : 4 = 5. Kebalikan bagi adalah kali: □ = 5 × 4 = 20.', v: () => V().hintNote('□ : 4 = 5 → 5 × 4 = 20')},
+      {t: '□ + 300 = 1.000. Kebalikan tambah adalah kurang: □ = 1.000 − 300 = 700.', v: () => V().hintBar([{n: 300, label: '300', c: '#ffcd75'}, {n: 700, label: '?', c: '#73eff7'}], 'semua = 1.000', '□ = 1.000 − 300 = 700')}]},
+    bentukCerita: {title: 'Cerita Bentuk 2 Langkah', icon: '📖', cards: [
+      {t: 'Jari-jari koin 2 cm, 3 koin berjajar. Langkah 1: diameter = 2 × 2 = 4 cm. Langkah 2: 3 × 4 = 12 cm.', v: () => V().hintBar([4, 4, 4].map(v => ({n: v, label: v, c: '#ffcd75'})), 'semua = 12 cm', '1) 2 × 2 = 4   2) 3 × 4 = 12')}]},
     jamMenit: {title: 'Jam, Menit & Detik', icon: '⏰', cards: [
       {t: 'Di antara dua angka ada 5 garis kecil. Tiap garis = 1 menit. Jarum panjang lewat angka 4 (20 menit), lalu 2 garis lagi = 22 menit. Ini pukul 7.22.', v: () => V().clock(7, 22, true)},
       {t: 'Setelah pukul 12 siang, tambah 12. Pukul 3 sore = pukul 15.00. Pukul 7 malam = pukul 19.00.', v: () => V().hintNote('3 + 12 = 15 → 15.00')},
@@ -230,7 +245,7 @@ MQ.Learn = (() => {
     // Kelas 3 (GDD §17): 9 bab = 9 peta. Bab tanpa k = belum dibuat (Segera). Nama bab dicocokkan lagi dengan buku asli.
     3: [{t: 'Bilangan sampai 10.000', k: ['ribuan'], max: 10000},
         {t: 'Jumlah & Kurang Bersusun', k: ['bersusun', 'kurangSusun'], max: 100}, {t: 'Perkalian', k: ['kaliTabel', 'kaliPola'], max: 90}, {t: 'Pembagian', k: ['bagi', 'bagiCerita'], max: 81}, {t: 'Pembagian Bersisa', k: ['bagiSisa'], max: 81},
-        {t: 'Waktu & Panjang', k: ['jamMenit', 'lamaWaktu', 'km', 'jarakCerita'], max: 1000}, {t: 'Berat & Diagram', k: ['berat', 'batang', 'beratCerita'], max: 1000}, {t: 'Pecahan', k: ['pecahanBaca', 'pecahanBanding', 'pecahanJumlah', 'pecahanCerita'], max: 100}, {t: 'Lingkaran & Segitiga'}]
+        {t: 'Waktu & Panjang', k: ['jamMenit', 'lamaWaktu', 'km', 'jarakCerita'], max: 1000}, {t: 'Berat & Diagram', k: ['berat', 'batang', 'beratCerita'], max: 1000}, {t: 'Pecahan', k: ['pecahanBaca', 'pecahanBanding', 'pecahanJumlah', 'pecahanCerita'], max: 100}, {t: 'Lingkaran & Segitiga', k: ['lingkaran', 'segitiga', 'isiKotak', 'bentukCerita'], max: 1000}]
   };
   // Jenis soal Kelas 3 memakai pelajaran yang sudah ada (untuk pelajaran saat pingsan)
   Object.assign(LESSONS, {susunBesar: LESSONS.bersusun, kurangBesar: LESSONS.kurangSusun, kaliAturan: LESSONS.kaliPola, kaliPuluhan: LESSONS.kaliTabel});
