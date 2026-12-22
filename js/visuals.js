@@ -302,8 +302,20 @@ MQ.Vis = (() => {
     for (let i = 0; i < n; i++) inner += `<rect x="${2 + i * w}" y="2" width="${w}" height="24" fill="${i < k ? '#ef7d57' : '#f4f4f4'}" stroke="#1a1c2c" stroke-width="2"/>`;
     return svg('0 0 64 28', inner, 'frac');
   }
+  /** Pecahan lingkaran (Kelas 3): lingkaran dibagi n juring sama besar, k diwarnai. */
+  function pie(n, k) {
+    let inner = '';
+    for (let i = 0; i < n; i++) { const a0 = i / n * 2 * Math.PI, a1 = (i + 1) / n * 2 * Math.PI, X = a => (30 + 27 * Math.sin(a)).toFixed(2), Y = a => (30 - 27 * Math.cos(a)).toFixed(2);
+      inner += `<path d="M30 30 L${X(a0)} ${Y(a0)} A27 27 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${X(a1)} ${Y(a1)} Z" fill="${i < k ? '#ef7d57' : '#f4f4f4'}" stroke="#1a1c2c" stroke-width="2" stroke-linejoin="round"/>`; }
+    return svg('0 0 60 60', `<g shape-rendering="auto">${inner}</g>`, 'pie');
+  }
+  /** Dua batang pecahan bertumpuk untuk membandingkan (k1/n1 di atas, k2/n2 di bawah). */
+  function fracPair(n1, k1, n2, k2) {
+    const row = (y, n, k, c) => [...Array(n)].map((_, i) => `<rect x="${2 + i * 60 / n}" y="${y}" width="${60 / n}" height="20" fill="${i < k ? c : '#f4f4f4'}" stroke="#1a1c2c" stroke-width="2"/>`).join('');
+    return svg('0 0 64 48', row(2, n1, k1, '#ef7d57') + row(26, n2, k2, '#41a6f6'), 'frac pair');
+  }
 
-  return {clock, scale, bars, frac, queue, groups, frameMix, tens20, hintMake10, shapeC, shapeRow, split, pieces, FRUITS, fruit, picto, tally, tallyTable,
+  return {clock, scale, bars, frac, pie, fracPair, queue, groups, frameMix, tens20, hintMake10, shapeC, shapeRow, split, pieces, FRUITS, fruit, picto, tally, tallyTable,
           count, SHAPES, shape, COLORS, token, patternRow, pencils, ruler, lidi, story, bar, bond, tenFrame,
           hintAdd, hintSub, hintCompare, hintCount, hintTens, hintLine, hintRuler, hintBond, hintTen, hintBar, hintBar2, hintSeq, hintNote, hintEqual};
 })();

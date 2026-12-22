@@ -774,6 +774,63 @@ MQ.Questions = (() => {
       () => V().hintBar([P(a, a, Y), P(b, b, C)], `${a} + ${b} = ${d} menit`, `1) ${a} + ${b} = ${d} menit   2) ${jamTxt(h, m)} + ${d} menit = ${E}`));
   };
 
+  /* ===== KELAS 3 — Laguna Pecahan (2026-12-22) ===== */
+  const KATA = ['', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'delapan', 'sembilan', 'sepuluh'];
+  /** Nama pecahan: 1/2 setengah, 1/3 sepertiga, 2/3 dua pertiga, 3/4 tiga perempat. */
+  const fracName = (k, n) => (n === 2 && k === 1 ? 'setengah' : (k === 1 ? 'se' : KATA[k] + ' ') + 'per' + KATA[n]);
+  /** Pilihan pecahan: buang yang nilainya sama dengan jawaban (mis. 2/4 untuk 1/2) & pecahan tak sah. */
+  const fracWrong = (k, n, list) => shuffle(list.filter(f => { const [x, y] = f.split('/').map(Number); return y > 0 && x > 0 && x / y !== k / n; }));
+  /** Tanda < = > dengan gambar (signQ tanpa gambar). */
+  const signV = (kind, text, speak, a, b, note, view) => hint({kind, text, speak, view, ans: a > b ? '>' : a < b ? '<' : '=', cols: 3, choices: ['<', '=', '>'].map(v => ({v, html: v}))}, () => V().hintNote(note));
+  /** Membaca pecahan: gambar batang/lingkaran, bagian tak berwarna, pembilang & penyebut, nama pecahan. */
+  GEN.pecahanBaca = () => {
+    const t = rand(0, 4), n = rand(2, 10), k = n === 2 ? 1 : rand(1, n - 1), ans = `${k}/${n}`, view = rand(0, 1) ? V().pie(n, k) : V().frac(n, k);
+    if (t <= 1) return hint(textQ('pecahanBaca', 'Bagian berwarna?', `Gambar dibagi ${n} bagian sama besar. Bagian berwarna berapa?`, ans, fracWrong(k, n, [`${n}/${k}`, `${n - k}/${n}`, `${k}/${n + 1}`, `${k}/${n - k}`, `${k + 1}/${n}`]), view),
+      () => V().hintNote(`Dibagi ${n} bagian (penyebut ${n}), berwarna ${k} bagian (pembilang ${k}) → ${ans}.`));
+    if (t === 2) return hint(textQ('pecahanBaca', 'Bagian TIDAK berwarna?', `Gambar dibagi ${n} bagian sama besar. Bagian yang tidak berwarna berapa?`, `${n - k}/${n}`, fracWrong(n - k, n, [ans, `${n}/${n - k}`, `${n - k}/${n + 1}`, `${n - k + 1}/${n}`]), view),
+      () => V().hintNote(`Semua ${n} bagian, berwarna ${k}. Tidak berwarna ${n} − ${k} = ${n - k} → ${n - k}/${n}.`));
+    if (t === 3) { const pen = rand(0, 1), k2 = rand(1, 8), n2 = rand(k2 + 1, 10);
+      return hint(numQ('pecahanBaca', `${pen ? 'Penyebut' : 'Pembilang'} dari ${k2}/${n2}?`, `Pada pecahan ${k2} per ${n2}, ${pen ? 'penyebutnya' : 'pembilangnya'} berapa?`, pen ? n2 : k2, [pen ? k2 : n2, k2 + n2].filter(v => v !== (pen ? n2 : k2)), 1),
+        () => V().hintNote(`${k2}/${n2}: pembilang di atas (${k2}), penyebut di bawah (${n2}).`)); }
+    const n2 = rand(2, 8), k2 = n2 === 2 ? 1 : rand(1, n2 - 1), nm = fracName(k2, n2);
+    return hint(textQ('pecahanBaca', `"${nm[0].toUpperCase() + nm.slice(1)}" ditulis?`, `${nm}, kalau ditulis dengan angka jadi berapa?`, `${k2}/${n2}`, fracWrong(k2, n2, [`${n2}/${k2}`, `${k2}/${n2 + 1}`, `${k2 + 1}/${n2}`, `${k2}/${n2 * 10}`])),
+      () => V().hintNote(`${nm}: ${k2} bagian dari ${n2} → ${k2}/${n2}.`));
+  };
+  /** Membandingkan pecahan: penyebut sama, pembilang 1, pecahan senilai (1/2 = 2/4), paling besar. */
+  GEN.pecahanBanding = () => {
+    const t = rand(0, 3);
+    if (t === 0) { const n = rand(4, 10), a = rand(1, n - 1); let b; do { b = rand(1, n - 1); } while (b === a);
+      return signV('pecahanBanding', `${a}/${n} ○ ${b}/${n}`, `${a} per ${n} dan ${b} per ${n}. Pilih tanda yang benar.`, a, b, `Penyebut sama (${n}): bandingkan pembilangnya, ${a} dan ${b}.`, V().fracPair(n, a, n, b)); }
+    if (t === 1) { const x = rand(2, 9); let y; do { y = rand(2, 10); } while (y === x);
+      return signV('pecahanBanding', `1/${x} ○ 1/${y}`, `1 per ${x} dan 1 per ${y}. Pilih tanda yang benar.`, 1 / x, 1 / y, 'Pembilang sama (1): penyebut makin besar, potongannya makin KECIL.', V().fracPair(x, 1, y, 1)); }
+    if (t === 2) { const [k, n] = pick([[1, 2], [1, 3], [1, 4], [2, 3], [3, 4], [1, 5]]), m = rand(2, n <= 3 ? 3 : 2), same = rand(0, 2), k2 = k * m + (same ? 0 : pick([-1, 1]));
+      return signV('pecahanBanding', `${k}/${n} ○ ${k2}/${n * m}`, `${k} per ${n} dan ${k2} per ${n * m}. Pilih tanda yang benar.`, k * m, k2, `Bagi tiap bagian jadi ${m}: ${k}/${n} = ${k * m}/${n * m}. Bandingkan ${k * m}/${n * m} dengan ${k2}/${n * m}.`, V().fracPair(n, k, n * m, k2)); }
+    const n = rand(5, 10), ks = shuffle([...Array(n - 1)].map((_, i) => i + 1)).slice(0, 3), most = rand(0, 1), best = most ? Math.max(...ks) : Math.min(...ks);
+    return hint(optQ('pecahanBanding', `Mana paling ${most ? 'besar' : 'kecil'}?`, `Pecahan mana yang paling ${most ? 'besar' : 'kecil'}?`, `${best}/${n}`, ks.map(k => ({v: `${k}/${n}`, html: `${k}/${n}`})), undefined, 3),
+      () => V().hintNote(`Penyebut sama (${n}): pembilang paling ${most ? 'besar' : 'kecil'} = ${best} → ${best}/${n}.`));
+  };
+  /** Menjumlah & mengurang pecahan berpenyebut sama, 1 − pecahan. Pengecoh: penyebut ikut dijumlah. */
+  GEN.pecahanJumlah = () => {
+    const t = rand(0, 2), n = rand(3, 10);
+    if (t === 0) { const a = rand(1, n - 2), b = rand(1, n - 1 - a), c = a + b;
+      return hint(textQ('pecahanJumlah', `${a}/${n} + ${b}/${n} = ?`, `${a} per ${n} ditambah ${b} per ${n} sama dengan berapa?`, `${c}/${n}`, fracWrong(c, n, [`${c}/${n * 2}`, `${c + 1}/${n}`, `${a * b}/${n}`, `${Math.abs(a - b)}/${n}`, `${c - 1}/${n}`]), V().fracPair(n, a, n, b)),
+        () => V().hintNote(`Penyebut sama, tetap ${n}. Jumlahkan pembilangnya: ${a} + ${b} = ${c} → ${c}/${n}.`)); }
+    if (t === 1) { const a = rand(2, n - 1), b = rand(1, a - 1), c = a - b;
+      return hint(textQ('pecahanJumlah', `${a}/${n} − ${b}/${n} = ?`, `${a} per ${n} dikurangi ${b} per ${n} sama dengan berapa?`, `${c}/${n}`, fracWrong(c, n, [`${a + b}/${n}`, `${c}/${n * 2}`, `${c + 1}/${n}`, `${c - 1}/${n}`]), V().frac(n, a)),
+        () => V().hintNote(`Penyebut tetap ${n}. Kurangi pembilangnya: ${a} − ${b} = ${c} → ${c}/${n}.`)); }
+    const k = rand(1, n - 1);
+    return hint(textQ('pecahanJumlah', `1 − ${k}/${n} = ?`, `1 dikurangi ${k} per ${n} sama dengan berapa?`, `${n - k}/${n}`, fracWrong(n - k, n, [`${k}/${n}`, `${n - k + 1}/${n}`, `${n - k}/${n - 1}`, `1/${n}`, `${n - k}/${n * 2}`]), V().frac(n, k)),
+      () => V().hintNote(`1 utuh = ${n}/${n}. ${n}/${n} − ${k}/${n} = ${n - k}/${n}.`));
+  };
+  /** Cerita pecahan 2 langkah (bar model): k/n dari x benda → x : n lalu × k; juga sisanya. */
+  GEN.pecahanCerita = () => {
+    const P = (v, l, c) => ({n: v, label: l, c}), Y = '#ffcd75', C = '#73eff7', n = pick([2, 3, 4, 5, 6]), k = n === 2 ? 1 : rand(1, n - 1), u = rand(2, 9), x = n * u, eat = k * u, left = rand(0, 1);
+    const [X, verb] = pick([['kue', 'dimakan'], ['ikan', 'dimasak'], ['kerang', 'dijual'], ['kelereng', 'diberikan']]), who = pick(['Pipo', 'Kiki', 'Momo']), ans = left ? x - eat : eat;
+    const bar = () => V().hintBar(Array.from({length: n}, (_, i) => P(u, u, i < k ? Y : C)), `semua = ${x}`, left ? `1) ${x} : ${n} = ${u}   2) ${n - k} × ${u} = ${ans}` : `1) ${x} : ${n} = ${u}   2) ${k} × ${u} = ${eat}`);
+    return hint(numQ('pecahanCerita', `${who} punya ${x} ${X}. ${k}/${n} ${verb}. ${left ? 'Sisa' : `Yang ${verb}`} berapa?`,
+      `${who} punya ${x} ${X}. ${fracName(k, n)} ${verb}. ${left ? 'Sisanya' : `Yang ${verb}`} berapa ${X}?`, ans, [u, left ? eat : x - eat, x - u, k * n].filter(v => v !== ans && v > 0), 1), bar);
+  };
+
   /** Pola perkalian: tambah satu kelompok, urutan ditukar, atau mencari bilangan yang hilang. */
   GEN.kaliPola = s => {
     const a = pick(s.tabel || [6, 7, 8, 9]), b = rand(2, 8), c = a * b, t = rand(0, 2);
@@ -877,7 +934,7 @@ MQ.Questions = (() => {
                  pasangan: 'Pasangan bilangan', cerita: 'Soal cerita', teka: 'Teka-teki',
                  posisi: 'Bilangan urutan', berulang: 'Tambah berulang', keluarga: 'Hubungan + dan −', kelompok: 'Mengelompokkan bentuk',
                  susun: 'Menyusun bangun', belasan: 'Bilangan 11–20', dobel: 'Dobel', data: 'Diagram gambar', turus: 'Tabel turus',
-                 ratusan: 'Ratusan', nilai: 'Nilai tempat', lompat: 'Loncat 10 & 100', bersusun: 'Tambah bersusun', hitungCepat: 'Berhitung cepat', kurangSusun: 'Kurang bersusun', kurangCepat: 'Mengurang cepat', cm: 'Panjang (cm & m)', air: 'Banyaknya air (L & dL)', jam: 'Membaca jam', durasi: 'Lama waktu', uang: 'Uang', kaliArti: 'Arti perkalian', kaliTabel: 'Perkalian', kaliCerita: 'Cerita perkalian', kaliPola: 'Pola perkalian', segi: 'Segitiga & segiempat', kotak: 'Kubus & balok', ribuan: 'Bilangan sampai 10.000', pecahan: 'Pecahan', bagi: 'Pembagian', bagiSisa: 'Pembagian bersisa', bagiCerita: 'Cerita 2 langkah', susunBesar: 'Tambah bersusun besar', kurangBesar: 'Kurang bersusun besar', kaliAturan: 'Aturan perkalian', kaliPuluhan: 'Puluhan × satuan', berat: 'Berat (g & kg)', batang: 'Diagram batang', beratCerita: 'Cerita berat', jamMenit: 'Jam, menit & detik', lamaWaktu: 'Lama waktu', km: 'Kilometer & meter', jarakCerita: 'Cerita jarak & waktu'};
+                 ratusan: 'Ratusan', nilai: 'Nilai tempat', lompat: 'Loncat 10 & 100', bersusun: 'Tambah bersusun', hitungCepat: 'Berhitung cepat', kurangSusun: 'Kurang bersusun', kurangCepat: 'Mengurang cepat', cm: 'Panjang (cm & m)', air: 'Banyaknya air (L & dL)', jam: 'Membaca jam', durasi: 'Lama waktu', uang: 'Uang', kaliArti: 'Arti perkalian', kaliTabel: 'Perkalian', kaliCerita: 'Cerita perkalian', kaliPola: 'Pola perkalian', segi: 'Segitiga & segiempat', kotak: 'Kubus & balok', ribuan: 'Bilangan sampai 10.000', pecahan: 'Pecahan', bagi: 'Pembagian', bagiSisa: 'Pembagian bersisa', bagiCerita: 'Cerita 2 langkah', susunBesar: 'Tambah bersusun besar', kurangBesar: 'Kurang bersusun besar', kaliAturan: 'Aturan perkalian', kaliPuluhan: 'Puluhan × satuan', berat: 'Berat (g & kg)', batang: 'Diagram batang', beratCerita: 'Cerita berat', jamMenit: 'Jam, menit & detik', lamaWaktu: 'Lama waktu', km: 'Kilometer & meter', jarakCerita: 'Cerita jarak & waktu', pecahanBaca: 'Membaca pecahan', pecahanBanding: 'Membandingkan pecahan', pecahanJumlah: 'Jumlah & kurang pecahan', pecahanCerita: 'Cerita pecahan'};
 
   return {make, GEN, NAMES, maxFor, specForLevel, nearChoices, weakWeight};
 })();

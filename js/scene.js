@@ -86,6 +86,9 @@ MQ.Scene = (() => {
     // Dermaga Waktu: dermaga papan sore hari, tiang perahu & tiang jam
     k3waktu: T({sky: ['#f4a3c8', '#f6cb86', '#ffcd75', '#f9dca2', '#fff3b0'], sun: '#ef7d57', far: ['#3b5dc9', '#41a6f6'], mid: ['#41a6f6', '#73eff7'],
                 tree: ['#ab5236', '#d4a373', '#5d275d'], treeShape: 'jamTiang', trees: 0.5, grass: ['#41a6f6', '#73eff7'], path: ['#ab5236', '#d4a373', '#5d275d'], deco: 'bubbles', sign: '#ffcd75'}),
+    // Laguna Pecahan: air hijau toska yang tenang, gosong pasir, karang merah jambu
+    k3pecahan: T({sky: ['#5ab4e6', '#6cc0ea', '#80cbee', '#97d7f1', '#b2e3f4'], far: ['#257179', '#38b764'], mid: ['#41a6f6', '#73eff7'],
+                  tree: ['#b06fd0', '#f4a3c8', '#5d275d'], treeShape: 'karang', trees: 0.6, grass: ['#73eff7', '#a6f4f9'], path: ['#ffe4c4', '#fff3b0', '#d4a373'], deco: 'shells', sign: '#ffcd75'}),
     // Bukit Timbang: bukit rumput berbatu, neraca-neraca kayu di antara batu besar
     k3timbang: T({sky: ['#7ec4e8', '#8ccbea', '#9fd4ee', '#b4def2', '#cde9f5'], far: ['#38b764', '#7fdc84'], mid: ['#5a9e4a', '#8fbf6a'],
                   tree: ['#566c86', '#94b0c2', '#ab5236'], treeShape: 'neraca', trees: 0.55, grass: ['#8fbf6a', '#a7f070'], path: ['#d4a373', '#e8c49a', '#ab5236'], deco: 'rocks', sign: '#ffcd75'})
@@ -183,6 +186,12 @@ MQ.Scene = (() => {
         R(K, sx - 2, y - 26, 4, 26); R('#566c86', sx - 1, y - 25, 2, 25); R(K, sx - 4, y - 2, 8, 2);
         circle(sx, y - 31, 6, K); circle(sx, y - 31, 5, '#f4f4f4'); R(K, sx, y - 35, 1, 4); R('#e43b44', sx, y - 31, 3, 1); R('#ffcd75', sx - 1, y - 38, 3, 2);
         break;
+      case 'karang': { // karang bercabang: batang tengah + cabang kiri/kanan, ujung membulat
+        const hgt = 12 + Math.round(hash(k + 9) * 8), c = k % 2 ? d : l;
+        R(K, sx - 2, y - hgt, 4, hgt); R(c, sx - 1, y - hgt + 1, 2, hgt - 1);
+        [[-6, 0.45], [5, 0.65], [-4, 0.8]].forEach(([dx, f], i) => { const yy = y - Math.round(hgt * f), x0 = Math.min(sx, sx + dx), w = Math.abs(dx) + 1;
+          R(K, x0 - 1, yy - 1, w + 2, 3); R(c, x0, yy, w, 1); R(K, sx + dx - 1, yy - 6 + i, 3, 6 - i); R(c, sx + dx, yy - 5 + i, 1, 5 - i); });
+        circle(sx, y - hgt - 1, 2, K); circle(sx, y - hgt - 1, 1, c); break; }
       case 'neraca': // batu besar, tiap ketiga diganti neraca kayu (tiang, lengan, dua piring)
         if (k % 3) { circle(sx, y - r + 2, r + 1, K); circle(sx, y - r + 2, r, d); circle(sx - 2, y - r, r - 2, l); break; }
         R(K, sx - 2, y - 24, 4, 24); R(t, sx - 1, y - 23, 2, 23); R(K, sx - 5, y - 2, 10, 2);

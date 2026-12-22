@@ -264,6 +264,11 @@ window.MQ = window.MQ || {};
       for (let y = cy + 3; y < P.h - 1; y++) P.rect(x0 + Math.round(Math.sin(y / 2.2 + i) * 1.2), y, i % 2 ? 1 : 2, 1, i % 2 ? o.l : o.d); }
     P.ell(cx, cy, 9.5 * s, 8 * s, o.b, (x, y) => y <= cy + 2);
     P.rect(Math.round(cx - 9 * s), cy + 2, Math.round(18 * s), 2, o.d);
+    if (o.slices) { // kubah dibagi 4 sama besar, seperempat berwarna emas (Laguna Pecahan)
+      const q = 4.75 * s, inBell = (x, y) => P.g[y] && (P.g[y][x] === o.b || P.g[y][x] === o.gold);
+      P.recolor(o.b, o.gold, (x, y) => x + 0.5 >= cx + q && y <= cy + 1);
+      for (let y = 0; y <= cy + 1; y++) [cx - q, cx, cx + q].forEach(x => { x = Math.round(x - 0.5); if (inBell(x, y)) P.px(x, y, o.d); });
+    }
     P.ell(cx - 4 * s, cy - 4 * s, 2 * s, 1.5 * s, W); P.px(cx + 4 * s, cy - 5 * s, W);
     eyes(P, cx, cy - 2, big ? 3 : 2, {angry: o.angry});
     mouth(P, cx, cy + (big ? 2 : 1), o.angry ? 'grin' : 'smile');
@@ -438,6 +443,7 @@ window.MQ = window.MQ || {};
 
     // ===== Kelas 3: Kepulauan Timbang (laut) =====
     uburBiru:      () => jelly({b: '#73eff7', d: '#41a6f6', l: '#c7f0ff', blush: '#f4a3c8'}),
+    uburPecahan:   () => jelly({b: '#73eff7', d: '#257179', l: '#f4f4f4', gold: '#ffcd75', slices: true}),
     uburUngu:      () => jelly({b: '#f4a3c8', d: '#b06fd0', l: '#fff3b0', blush: '#ef7d57'}),
     ratuUbur:      () => jelly({boss: true, b: '#b06fd0', d: '#5d275d', l: '#f4a3c8', angry: true, crown: true, gem: '#73eff7'}),
     buntalKuning:  () => puffer({b: '#ffcd75', d: '#ef7d57', l: '#fff3b0', dots: true}),

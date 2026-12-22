@@ -166,6 +166,18 @@ MQ.Learn = (() => {
     bagiCerita: {title: 'Cerita 2 Langkah', icon: '📖', cards: [
       {t: 'Baca pelan-pelan. Cari dulu jumlah semuanya (langkah 1), lalu bagi rata (langkah 2).', v: () => V().hintNote('1) 4 × 6 = 24   2) 24 : 3 = 8')},
       {t: 'Gambar batang membantu: batang panjang = semua, dipotong sama besar = tiap bagian.', v: () => V().hintBar([{n: 8, label: '?', c: '#ffcd75'}, {n: 8, label: '?', c: '#ffcd75'}, {n: 8, label: '?', c: '#ffcd75'}], 'semua = 24', '24 : 3 = 8')}]},
+    pecahanBaca: {title: 'Membaca Pecahan', icon: '🍰', cards: [
+      {t: 'Kue dibagi 4 sama besar, 3 bagian berwarna. Ditulis 3/4 (tiga perempat).', v: () => V().pie(4, 3)},
+      {t: 'Angka atas = PEMBILANG (bagian yang diambil). Angka bawah = PENYEBUT (banyak semua bagian).', v: () => V().hintNote('3/4: pembilang 3, penyebut 4')}]},
+    pecahanBanding: {title: 'Membandingkan Pecahan', icon: '⚖️', cards: [
+      {t: 'Penyebut sama? Lihat pembilangnya. 3/5 lebih besar dari 2/5.', v: () => V().fracPair(5, 3, 5, 2)},
+      {t: 'Pembilang sama-sama 1? Penyebut makin besar, potongannya makin kecil. 1/2 > 1/4.', v: () => V().fracPair(2, 1, 4, 1)},
+      {t: '1/2 sama dengan 2/4. Bagiannya sama banyak, hanya dipotong lebih kecil.', v: () => V().fracPair(2, 1, 4, 2)}]},
+    pecahanJumlah: {title: 'Jumlah & Kurang Pecahan', icon: '➕', cards: [
+      {t: 'Penyebut sama: penyebut TETAP, pembilangnya dijumlah. 2/7 + 3/7 = 5/7. Bukan 5/14!', v: () => V().fracPair(7, 2, 7, 3)},
+      {t: '1 utuh = 5/5. Jadi 1 − 2/5 = 5/5 − 2/5 = 3/5.', v: () => V().frac(5, 2)}]},
+    pecahanCerita: {title: 'Cerita Pecahan 2 Langkah', icon: '📖', cards: [
+      {t: '3/4 dari 12 kue dimakan. Langkah 1: bagi 4 sama banyak: 12 : 4 = 3. Langkah 2: ambil 3 bagian: 3 × 3 = 9.', v: () => V().hintBar([3, 3, 3, 3].map((v, i) => ({n: v, label: v, c: i < 3 ? '#ffcd75' : '#73eff7'})), 'semua = 12', '1) 12 : 4 = 3   2) 3 × 3 = 9')}]},
     jamMenit: {title: 'Jam, Menit & Detik', icon: '⏰', cards: [
       {t: 'Di antara dua angka ada 5 garis kecil. Tiap garis = 1 menit. Jarum panjang lewat angka 4 (20 menit), lalu 2 garis lagi = 22 menit. Ini pukul 7.22.', v: () => V().clock(7, 22, true)},
       {t: 'Setelah pukul 12 siang, tambah 12. Pukul 3 sore = pukul 15.00. Pukul 7 malam = pukul 19.00.', v: () => V().hintNote('3 + 12 = 15 → 15.00')},
@@ -218,7 +230,7 @@ MQ.Learn = (() => {
     // Kelas 3 (GDD §17): 9 bab = 9 peta. Bab tanpa k = belum dibuat (Segera). Nama bab dicocokkan lagi dengan buku asli.
     3: [{t: 'Bilangan sampai 10.000', k: ['ribuan'], max: 10000},
         {t: 'Jumlah & Kurang Bersusun', k: ['bersusun', 'kurangSusun'], max: 100}, {t: 'Perkalian', k: ['kaliTabel', 'kaliPola'], max: 90}, {t: 'Pembagian', k: ['bagi', 'bagiCerita'], max: 81}, {t: 'Pembagian Bersisa', k: ['bagiSisa'], max: 81},
-        {t: 'Waktu & Panjang', k: ['jamMenit', 'lamaWaktu', 'km', 'jarakCerita'], max: 1000}, {t: 'Berat & Diagram', k: ['berat', 'batang', 'beratCerita'], max: 1000}, {t: 'Pecahan'}, {t: 'Lingkaran & Segitiga'}]
+        {t: 'Waktu & Panjang', k: ['jamMenit', 'lamaWaktu', 'km', 'jarakCerita'], max: 1000}, {t: 'Berat & Diagram', k: ['berat', 'batang', 'beratCerita'], max: 1000}, {t: 'Pecahan', k: ['pecahanBaca', 'pecahanBanding', 'pecahanJumlah', 'pecahanCerita'], max: 100}, {t: 'Lingkaran & Segitiga'}]
   };
   // Jenis soal Kelas 3 memakai pelajaran yang sudah ada (untuk pelajaran saat pingsan)
   Object.assign(LESSONS, {susunBesar: LESSONS.bersusun, kurangBesar: LESSONS.kurangSusun, kaliAturan: LESSONS.kaliPola, kaliPuluhan: LESSONS.kaliTabel});

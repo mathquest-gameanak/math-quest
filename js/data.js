@@ -67,6 +67,7 @@ MQ.Data = {
     // ===== Kelas 3 (RENCANA §9): makhluk laut Kepulauan Timbang. Peta mana yang memakai monster mana: tahap 3 per peta. =====
     uburBiru:       {kelas: 3, name: 'Ubur Biru', lore: 'Ubur Biru melayang pelan sambil menghitung ribuan gelembung. Jangan disentuh, gatal!', kat: 'terbang', sprite: 'slime', drop: 'sisikIkan'},
     uburUngu:       {kelas: 3, name: 'Ubur Merah Jambu', lore: 'Ubur Merah Jambu membagi cahayanya sama rata ke semua tentakel.', kat: 'terbang', sprite: 'slime', drop: 'sisikIkan'},
+    uburPecahan:    {kelas: 3, name: 'Ubur Seperempat', lore: 'Kubah Ubur Seperempat dibagi 4 sama besar. Satu bagian berkilau emas: itu 1/4!', kat: 'terbang', sprite: 'slime', drop: 'sisikIkan'},
     ratuUbur:       {kelas: 3, name: 'Ratu Ubur-ubur', lore: 'Ratu Ubur-ubur kehilangan potongan mahkotanya. Tiap potongan adalah satu pecahan.', kat: 'terbang', sprite: 'slime', drop: 'sisikIkan'},
     buntalKuning:   {kelas: 3, name: 'Buntal Kuning', lore: 'Buntal Kuning menggembung setiap kali menghitung sampai seribu.', sprite: 'slime', drop: 'sisikIkan'},
     buntalDuri:     {kelas: 3, name: 'Buntal Duri', lore: 'Buntal Duri berduri tajam. Ia tidak suka sisa: semua harus habis dibagi!', kat: 'keras', sprite: 'slime', drop: 'sisikIkan'},
@@ -296,7 +297,8 @@ MQ.Data = {
      spec: {kinds: ['jamMenit', 'jamMenit', 'lamaWaktu', 'lamaWaktu', 'km', 'km', 'jarakCerita']}, mobs: ['camarBadai', 'bintangJam'], boss: 'rajaCamar'},
     {id: 'k3timbang', kelas: 3, music: 'k2alam', pace: 1.4, name: 'Bukit Timbang', icon: '⚖️', lv: [41, 42], req: 'k3waktu', desc: 'Berat (g, kg), membaca timbangan & diagram batang',
      spec: {kinds: ['berat', 'berat', 'berat', 'batang', 'batang', 'beratCerita']}, mobs: ['kelomangEmas', 'guritaBatu'], boss: 'rajaKura'},
-    {id: 'k3pecahan', kelas: 3, soon: true, name: 'Laguna Pecahan', icon: '🍰', lv: [42, 44], req: 'k3timbang', desc: 'Pecahan: membaca, membandingkan & menjumlah pecahan'},
+    {id: 'k3pecahan', kelas: 3, music: 'k2hujan', pace: 1.4, name: 'Laguna Pecahan', icon: '🍰', lv: [42, 44], req: 'k3timbang', desc: 'Pecahan: membaca, membandingkan & menjumlah pecahan',
+     spec: {kinds: ['pecahanBaca', 'pecahanBaca', 'pecahanBanding', 'pecahanBanding', 'pecahanJumlah', 'pecahanJumlah', 'pecahanCerita']}, mobs: ['uburPecahan', 'uburUngu'], boss: 'ratuUbur'},
     {id: 'k3bentuk', kelas: 3, soon: true, name: 'Pulau Bentuk', icon: '⭕', lv: [44, 45], req: 'k3pecahan', desc: 'Lingkaran & bola, segitiga, bilangan yang belum diketahui'},
     {id: 'k3benteng', kelas: 3, soon: true, name: 'Benteng Ujian', icon: '🌋', lv: [45, 45], exam: true, reqAll: true, boss: 'naga',
      desc: 'Ujian Naik Kelas 3 di Pulau Gunung Api'}

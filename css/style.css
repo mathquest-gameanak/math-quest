@@ -1446,3 +1446,7 @@ svg.bars { width: 100%; max-width: 260px; height: auto; border: 2px solid var(--
 svg.clock.fine { width: 120px; height: 120px; }
 #scr-battle #qView > svg.clock.fine { max-height: none; width: 112px; height: 112px; }
 .lvVis svg.clock.fine { width: 130px; height: 130px; }
+/* Pecahan Kelas 3: lingkaran & dua batang */
+svg.pie { width: 84px; height: 84px; }
+.lvVis svg.pie { width: 110px; height: 110px; }
+.lvVis svg.frac { width: 180px; height: auto; }

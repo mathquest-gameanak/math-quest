@@ -629,5 +629,15 @@ Baca file ini + `GDD.md` di awal setiap sesi kerja. Perbarui setelah setiap taha
 - Urutan peta kembali: Bukit Timbang `req: 'k3waktu'`. **Tempat yang sudah selesai tetap terbuka** (`State.unlocked`/`unlockedIn`), supaya anak yang sudah menamatkan Bukit Timbang di mq-v125 tidak terkunci.
 - Uji: `node tools/uji-soal.js 300` aman; galeri Kelas 3 semua tampil; pertarungan (kenalan soal baru, papan angka, jam 112 px muat di 375×667 & 375×812), cerita & latar di iPad, urutan buka disimulasikan. SW `mq-v126`.
 
+### 2026-12-22 — Peta 8 Laguna Pecahan (Kelas 3)
+- **Peta 8 bisa dimainkan** (GDD §17): 4 soal baru:
+  - `pecahanBaca`: gambar batang `Vis.frac` atau lingkaran `Vis.pie` (penyebut 2–10), bagian tak berwarna, pembilang/penyebut, nama pecahan ("tiga perempat" → 3/4); pikir 1,4.
+  - `pecahanBanding`: penyebut sama, pembilang 1, senilai (1/2 = 2/4), paling besar/kecil; dua batang `Vis.fracPair`; pikir 1,5.
+  - `pecahanJumlah`: jumlah & kurang berpenyebut sama, 1 − pecahan. Pengecoh: penyebut ikut dijumlah (5/14); pikir 1,6.
+  - `pecahanCerita`: k/n dari x benda (dan sisanya), 2 langkah dengan bar model; pikir 2,5.
+  Pilihan pecahan yang nilainya sama dengan jawaban (2/4 untuk 1/2) dibuang (`fracWrong`).
+- Monster baru **Ubur Seperempat** (`jelly` dengan `slices`: kubah dibagi 4, seperempat emas) & Ubur Merah Jambu, bos Ratu Ubur-ubur. Latar `THEMES.k3pecahan`: gosong pasir, air toska, karang bercabang (`treeShape: 'karang'`). Cerita intro & batu kedelapan. Materi bab 8 Kelas: Membaca, Membandingkan, Jumlah & Kurang, Cerita Pecahan.
+- Uji: `node tools/uji-soal.js 300` (49.200 soal) aman; galeri Kelas 3 semua tampil; pertarungan HP, cerita & latar iPad, urutan buka (setelah Bukit Timbang). SW `mq-v127`.
+
 ## Catatan dari anak (isi setelah anak bermain)
 - 2026-11-24: terasa kurang menantang → ditambah HP & serangan musuh berwaktu.
