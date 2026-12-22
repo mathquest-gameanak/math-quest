@@ -619,5 +619,15 @@ Baca file ini + `GDD.md` di awal setiap sesi kerja. Perbarui setelah setiap taha
 - `tools/galeri.html`: animasi dimatikan di kartu (animasi "pop" petunjuk berhenti di tab tersembunyi → ukuran 0 → kartu merah palsu).
 - Uji: `node tools/uji-soal.js 300` (45.000 soal) aman; galeri semua kartu tampil; pertarungan, lencana Perunggu batang, kenalan soal baru, pelajaran & cerita dicoba di browser. SW `mq-v125`.
 
+### 2026-12-22 — Peta 6 Dermaga Waktu (Kelas 3)
+- **Peta 6 bisa dimainkan** (GDD §17): 4 soal baru:
+  - `jamMenit`: jam sampai menit dengan garis menit (`Vis.clock(h, m, true)`, kelas `clock fine`, 112 px di pertarungan), pukul 13.00–22.00 ↔ siang/sore/malam, menit ↔ detik; pikir 1,6.
+  - `lamaWaktu`: berangkat–tiba dalam jam & menit, berapa menit melewati jam, pukul tiba. Pengecoh: mengurang seperti bilangan biasa (9.10 − 8.40 = 70); pikir 2.
+  - `km`: km → m, km m → m, m → km m, m cm → cm, membandingkan km & m; pikir 1,6.
+  - `jarakCerita`: 2 langkah dengan bar model (km m → m lalu tambah, pulang pergi lalu kali, menjumlah menit lalu pukul selesai); pikir 2,5.
+- Camar Badai & Bintang Jam, bos Raja Camar. Latar `THEMES.k3waktu`: dermaga senja, tiang perahu & tiang lampu berjam (`treeShape: 'jamTiang'`). Cerita intro & batu keenam; Bukit Timbang kini batu ketujuh. Materi bab 6 Kelas: Jam, Menit & Detik · Lama Waktu · Kilometer & Meter · Cerita Jarak & Waktu.
+- Urutan peta kembali: Bukit Timbang `req: 'k3waktu'`. **Tempat yang sudah selesai tetap terbuka** (`State.unlocked`/`unlockedIn`), supaya anak yang sudah menamatkan Bukit Timbang di mq-v125 tidak terkunci.
+- Uji: `node tools/uji-soal.js 300` aman; galeri Kelas 3 semua tampil; pertarungan (kenalan soal baru, papan angka, jam 112 px muat di 375×667 & 375×812), cerita & latar di iPad, urutan buka disimulasikan. SW `mq-v126`.
+
 ## Catatan dari anak (isi setelah anak bermain)
 - 2026-11-24: terasa kurang menantang → ditambah HP & serangan musuh berwaktu.

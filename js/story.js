@@ -195,17 +195,25 @@ MQ.Story = (() => {
     ],
     'k3sisa-shard': [
       {bg: 'k3sisa', actors: {hero: 30, rajaKepiting: 72}, who: 'rajaKepiting', text: 'Kamu tidak pernah lupa sisanya. Baiklah, ini batu kelima.'},
-      {actors: {rajaKepiting: null, pipo: 60, shard: 78}, fx: 'sparkle', who: 'pipo', text: 'Lima batu! Neracanya hampir lurus separuh. Pelan-pelan, kita pasti bisa.'}
+      {actors: {rajaKepiting: null, pipo: 60, shard: 78}, fx: 'sparkle', who: 'pipo', text: 'Lima batu! Neracanya hampir lurus separuh. Ayo ke Dermaga Waktu.'}
     ],
-    // Bukit Timbang: batu belum diberi nomor (Dermaga Waktu, peta 6, belum dibangun)
+    'k3waktu-intro': [
+      {bg: 'k3waktu', actors: {hero: 30, pipo: 55}, music: 'csSad', who: 'pipo', text: 'Gawat! Semua jam di Dermaga Waktu kacau. Kapal-kapal jadi terlambat.'},
+      {actors: {rajaCamar: 80}, fx: 'shake', who: 'rajaCamar', text: 'Kaak! Aku terbang 3 kilometer tiap pagi. Kamu pasti kalah cepat!'},
+      {actors: {rajaCamar: null, bintangJam: 80}, who: 'kiki', text: 'Ingat: 1 jam = 60 menit, 1 menit = 60 detik, 1 km = 1.000 m!'}
+    ],
+    'k3waktu-shard': [
+      {bg: 'k3waktu', actors: {hero: 30, rajaCamar: 72}, who: 'rajaCamar', text: 'Hitungan waktumu tepat sekali. Ini batu timbang keenam.'},
+      {actors: {rajaCamar: null, pipo: 60, shard: 78}, fx: 'sparkle', who: 'pipo', text: 'Enam batu! Kapal berangkat tepat waktu lagi. Berikutnya Bukit Timbang.'}
+    ],
     'k3timbang-intro': [
       {bg: 'k3timbang', actors: {hero: 30, pipo: 55}, who: 'pipo', text: 'Bukit Timbang! Di sini semua ditimbang dulu sebelum dibagi.'},
       {actors: {rajaKura: 80}, fx: 'shake', who: 'rajaKura', text: 'Hmm... aku berat sekali. Coba saja geser aku dari batu timbang ini!'},
       {actors: {rajaKura: null, kelomangEmas: 80}, who: 'kiki', text: 'Ingat: 1 kilogram = 1.000 gram. Lihat ujung jarum timbangan!'}
     ],
     'k3timbang-shard': [
-      {bg: 'k3timbang', actors: {hero: 30, rajaKura: 72}, who: 'rajaKura', text: 'Kamu menimbang lebih teliti dariku. Ambillah batu timbang ini.'},
-      {actors: {rajaKura: null, pipo: 60, shard: 78}, fx: 'sparkle', who: 'pipo', text: 'Satu batu lagi kembali! Neraca Emas makin lurus. Pelan-pelan, hitung dulu!'}
+      {bg: 'k3timbang', actors: {hero: 30, rajaKura: 72}, who: 'rajaKura', text: 'Kamu menimbang lebih teliti dariku. Ambillah batu timbang ketujuh.'},
+      {actors: {rajaKura: null, pipo: 60, shard: 78}, fx: 'sparkle', who: 'pipo', text: 'Tujuh batu! Neraca Emas makin lurus. Pelan-pelan, hitung dulu!'}
     ],
     /* ===== Kelas 2: Jam Besar Kota Seribu (GDD §13) ===== */
     'k2ribu-intro': [
@@ -384,7 +392,7 @@ MQ.Story = (() => {
   };
   // Kelas 2: cadangan latar sederhana (bila mesin latar pertarungan tidak ada) = latar Kelas 1 yang mirip
   BG.k2susun = BG.hutan; BG.k2kurang = BG.danau; BG.k2ukur = BG.lembah; BG.k2waktu = BG.desa; BG.k2kali1 = BG.padang; BG.k2kali2 = BG.gua; BG.k2bangun = BG.bukit; BG.k2pecahan = BG.malam; BG.k2pabrik = BG.gua; BG.k2menaraJam = BG.menara; BG.k2guaPetir = BG.gua; BG.k2istanaSalju = BG.kastil;
-  BG.k3ribu = BG.kapal; BG.k3susun = BG.lembah; BG.k3kali = BG.hutan; BG.k3bagi = BG.kapal; BG.k3sisa = BG.gua; BG.k3timbang = BG.lembah; // Kelas 3
+  BG.k3ribu = BG.kapal; BG.k3susun = BG.lembah; BG.k3kali = BG.hutan; BG.k3bagi = BG.kapal; BG.k3sisa = BG.gua; BG.k3timbang = BG.lembah; BG.k3waktu = BG.kapal; // Kelas 3
   function drawBg(canvas, kind) {
     // Kanvas tegak (160×230) agar pas di layar HP; pemandangan digambar di 96 baris bawah (OFF = geser ke bawah)
     const W = 160, H = 230, OFF = H - 96, SC = 4, b = BG[kind] || BG.desa;

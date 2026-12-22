@@ -292,8 +292,9 @@ MQ.Data = {
      spec: {kinds: ['bagi', 'bagi', 'bagi', 'bagiCerita']}, mobs: ['camarUsil', 'uburBiru'], boss: 'rajaGurita'},
     {id: 'k3sisa', kelas: 3, music: 'dgGua', pace: 1.4, name: 'Gua Sisa', icon: '🐚', lv: [38, 39], req: 'k3bagi', desc: 'Pembagian bersisa',
      spec: {kinds: ['bagiSisa', 'bagiSisa', 'bagiSisa', 'bagi', 'bagiCerita']}, mobs: ['buntalDuri', 'guritaBatu'], boss: 'rajaKepiting'}, // bos: teman lama Kelas 1
-    {id: 'k3waktu', kelas: 3, soon: true, name: 'Dermaga Waktu', icon: '⏱️', lv: [39, 41], req: 'k3sisa', desc: 'Jam, menit & detik, lama waktu, panjang (km, m, cm)'},
-    {id: 'k3timbang', kelas: 3, music: 'k2alam', pace: 1.4, name: 'Bukit Timbang', icon: '⚖️', lv: [41, 42], req: 'k3sisa', desc: 'Berat (g, kg), membaca timbangan & diagram batang', // req sementara k3sisa: kembalikan ke 'k3waktu' saat Dermaga Waktu jadi
+    {id: 'k3waktu', kelas: 3, music: 'k2kota', pace: 1.4, name: 'Dermaga Waktu', icon: '⏱️', lv: [39, 41], req: 'k3sisa', desc: 'Jam, menit & detik, lama waktu, panjang (km, m, cm)',
+     spec: {kinds: ['jamMenit', 'jamMenit', 'lamaWaktu', 'lamaWaktu', 'km', 'km', 'jarakCerita']}, mobs: ['camarBadai', 'bintangJam'], boss: 'rajaCamar'},
+    {id: 'k3timbang', kelas: 3, music: 'k2alam', pace: 1.4, name: 'Bukit Timbang', icon: '⚖️', lv: [41, 42], req: 'k3waktu', desc: 'Berat (g, kg), membaca timbangan & diagram batang',
      spec: {kinds: ['berat', 'berat', 'berat', 'batang', 'batang', 'beratCerita']}, mobs: ['kelomangEmas', 'guritaBatu'], boss: 'rajaKura'},
     {id: 'k3pecahan', kelas: 3, soon: true, name: 'Laguna Pecahan', icon: '🍰', lv: [42, 44], req: 'k3timbang', desc: 'Pecahan: membaca, membandingkan & menjumlah pecahan'},
     {id: 'k3bentuk', kelas: 3, soon: true, name: 'Pulau Bentuk', icon: '⭕', lv: [44, 45], req: 'k3pecahan', desc: 'Lingkaran & bola, segitiga, bilangan yang belum diketahui'},

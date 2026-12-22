@@ -705,6 +705,75 @@ MQ.Questions = (() => {
       () => V().hintBar([P(kg * 1000, ribu(kg * 1000), Y), P(Math.max(g, kg * 250), g, C)], 'semua = ?', `1) ${kg} kg = ${ribu(kg * 1000)} g   2) ${ribu(kg * 1000)} + ${g} = ${ribu(c)} g`));
   };
 
+  /* ===== KELAS 3 — Dermaga Waktu: jam sampai menit, 24 jam, detik, lama waktu, km (2026-12-22) ===== */
+  const durTxt = d => (d >= 60 ? `${Math.floor(d / 60)} jam` + (d % 60 ? ` ${d % 60} menit` : '') : `${d} menit`);
+  const addMin = (h, m, d) => { const t = h * 60 + m + d; return jamTxt(Math.floor(t / 60), t % 60); };
+  const BAGIAN = h => (h < 15 ? 'siang' : h < 18 ? 'sore' : 'malam');
+  /** Jam sampai menit (garis menit di jam), pukul 13.00–22.00 ↔ siang/sore/malam, menit ↔ detik. */
+  GEN.jamMenit = () => {
+    const t = rand(0, 4);
+    if (t <= 1) { const h = rand(1, 12), m = rand(1, 59), ans = jamTxt(h, m), n5 = Math.floor(m / 5), r = m % 5;
+      return hint(textQ('jamMenit', 'Pukul berapa?', 'Lihat jarum jamnya. Pukul berapa sekarang?', ans, shuffle([jamTxt(h, (m + 5) % 60), jamTxt(h, (m + 55) % 60), jamTxt(h % 12 + 1, m), jamTxt(h, (m + 1) % 60)]), V().clock(h, m, true)),
+        () => V().hintNote(`Jarum pendek lewat angka ${h}. Jarum panjang: ` + (r ? `${n5 * 5} menit lalu ${r} garis kecil = ${m} menit.` : `angka ${n5} = ${m} menit.`) + ` Jadi ${ans}.`)); }
+    if (t === 2) { const h = rand(13, 22), h12 = h - 12, bag = BAGIAN(h);
+      if (rand(0, 1)) return hint(textQ('jamMenit', `Pukul ${h12} ${bag} ditulis?`, `Pukul ${h12} ${bag}, kalau ditulis dengan 24 jam jadi pukul berapa?`, `${h}.00`, shuffle([`${h12}.00`, `${h + 1}.00`, `${h12 + 10}.00`, `${h - 1}.00`].filter(v => v !== `${h}.00`))),
+        () => V().hintNote(`Setelah pukul 12 siang, tambah 12: ${h12} + 12 = ${h}. Jadi pukul ${h}.00.`));
+      return hint(textQ('jamMenit', `Pukul ${h}.00 = pukul?`, `Pukul ${h}.00 itu pukul berapa?`, `${h12} ${bag}`, shuffle([`${h12} pagi`, `${h12 + 1} ${bag}`, `${h12 + 2} ${bag}`, `${h12 - 1 || 12} ${bag}`].filter(v => v !== `${h12} ${bag}`))),
+        () => V().hintNote(`${h} − 12 = ${h12}. Pukul ${h}.00 = pukul ${h12} ${bag}.`)); }
+    if (t === 3) { const a = rand(1, 5), c = a * 60;
+      return hint(bigQ('jamMenit', `${a} menit = ? detik`, `${a} menit sama dengan berapa detik?`, c, [a * 100, a * 10, c + 60, c - 10]), () => V().hintNote(`1 menit = 60 detik. ${a} × 60 = ${c} detik.`)); }
+    const a = rand(1, 3), b = rand(1, 11) * 5, c = a * 60 + b;
+    return hint(bigQ('jamMenit', `${a} menit ${b} detik = ? detik`, `${a} menit ${b} detik sama dengan berapa detik?`, c, [a * 100 + b, a + b, c + 60, a * 60]),
+      () => V().hintNote(`${a} menit = ${a * 60} detik, ditambah ${b} detik = ${c} detik.`));
+  };
+  /** Lama waktu melewati jam: jam & menit, berapa menit, pukul tiba. Pengecoh: mengurang seperti bilangan biasa (lupa 1 jam = 60 menit). */
+  GEN.lamaWaktu = () => {
+    const t = rand(0, 2), h = rand(6, 15), m = rand(0, 11) * 5, S = jamTxt(h, m);
+    if (t === 0) { const d = rand(7, 30) * 5, E = addMin(h, m, d), hrs = Math.floor(d / 60), [eh, em] = E.split('.').map(Number), dec = (eh - h) * 100 + em - m;
+      return hint(textQ('lamaWaktu', `Berangkat ${S}, tiba ${E}. Berapa lama?`, `Kapal berangkat pukul ${S} dan tiba pukul ${E}. Berapa lama berlayar?`, durTxt(d),
+        shuffle([durTxt(d + 5), durTxt(Math.abs(d - 10) || 5), durTxt(d + 60), dec !== d && dec > 0 ? durTxt(dec) : durTxt(d + 20)])),
+        () => V().hintNote(hrs ? `${S} → ${addMin(h, m, hrs * 60)} = ${hrs} jam, lalu → ${E} = ${d % 60} menit. Jadi ${durTxt(d)}.` : `${S} → ${E} = ${d} menit.`)); }
+    if (t === 1) { const m2 = rand(5, 10) * 5, d = rand(Math.max(2, 13 - m2 / 5), 11) * 5, E = addMin(h, m2, d), em = (m2 + d) % 60, dec = 100 + em - m2;
+      return hint(bigQ('lamaWaktu', `Pukul ${jamTxt(h, m2)} sampai ${E}. Berapa menit?`, `Dari pukul ${jamTxt(h, m2)} sampai pukul ${E}, lamanya berapa menit?`, d, [dec, d + 10, Math.abs(d - 10), d + 60]),
+        () => V().hintNote(`${jamTxt(h, m2)} → ${h + 1}.00 = ${60 - m2} menit, lalu → ${E} = ${em} menit. ${60 - m2} + ${em} = ${d} menit.`)); }
+    const hrs = rand(1, 2), mins = rand(2, 10) * 5, d = hrs * 60 + mins, E = addMin(h, m, d);
+    return hint(textQ('lamaWaktu', `Berangkat ${S}, berlayar ${durTxt(d)}. Tiba pukul?`, `Kapal berangkat pukul ${S}, berlayar ${durTxt(d)}. Tiba pukul berapa?`, E,
+      shuffle([addMin(h, m, d + 10), addMin(h, m, d - 60), addMin(h, m, d + 60), addMin(h, m, d - 10)])),
+      () => V().hintNote(`${S} + ${hrs} jam = ${addMin(h, m, hrs * 60)}, + ${mins} menit = ${E}.`));
+  };
+  /** Panjang Kelas 3: 1 km = 1.000 m, 1 m = 100 cm, km m → m, m → km m, membandingkan. */
+  const kmTxt = n => (n >= 1000 ? `${Math.floor(n / 1000)} km` + (n % 1000 ? ` ${n % 1000} m` : '') : `${n} m`);
+  GEN.km = () => {
+    const t = rand(0, 4);
+    if (t === 0) { const k = rand(1, 9), c = k * 1000;
+      return hint(bigQ('km', `${k} km = ? m`, `${k} kilometer sama dengan berapa meter?`, c, [k * 100, k * 10, k * 10000]), () => V().hintNote(`1 km = 1.000 m. Jadi ${k} km = ${ribu(c)} m.`)); }
+    if (t === 1) { const k = rand(1, 5), m = rand(1, 9) * 100 + pick([0, 50]), c = k * 1000 + m;
+      return hint(bigQ('km', `${k} km ${m} m = ? m`, `${k} kilometer ${m} meter sama dengan berapa meter?`, c, [k * 100 + m, k + m, k * 1000 + m * 10, c + 1000]),
+        () => V().hintNote(`${k} km = ${ribu(k * 1000)} m, ditambah ${m} m = ${ribu(c)} m.`)); }
+    if (t === 2) { const k = rand(1, 9), m = rand(1, 9) * 100, n = k * 1000 + m;
+      return hint(textQ('km', `${ribu(n)} m = ?`, `${n} meter sama dengan berapa kilometer berapa meter?`, kmTxt(n), shuffle([`${k * 10 + m / 100} km`, `${k} km ${m / 10} m`, kmTxt(n + 1000), `${m / 100} km ${k} m`])),
+        () => V().hintNote(`1.000 m = 1 km. ${ribu(n)} m = ${k} km dan sisa ${m} m.`)); }
+    if (t === 3) { const a = rand(1, 9), b = rand(1, 19) * 5, c = a * 100 + b;
+      return hint(bigQ('km', `${a} m ${b} cm = ? cm`, `${a} meter ${b} sentimeter sama dengan berapa sentimeter?`, c, [a * 10 + b, a * 1000 + b, a + b, c + 100]),
+        () => V().hintNote(`1 m = 100 cm. ${a} m = ${a * 100} cm, ditambah ${b} cm = ${c} cm.`)); }
+    const k = rand(1, 3), x = pick([k * 1000, k * 1000 - rand(1, 9) * 100, k * 1000 + rand(1, 9) * 100, k * 100]);
+    return signQ('km', `${k} km ○ ${ribu(x)} m`, `${k} kilometer dan ${x} meter. Pilih tanda yang benar.`, k * 1000, x, `${k} km = ${ribu(k * 1000)} m. Bandingkan ${ribu(k * 1000)} dengan ${ribu(x)}.`);
+  };
+  /** Cerita jarak & waktu 2 langkah (bar model): km m → m lalu tambah, pulang pergi lalu kali, menjumlah menit lalu pukul selesai. */
+  GEN.jarakCerita = () => {
+    const P = (n, l, c) => ({n, label: l, c}), Y = '#ffcd75', C = '#73eff7', t = rand(0, 2);
+    if (t === 0) { const k = rand(1, 4), m = rand(1, 9) * 100, n = rand(2, 9) * 100 + pick([0, 50]), a = k * 1000 + m, c = a + n;
+      return hint(bigQ('jarakCerita', `Kapal berlayar ${k} km ${m} m, lalu ${n} m lagi. Semua berapa m?`, `Kapal berlayar ${k} kilometer ${m} meter, lalu ${n} meter lagi. Semuanya berapa meter?`, c, [a, k + m + n, k * 100 + m + n, c + 1000]),
+        () => V().hintBar([P(a, ribu(a), Y), P(Math.max(n, a / 4), n, C)], 'semua = ?', `1) ${k} km ${m} m = ${ribu(a)} m   2) ${ribu(a)} + ${n} = ${ribu(c)}`)); }
+    if (t === 1) { const d = rand(3, 18) * 50, x = rand(2, 3), pp = 2 * d, c = pp * x, who = pick(['Pipo', 'Kiki', 'Momo']);
+      return hint(bigQ('jarakCerita', `Rumah ke dermaga ${d} m. ${who} pulang pergi ${x} kali. Berapa m?`, `Jarak rumah ke dermaga ${d} meter. ${who} pulang pergi ${x} kali. Semuanya berapa meter?`, c, [d * x, pp, c + d, c - d]),
+        () => V().hintBar(Array.from({length: x}, () => P(pp, ribu(pp), Y)), `semua = ${x} × ${ribu(pp)}`, `1) ${d} + ${d} = ${ribu(pp)} m   2) ${x} × ${ribu(pp)} = ${ribu(c)} m`)); }
+    const h = rand(13, 16), m = rand(0, 6) * 5, a = rand(3, 8) * 5, b = rand(3, 8) * 5, d = a + b, E = addMin(h, m, d), who = pick(['Kiki', 'Pipo', 'Momo']);
+    return hint(textQ('jarakCerita', `${who} main ${a} menit, lalu membaca ${b} menit. Mulai ${jamTxt(h, m)}. Selesai?`, `${who} bermain ${a} menit, lalu membaca ${b} menit. Mulai pukul ${jamTxt(h, m)}. Selesai pukul berapa?`, E,
+      shuffle([addMin(h, m, a), addMin(h, m, b), addMin(h, m, d + 10), addMin(h, m, d - 5)])),
+      () => V().hintBar([P(a, a, Y), P(b, b, C)], `${a} + ${b} = ${d} menit`, `1) ${a} + ${b} = ${d} menit   2) ${jamTxt(h, m)} + ${d} menit = ${E}`));
+  };
+
   /** Pola perkalian: tambah satu kelompok, urutan ditukar, atau mencari bilangan yang hilang. */
   GEN.kaliPola = s => {
     const a = pick(s.tabel || [6, 7, 8, 9]), b = rand(2, 8), c = a * b, t = rand(0, 2);
@@ -808,7 +877,7 @@ MQ.Questions = (() => {
                  pasangan: 'Pasangan bilangan', cerita: 'Soal cerita', teka: 'Teka-teki',
                  posisi: 'Bilangan urutan', berulang: 'Tambah berulang', keluarga: 'Hubungan + dan −', kelompok: 'Mengelompokkan bentuk',
                  susun: 'Menyusun bangun', belasan: 'Bilangan 11–20', dobel: 'Dobel', data: 'Diagram gambar', turus: 'Tabel turus',
-                 ratusan: 'Ratusan', nilai: 'Nilai tempat', lompat: 'Loncat 10 & 100', bersusun: 'Tambah bersusun', hitungCepat: 'Berhitung cepat', kurangSusun: 'Kurang bersusun', kurangCepat: 'Mengurang cepat', cm: 'Panjang (cm & m)', air: 'Banyaknya air (L & dL)', jam: 'Membaca jam', durasi: 'Lama waktu', uang: 'Uang', kaliArti: 'Arti perkalian', kaliTabel: 'Perkalian', kaliCerita: 'Cerita perkalian', kaliPola: 'Pola perkalian', segi: 'Segitiga & segiempat', kotak: 'Kubus & balok', ribuan: 'Bilangan sampai 10.000', pecahan: 'Pecahan', bagi: 'Pembagian', bagiSisa: 'Pembagian bersisa', bagiCerita: 'Cerita 2 langkah', susunBesar: 'Tambah bersusun besar', kurangBesar: 'Kurang bersusun besar', kaliAturan: 'Aturan perkalian', kaliPuluhan: 'Puluhan × satuan', berat: 'Berat (g & kg)', batang: 'Diagram batang', beratCerita: 'Cerita berat'};
+                 ratusan: 'Ratusan', nilai: 'Nilai tempat', lompat: 'Loncat 10 & 100', bersusun: 'Tambah bersusun', hitungCepat: 'Berhitung cepat', kurangSusun: 'Kurang bersusun', kurangCepat: 'Mengurang cepat', cm: 'Panjang (cm & m)', air: 'Banyaknya air (L & dL)', jam: 'Membaca jam', durasi: 'Lama waktu', uang: 'Uang', kaliArti: 'Arti perkalian', kaliTabel: 'Perkalian', kaliCerita: 'Cerita perkalian', kaliPola: 'Pola perkalian', segi: 'Segitiga & segiempat', kotak: 'Kubus & balok', ribuan: 'Bilangan sampai 10.000', pecahan: 'Pecahan', bagi: 'Pembagian', bagiSisa: 'Pembagian bersisa', bagiCerita: 'Cerita 2 langkah', susunBesar: 'Tambah bersusun besar', kurangBesar: 'Kurang bersusun besar', kaliAturan: 'Aturan perkalian', kaliPuluhan: 'Puluhan × satuan', berat: 'Berat (g & kg)', batang: 'Diagram batang', beratCerita: 'Cerita berat', jamMenit: 'Jam, menit & detik', lamaWaktu: 'Lama waktu', km: 'Kilometer & meter', jarakCerita: 'Cerita jarak & waktu'};
 
   return {make, GEN, NAMES, maxFor, specForLevel, nearChoices, weakWeight};
 })();

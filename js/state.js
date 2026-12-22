@@ -105,7 +105,7 @@ MQ.State = (() => {
   /** Field/dungeon/ujian bisa dimasuki? reqAll = semua area biasa harus selesai. */
   /** Eksperimen Orang Tua: semua peta, dungeon & tingkat terbuka (tanpa mengubah progress). */
   const bukaSemua = () => !!(S.settings && S.settings.bukaSemua);
-  const unlocked = place => !place.soon && (bukaSemua() || (!place.req || S.cleared.includes(place.req)) &&
+  const unlocked = place => !place.soon && (bukaSemua() || S.cleared.includes(place.id) || (!place.req || S.cleared.includes(place.req)) &&
                             (!place.reqAll || mainFields().every(f => S.cleared.includes(f.id))) &&
                             (!place.minLevel || S.level >= place.minLevel) &&
                             (!place.kelas || S.grade >= place.kelas)); // kelas atas: boleh diintip, dimainkan setelah lulus kelas sebelumnya
@@ -122,7 +122,7 @@ MQ.State = (() => {
   const unlockedIn = (place, m) => {
     if (!m || !(place.spec || place.exam) || bukaSemua()) return unlocked(place);
     const list = modeList(m);
-    return !place.soon && (!place.req || list.includes(place.req)) && (!place.reqAll || mainFields().every(f => list.includes(f.id)));
+    return !place.soon && (list.includes(place.id) || !place.req || list.includes(place.req)) && (!place.reqAll || mainFields().every(f => list.includes(f.id)));
   };
   /** Jumlah kepingan kristal = area utama yang bosnya sudah dikalahkan (cerita). */
   const shards = () => mainFields().filter(f => S.cleared.includes(f.id)).length;

@@ -83,6 +83,9 @@ MQ.Scene = (() => {
     // Gua Sisa: gua laut yang gelap & basah, kristal kecil
     k3sisa: T({sky: ['#1a1c2c', '#1f2a3f', '#25374f', '#29366f', '#2f4890'], sun: null, clouds: false, far: ['#29366f', '#3b5dc9'], mid: ['#333c57', '#566c86'],
                tree: ['#333c57', '#566c86', '#1a1c2c'], treeShape: 'rock', trees: 0.7, grass: ['#257179', '#41a6f6'], path: ['#566c86', '#94b0c2', '#333c57'], deco: 'crystals', sign: '#ffcd75'}),
+    // Dermaga Waktu: dermaga papan sore hari, tiang perahu & tiang jam
+    k3waktu: T({sky: ['#f4a3c8', '#f6cb86', '#ffcd75', '#f9dca2', '#fff3b0'], sun: '#ef7d57', far: ['#3b5dc9', '#41a6f6'], mid: ['#41a6f6', '#73eff7'],
+                tree: ['#ab5236', '#d4a373', '#5d275d'], treeShape: 'jamTiang', trees: 0.5, grass: ['#41a6f6', '#73eff7'], path: ['#ab5236', '#d4a373', '#5d275d'], deco: 'bubbles', sign: '#ffcd75'}),
     // Bukit Timbang: bukit rumput berbatu, neraca-neraca kayu di antara batu besar
     k3timbang: T({sky: ['#7ec4e8', '#8ccbea', '#9fd4ee', '#b4def2', '#cde9f5'], far: ['#38b764', '#7fdc84'], mid: ['#5a9e4a', '#8fbf6a'],
                   tree: ['#566c86', '#94b0c2', '#ab5236'], treeShape: 'neraca', trees: 0.55, grass: ['#8fbf6a', '#a7f070'], path: ['#d4a373', '#e8c49a', '#ab5236'], deco: 'rocks', sign: '#ffcd75'})
@@ -175,6 +178,11 @@ MQ.Scene = (() => {
         const tx = sx + Math.round(lean * 5.4), ty = y - 18; [[-7, 1], [-4, -1], [1, -2], [4, 0], [6, 2]].forEach(([dx, dy]) => { R(K, tx + dx - 1, ty + dy - 1, 5, 3); R(d, tx + dx, ty + dy, 3, 1); R(l, tx + dx, ty + dy + 1, 2, 1); });
         R('#5d3a28', tx, ty + 1, 2, 2); break; }
       case 'mast': R(K, sx - 1, y - 30, 3, 30); R(d, sx, y - 29, 1, 29); R('#f4f4f4', sx + 2, y - 27, 9, 10); R('#c7d3de', sx + 2, y - 19, 9, 2); break;
+      case 'jamTiang': // tiang perahu, tiap ketiga diganti tiang lampu berjam
+        if (k % 3) { R(K, sx - 1, y - 30, 3, 30); R(d, sx, y - 29, 1, 29); R('#f4f4f4', sx + 2, y - 27, 9, 10); R('#c7d3de', sx + 2, y - 19, 9, 2); break; }
+        R(K, sx - 2, y - 26, 4, 26); R('#566c86', sx - 1, y - 25, 2, 25); R(K, sx - 4, y - 2, 8, 2);
+        circle(sx, y - 31, 6, K); circle(sx, y - 31, 5, '#f4f4f4'); R(K, sx, y - 35, 1, 4); R('#e43b44', sx, y - 31, 3, 1); R('#ffcd75', sx - 1, y - 38, 3, 2);
+        break;
       case 'neraca': // batu besar, tiap ketiga diganti neraca kayu (tiang, lengan, dua piring)
         if (k % 3) { circle(sx, y - r + 2, r + 1, K); circle(sx, y - r + 2, r, d); circle(sx - 2, y - r, r - 2, l); break; }
         R(K, sx - 2, y - 24, 4, 24); R(t, sx - 1, y - 23, 2, 23); R(K, sx - 5, y - 2, 10, 2);

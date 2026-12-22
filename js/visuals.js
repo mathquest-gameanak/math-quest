@@ -254,13 +254,16 @@ MQ.Vis = (() => {
   const tallyTable = data => `<div class="tTable">${data.map(([id, n]) => `<div class="tRow"><span class="pcLbl">${fruit(id)}</span>${tally(n)}</div>`).join('')}</div>`;
 
   /** Jam dinding (Kelas 2): jarum pendek = jam, jarum panjang = menit. */
-  function clock(h, m) {
+  /** Jam analog. fine = garis menit (Kelas 3, membaca sampai menit). */
+  function clock(h, m, fine) {
     const P = (deg, r) => [30 + r * Math.sin(deg * Math.PI / 180), 30 - r * Math.cos(deg * Math.PI / 180)].map(v => v.toFixed(1));
     const nums = [...Array(12)].map((_, i) => { const [x, y] = P((i + 1) * 30, 21); return `<text x="${x}" y="${(+y + 3).toFixed(1)}" text-anchor="middle" font-size="7" font-weight="900" fill="#1a1c2c">${i + 1}</text>`; }).join('');
     const [hx, hy] = P((h % 12) * 30 + m / 2, 13), [mx, my] = P(m * 6, 22);
-    return svg('0 0 60 60', `<g shape-rendering="auto"><circle cx="30" cy="30" r="28" fill="#f4f4f4" stroke="#1a1c2c" stroke-width="3"/>${nums}` +
+    const ticks = fine ? [...Array(60)].map((_, i) => { const big = i % 5 === 0, [x1, y1] = P(i * 6, 26.4), [x2, y2] = P(i * 6, big ? 23.6 : 24.8);
+      return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#1a1c2c" stroke-width="${big ? 1.4 : 0.6}"/>`; }).join('') : '';
+    return svg('0 0 60 60', `<g shape-rendering="auto"><circle cx="30" cy="30" r="28" fill="#f4f4f4" stroke="#1a1c2c" stroke-width="3"/>${ticks}${nums}` +
       `<line x1="30" y1="30" x2="${mx}" y2="${my}" stroke="#3b5dc9" stroke-width="2.5" stroke-linecap="round"/>` +
-      `<line x1="30" y1="30" x2="${hx}" y2="${hy}" stroke="#e43b44" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="30" r="2.5" fill="#1a1c2c"/></g>`, 'clock');
+      `<line x1="30" y1="30" x2="${hx}" y2="${hy}" stroke="#e43b44" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="30" r="2.5" fill="#1a1c2c"/></g>`, fine ? 'clock fine' : 'clock');
   }
 
   /** Timbangan jarum (Kelas 3), seperti timbangan dapur: 0 di atas, jarum berputar searah jam, satu putaran = max.

@@ -1,6 +1,6 @@
 # Math Quest — Ringkasan Proyek (untuk memulai sesi baru)
 
-_Terakhir diperbarui: 2026-12-22 · versi `mq-v125`_
+_Terakhir diperbarui: 2026-12-22 · versi `mq-v126`_
 
 ## Inti
 Game RPG matematika pixel art 2D (PWA, Bahasa Indonesia) untuk anak SD, dimulai dari **Kelas 1**. Dibuat ayah untuk anaknya, kelak **dijual**.
@@ -18,7 +18,7 @@ Game RPG matematika pixel art 2D (PWA, Bahasa Indonesia) untuk anak SD, dimulai 
 ## Status per kelas
 - **Kelas 1:** lengkap (rincian di bawah).
 - **Kelas 2 (Kota Seribu, tokoh Robo):** lengkap: 9 peta, 4 dungeon, ujian, cerita, latar, musik, perlengkapan.
-- **Kelas 3 (Kepulauan Timbang, tokoh Pipo, GDD §17, RENCANA §9):** peta 1–5 & 7 bisa dimainkan (Pantai Ribuan, Teluk Bersusun, Hutan Kelapa, Pasar Apung, Gua Sisa, Bukit Timbang), 20 monster laut (bos baru Raja Kura Gunung), materi bab 1–5 & 7. Belum: peta 6, 8, 9, 4 dungeon, perlengkapan & 3 kostum, Benteng Ujian & ending3, musik, `kelasMul[3]`. Daftar bab belum dicocokkan dengan daftar isi buku asli.
+- **Kelas 3 (Kepulauan Timbang, tokoh Pipo, GDD §17, RENCANA §9):** peta 1–7 bisa dimainkan (Pantai Ribuan, Teluk Bersusun, Hutan Kelapa, Pasar Apung, Gua Sisa, Dermaga Waktu, Bukit Timbang), 20 monster laut (bos baru Raja Kura Gunung), materi bab 1–7. Belum: peta 8–9, 4 dungeon, perlengkapan & 3 kostum, Benteng Ujian & ending3, musik, `kelasMul[3]`. Daftar bab belum dicocokkan dengan daftar isi buku asli.
 
 ## Yang sudah ada (Kelas 1)
 - **6 area** (Padang=Bab 1, Hutan=Bab 2–3, Bukit=Bab 4, Danau=Bab 5–6, Lembah=Bab 7, Menara Data=Bab 8) + Kastil Ujian; **3 tingkat** Normal (Lv 1–15) / Pahlawan (16–30) / Legenda (31–40); 3 dungeon ⭐/⭐⭐/⭐⭐⭐.
@@ -37,7 +37,7 @@ Game RPG matematika pixel art 2D (PWA, Bahasa Indonesia) untuk anak SD, dimulai 
 - Alat uji: `node tools/uji-soal.js` dan `tools/galeri.html` (buka di iPad/HP).
 
 ## Rencana lanjutan (urutan saran)
-1. **Kelas 3: sisa pekerjaan** (lihat Status). Peta 6 Dermaga Waktu berikutnya; setelah jadi, `req` Bukit Timbang dikembalikan ke `k3waktu` (sementara `k3sisa`).
+1. **Kelas 3: sisa pekerjaan** (lihat Status). Berikutnya peta 8 Laguna Pecahan & peta 9 Pulau Bentuk, lalu dungeon Kelas 3 (Mercusuar Jam untuk peta 6–7 sudah bisa).
 2. **Uji di iPad/HP asli** (buka `…/math-quest/tools/galeri.html` di iPad). Bug iPad 2026-12-09 (gambar bangun 0×0 di Safari) sudah diperbaiki; scan 2026-12-15 tidak menemukan gambar lain tanpa ukuran. Bug tombol kiri atas Perpustakaan Tua belum bisa diulang.
 3. **Persiapan jual:** uji coba keluarga lain, versi gratis (2 area) + kode lisensi tanpa server, nama game final, beberapa profil anak, bahan iklan.
 4. **Menunggu user:** suara pujian ElevenLabs (`docs/SUARA-PUJIAN.md`), titik simpan menara tiap 50 tingkat, balance menara (jangan diubah dulu).

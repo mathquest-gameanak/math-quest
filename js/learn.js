@@ -166,6 +166,19 @@ MQ.Learn = (() => {
     bagiCerita: {title: 'Cerita 2 Langkah', icon: '📖', cards: [
       {t: 'Baca pelan-pelan. Cari dulu jumlah semuanya (langkah 1), lalu bagi rata (langkah 2).', v: () => V().hintNote('1) 4 × 6 = 24   2) 24 : 3 = 8')},
       {t: 'Gambar batang membantu: batang panjang = semua, dipotong sama besar = tiap bagian.', v: () => V().hintBar([{n: 8, label: '?', c: '#ffcd75'}, {n: 8, label: '?', c: '#ffcd75'}, {n: 8, label: '?', c: '#ffcd75'}], 'semua = 24', '24 : 3 = 8')}]},
+    jamMenit: {title: 'Jam, Menit & Detik', icon: '⏰', cards: [
+      {t: 'Di antara dua angka ada 5 garis kecil. Tiap garis = 1 menit. Jarum panjang lewat angka 4 (20 menit), lalu 2 garis lagi = 22 menit. Ini pukul 7.22.', v: () => V().clock(7, 22, true)},
+      {t: 'Setelah pukul 12 siang, tambah 12. Pukul 3 sore = pukul 15.00. Pukul 7 malam = pukul 19.00.', v: () => V().hintNote('3 + 12 = 15 → 15.00')},
+      {t: '1 menit = 60 detik. Jadi 2 menit = 120 detik.', v: () => V().hintNote('1 menit = 60 detik')}]},
+    lamaWaktu: {title: 'Lama Waktu', icon: '⏳', cards: [
+      {t: 'Berangkat 8.15, tiba 9.40. Loncat 1 jam dulu: 8.15 → 9.15. Lalu 9.15 → 9.40 = 25 menit. Lamanya 1 jam 25 menit.', v: () => V().hintNote('8.15 → 9.15 → 9.40')},
+      {t: 'Lewat jam? Hitung sampai jam bulat dulu. 9.40 → 10.00 = 20 menit, 10.00 → 10.05 = 5 menit. Semua 25 menit.', v: () => V().hintNote('20 + 5 = 25 menit')}]},
+    km: {title: 'Kilometer & Meter', icon: '📏', cards: [
+      {t: 'Jarak jauh diukur dengan KILOMETER (km). 1 km = 1.000 m. Jadi 3 km = 3.000 m.', v: () => V().hintNote('1 km = 1.000 m')},
+      {t: '2 km 500 m = 2.000 m + 500 m = 2.500 m. Dan ingat: 1 m = 100 cm.', v: () => V().hintNote('2 km 500 m = 2.500 m')}]},
+    jarakCerita: {title: 'Cerita Jarak & Waktu', icon: '⛵', cards: [
+      {t: 'Kapal berlayar 1 km 200 m, lalu 300 m lagi. Langkah 1: 1 km 200 m = 1.200 m. Langkah 2: 1.200 + 300 = 1.500 m.', v: () => V().hintBar([{n: 1200, label: '1.200', c: '#ffcd75'}, {n: 300, label: '300', c: '#73eff7'}], 'semua = ?', '1.200 + 300 = 1.500 m')},
+      {t: 'Main 20 menit, lalu membaca 25 menit, mulai 15.00. Langkah 1: 20 + 25 = 45 menit. Langkah 2: selesai pukul 15.45.', v: () => V().hintNote('15.00 + 45 menit = 15.45')}]},
     berat: {title: 'Berat: Gram & Kilogram', icon: '⚖️', cards: [
       {t: '1 kilogram (kg) = 1.000 gram (g). Benda ringan ditimbang dengan gram, benda berat dengan kilogram.', v: () => V().hintNote('1 kg = 1.000 g')},
       {t: 'Membaca timbangan: lihat ujung jarum. Di timbangan ini garis panjang 100 g, garis pendek 50 g. Jarum di 350 g.', v: () => V().scale(1000, 100, 50, 350, 'g')},
@@ -205,7 +218,7 @@ MQ.Learn = (() => {
     // Kelas 3 (GDD §17): 9 bab = 9 peta. Bab tanpa k = belum dibuat (Segera). Nama bab dicocokkan lagi dengan buku asli.
     3: [{t: 'Bilangan sampai 10.000', k: ['ribuan'], max: 10000},
         {t: 'Jumlah & Kurang Bersusun', k: ['bersusun', 'kurangSusun'], max: 100}, {t: 'Perkalian', k: ['kaliTabel', 'kaliPola'], max: 90}, {t: 'Pembagian', k: ['bagi', 'bagiCerita'], max: 81}, {t: 'Pembagian Bersisa', k: ['bagiSisa'], max: 81},
-        {t: 'Waktu & Panjang'}, {t: 'Berat & Diagram', k: ['berat', 'batang', 'beratCerita'], max: 1000}, {t: 'Pecahan'}, {t: 'Lingkaran & Segitiga'}]
+        {t: 'Waktu & Panjang', k: ['jamMenit', 'lamaWaktu', 'km', 'jarakCerita'], max: 1000}, {t: 'Berat & Diagram', k: ['berat', 'batang', 'beratCerita'], max: 1000}, {t: 'Pecahan'}, {t: 'Lingkaran & Segitiga'}]
   };
   // Jenis soal Kelas 3 memakai pelajaran yang sudah ada (untuk pelajaran saat pingsan)
   Object.assign(LESSONS, {susunBesar: LESSONS.bersusun, kurangBesar: LESSONS.kurangSusun, kaliAturan: LESSONS.kaliPola, kaliPuluhan: LESSONS.kaliTabel});
