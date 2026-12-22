@@ -361,6 +361,20 @@ window.MQ = window.MQ || {};
     mouth(P, cx - 1, 11, 'smile');
     return P.outline();
   }
+  /** Kerang (Kelas 3): cangkang atas bergaris kipas dengan mata, celah merah jambu berisi mutiara, cangkang bawah. */
+  function clam(o) {
+    const big = o.boss, s = big ? 1.4 : 1, P = grid(big ? 40 : 28, big ? 34 : 24), cx = P.w / 2, cy = Math.round(P.h - 8 * s), rx = 12 * s, ry = 9 * s;
+    P.ell(cx, cy + 1, rx, 5 * s, o.d, (x, y) => y >= cy + 1);                                                // cangkang bawah
+    P.rect(Math.round(cx - rx + 2), cy - 1, Math.round(rx * 2 - 4), 3, '#f4a3c8');                          // celah merah jambu
+    P.ell(cx, cy - 2, rx, ry, o.b, (x, y) => y <= cy - 2);                                                    // cangkang atas
+    [-62, -34, -10, 10, 34, 62].forEach(a => { const r0 = a * Math.PI / 180; for (let r = ry * (Math.abs(a) < 40 ? 0.78 : 0.45); r < ry - 0.5; r += 0.5) P.px(cx - 0.5 + Math.sin(r0) * r * rx / ry, cy - 2 - Math.cos(r0) * r, o.d); }); // garis kipas
+    P.ell(cx - rx * 0.4, cy - 2 - ry * 0.55, 2 * s, 1.2 * s, o.l);                                           // kilap
+    for (let x = Math.round(cx - rx + 3 * s); x < cx + rx - 3 * s; x += Math.round(3 * s)) P.px(x, cy + 2 + Math.round(2 * s), o.l); // garis cangkang bawah
+    P.ell(cx, cy, 2.2 * s, 1.8 * s, W).px(Math.round(cx - 1), cy - 1, '#c7f0ff');                           // mutiara
+    eyes(P, Math.round(cx), Math.round(cy - 6 * s), Math.round(3 * s), {angry: o.angry, eh: big ? 4 : 3});
+    if (o.crown) crown(P, cx, Math.round(cy - 2 - ry + 1), big ? 14 : 10, o.gem);
+    return P.outline();
+  }
   /** Hiu karet (bos Kelas 3): hiu mainan bulat mengilap, sirip punggung, gigi putih, menghadap kiri. */
   function shark(o) {
     const big = o.boss, s = big ? 1.4 : 1, P = grid(big ? 42 : 30, big ? 34 : 24), cx = Math.round(P.w / 2), cy = Math.round(P.h - 9 * s);
@@ -497,6 +511,8 @@ window.MQ = window.MQ || {};
     rajaKelomang:  () => hermit({boss: true, b: '#e43b44', d: '#5d275d', shell: '#b06fd0', shSh: '#5d275d', angry: true, crown: true}),
     bintangLaut:   () => star({b: '#ef7d57', d: '#b13e53', l: '#ffcd75'}),
     bintangJam:    () => star({b: '#73eff7', d: '#3b5dc9', l: W, clock: true}),
+    kerangMutiara: () => clam({b: '#94b0c2', d: '#566c86', l: '#c7d3de'}),
+    kerangRaksasa: () => clam({boss: true, b: '#b06fd0', d: '#5d275d', l: '#f4a3c8', angry: true, crown: true, gem: '#73eff7'}),
     bajakKecil:    () => pirate({skin: '#ffe4c4', shirt: '#e43b44', band: '#b13e53', pants: '#29366f'}),
     rajaHiu:       () => shark({boss: true, b: '#41a6f6', d: '#3b5dc9', l: '#c7f0ff', angry: true, crown: true, gem: '#e43b44'}),
     bintangSegitiga: () => star({arms: 3, b: '#41a6f6', d: '#3b5dc9', l: '#73eff7'}),

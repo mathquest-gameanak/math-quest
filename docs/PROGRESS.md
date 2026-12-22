@@ -651,5 +651,10 @@ Baca file ini + `GDD.md` di awal setiap sesi kerja. Perbarui setelah setiap taha
 - **3 senjata Kelas 3:** Pedang Karang (toko), Tombak Trisula & Pedang Mutiara (Pandai Besi). Ikon baru: Mutiara Ribuan, 3 senjata.
 - Uji: `node tools/uji-soal.js 150` aman; `node --check` semua JS; di browser (375×812 & 768×1024): ×10 di Kelas 3 (HP 980, monster 1.490, pukulan −80), Kelas 1 tetap HP 98 tanpa tanda; kartu & detail dungeon, penghuni, cerita intro/kunci/penutup, pertarungan dungeon, Toko & Pandai Besi. Bos dan peti harta belum dicoba sampai akhir (main otomatis terlalu lambat saat panel tersembunyi). SW `mq-v129`.
 
+### 2026-12-22 — Dungeon 2 Gua Kerang Raksasa & pelindung Kelas 3
+- **Dungeon Gua Kerang Raksasa** (`k3kerang`, setelah Gua Sisa, Lv 39–42, 6 ruang): soal pembagian & bagi bersisa. Monster baru Kerang Mutiara & bos Kerang Raksasa (tubuh `clam`), Kelomang Merah, monster kunci Gurita Tinta. Bahan khusus Karang Merah (pelindung). Gambar luar (gua batu, kerang raksasa membuka-tutup, karang, gelembung cincin), dalam, pertarungan gua bawah laut. Cerita intro/kunci/penutup. Ikon 🦪.
+- **3 pelindung Kelas 3:** Perisai Tempurung (toko), Perisai Sisik & Perisai Karang Merah (Pandai Besi), ikon baru + ikon Karang Merah.
+- Uji: `node tools/uji-soal.js 150` aman; `node --check` semua JS; browser 768×1024: kartu & gambar dungeon, monster, cerita tiga adegan, pertarungan (HP ×10: 1.020), Toko & Pandai Besi. Bos & peti harta belum dimainkan sampai akhir. SW `mq-v130`.
+
 ## Catatan dari anak (isi setelah anak bermain)
 - 2026-11-24: terasa kurang menantang → ditambah HP & serangan musuh berwaktu.

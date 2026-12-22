@@ -92,6 +92,9 @@ MQ.Scene = (() => {
     // Kapal Bajak Laut Kue (dungeon Kelas 3): dek kapal di laut siang, tiang berlayar kue, tong & peti kue
     k3kapal: T({sky: ['#5ab4e6', '#6cc0ea', '#80cbee', '#97d7f1', '#b2e3f4'], far: ['#3b5dc9', '#41a6f6'], mid: ['#41a6f6', '#73eff7'],
                 tree: ['#ab5236', '#d4a373', '#5d275d'], treeShape: 'kapalKue', trees: 0.6, grass: ['#ab5236', '#d4a373'], path: ['#d4a373', '#e8c49a', '#ab5236'], deco: 'cookies', sign: '#ffcd75'}),
+    // Gua Kerang Raksasa (dungeon Kelas 3): gua bawah laut, karang merah, kerang di pasir
+    k3kerang: T({sky: ['#1a1c2c', '#1c2738', '#1f3445', '#224352', '#257179'], sun: null, clouds: false, far: ['#29366f', '#257179'], mid: ['#333c57', '#257179'],
+                 tree: ['#e43b44', '#b13e53', '#5d275d'], treeShape: 'karang', trees: 0.75, grass: ['#566c86', '#94b0c2'], path: ['#d4a373', '#e8c49a', '#ab5236'], deco: 'shells', sign: '#ffcd75'}),
     // Pulau Bentuk: pantai siang, batu bulat (bola) & batu segitiga di antara pohon kelapa
     k3bentuk: T({sky: ['#41a6f6', '#5ab4e6', '#73c8f0', '#94d8f4', '#b4e8f6'], far: ['#3b5dc9', '#73eff7'], mid: ['#e8c49a', '#fff3b0'],
                  tree: ['#ef7d57', '#ffcd75', '#b13e53'], treeShape: 'bentuk', trees: 0.5, grass: ['#e8c49a', '#ffe4c4'], path: ['#ffe4c4', '#fff3b0', '#d4a373'], deco: 'shells', sign: '#ffcd75'}),

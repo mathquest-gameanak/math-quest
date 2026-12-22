@@ -37,7 +37,7 @@ Game RPG matematika pixel art 2D (PWA, Bahasa Indonesia) untuk anak SD, dimulai 
 - Alat uji: `node tools/uji-soal.js` dan `tools/galeri.html` (buka di iPad/HP).
 
 ## Rencana lanjutan (urutan saran)
-1. **Kelas 3: sisa pekerjaan** (lihat Status). Sudah: angka ×10 di wilayah Kelas 3, dungeon 1 Kapal Bajak Laut Kue & 3 senjata (mq-v129). Berikutnya dungeon 2–4 (Gua Kerang Raksasa, Mercusuar Jam, Istana Karang) dengan pelindung, aksesori & 3 kostum, lalu setel balance Kelas 3 (HP Normal, `kelasMul[3]`), Benteng Ujian & ending3.
+1. **Kelas 3: sisa pekerjaan** (lihat Status). Sudah: angka ×10 di wilayah Kelas 3, dungeon Kapal Bajak Laut Kue & 3 senjata, dungeon Gua Kerang Raksasa & 3 pelindung (mq-v130). Berikutnya dungeon 3–4 (Mercusuar Jam, Istana Karang) dengan aksesori, perlengkapan terkuat & 3 kostum, lalu setel balance Kelas 3 (HP Normal, `kelasMul[3]`), Benteng Ujian & ending3.
 2. **Uji di iPad/HP asli** (buka `…/math-quest/tools/galeri.html` di iPad). Bug iPad 2026-12-09 (gambar bangun 0×0 di Safari) sudah diperbaiki; scan 2026-12-15 tidak menemukan gambar lain tanpa ukuran. Bug tombol kiri atas Perpustakaan Tua belum bisa diulang.
 3. **Persiapan jual:** uji coba keluarga lain, versi gratis (2 area) + kode lisensi tanpa server, nama game final, beberapa profil anak, bahan iklan.
 4. **Menunggu user:** suara pujian ElevenLabs (`docs/SUARA-PUJIAN.md`), titik simpan menara tiap 50 tingkat, balance menara (jangan diubah dulu).

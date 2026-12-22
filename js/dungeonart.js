@@ -137,6 +137,7 @@ MQ.DungeonArt = (() => {
     k2menaraJam: {bg: '#2a1a2e', wall: '#ab5236', wall2: '#5d3a28', lite: '#d4a373', floor: '#4a3420', rug: '#b13e53', acc: '#ffcd75', acc2: '#ef7d57', deco: 'books'},
     k2guaPetir: {bg: '#1a1c2c', wall: '#333c57', wall2: '#1a1c2c', lite: '#566c86', floor: '#29366f', rug: '#5d275d', acc: '#fff3b0', acc2: '#ffcd75', deco: 'crystal'},
     k2istanaSalju: {bg: '#29366f', wall: '#73eff7', wall2: '#41a6f6', lite: '#c7f0ff', floor: '#94b0c2', rug: '#3b5dc9', acc: '#f4f4f4', acc2: '#c7f0ff', deco: 'crystal'},
+    k3kerang: {bg: '#1a1c2c', wall: '#257179', wall2: '#29366f', lite: '#73eff7', floor: '#333c57', rug: '#b13e53', acc: '#f4a3c8', acc2: '#ffcd75', deco: 'crystal'},
     k3kapal: {bg: '#3b2a17', wall: '#ab5236', wall2: '#6d4b27', lite: '#d4a373', floor: '#5d3a28', rug: '#b13e53', acc: '#ffcd75', acc2: '#ef7d57', deco: 'ship'},
     perpustakaan: {bg: '#2a1a2e', wall: '#5d275d', wall2: '#3b2a17', lite: '#b13e53', floor: '#4a3420', rug: '#b13e53', acc: '#ffcd75', acc2: '#ef7d57', deco: 'books'}
   };
@@ -196,6 +197,7 @@ MQ.DungeonArt = (() => {
     k2menaraJam:   {sky: ['#5d275d', '#b13e53', '#ef7d57', '#ffcd75', '#fff3b0'], ground: '#5d3a28', b: '#d4a373', b2: '#ab5236', win: '#ffcd75', type: 'clock'},
     k2guaPetir:    {sky: ['#1a1c2c', '#222a44', '#29366f', '#333c57', '#566c86'], ground: '#333c57', b: '#566c86', b2: '#333c57', win: '#ffcd75', type: 'cave'},
     k2istanaSalju: {sky: ['#3b5dc9', '#41a6f6', '#73eff7', '#c7f0ff', '#f4f4f4'], ground: '#f4f4f4', b: '#c7f0ff', b2: '#73eff7', win: '#41a6f6', type: 'ice'},
+    k3kerang:      {sky: ['#29366f', '#3b5dc9', '#41a6f6', '#73c8f0', '#94d8f4'], ground: '#d4a373', b: '#566c86', b2: '#333c57', win: '#ffcd75', type: 'clam'},
     k3kapal:       {sky: ['#41a6f6', '#5ab4e6', '#73c8f0', '#94d8f4', '#b4e8f6'], ground: '#3b5dc9', b: '#ab5236', b2: '#6d4b27', win: '#ffcd75', type: 'ship'}
   };
   function k2Out(id, t) {
@@ -216,6 +218,14 @@ MQ.DungeonArt = (() => {
     } else if (P.type === 'cave') {
       ell(cx, 84, 46, 40, K, 0, 84); ell(cx, 84, 45, 39, P.b, 0, 84); ell(cx - 12, 62, 22, 18, '#94b0c2', 0, 84);
       if (Math.floor(t * 1.5) % 4 === 0) { let x = 40, y = 0; while (y < 40) { const nx = x + (hash(y + Math.floor(t)) - 0.5) * 10; R('#fff3b0', Math.min(x, nx), y, Math.abs(nx - x) + 1, 1); R('#fff3b0', nx, y, 1, 5); x = nx; y += 5; } }
+    } else if (P.type === 'clam') { // gua batu di pantai, kerang raksasa ungu jadi atap pintu, karang merah & gelembung
+      ell(cx, 84, 50, 42, K, 0, 84); ell(cx, 84, 49, 41, P.b, 0, 84); ell(cx + 16, 70, 24, 22, P.b2, 0, 84);
+      const open = Math.round((Math.sin(t * 1.2) + 1) * 1.5);                                                 // kerang membuka-tutup pelan
+      ell(cx, 62 - open, 28, 18, K, 0, 62 - open); ell(cx, 62 - open, 27, 17, '#b06fd0', 0, 62 - open);
+      for (let a = -60; a <= 60; a += 24) { const r = a * Math.PI / 180; for (let k = 4; k < 17; k++) R('#5d275d', cx + Math.sin(r) * k * 1.6, 62 - open - Math.cos(r) * k, 1, 1); }
+      R('#f4a3c8', cx - 26, 62 - open, 52, open + 2); ell(cx, 63, 4, 3, '#f4f4f4');                          // celah & mutiara
+      [[40, 0], [150, 1], [162, 0]].forEach(([x, i]) => { R(K, x - 1, 62, 3, 22); R('#e43b44', x, 63, 1, 21); R(K, x - 6, 70 + i * 4, 6, 3); R('#e43b44', x - 5, 71 + i * 4, 4, 1); R(K, x + 1, 66 + i * 3, 6, 3); R('#e43b44', x + 2, 67 + i * 3, 4, 1); });
+      for (let i = 0; i < 8; i++) { const p = (t * 0.25 + hash(i)) % 1; const x = Math.round(60 + hash(i + 2) * 80), y = Math.round(84 - p * 80); R('#c7f0ff', x - 1, y - 2, 2, 1); R('#c7f0ff', x - 1, y + 1, 2, 1); R('#c7f0ff', x - 2, y - 1, 1, 2); R('#c7f0ff', x + 1, y - 1, 1, 2); } // gelembung naik (cincin)
     } else if (P.type === 'ship') { // kapal bajak laut kue di laut: lambung, dua tiang, layar berlambang kue, bendera
       const bob = Math.round(Math.sin(t * 1.5) * 1.5);
       for (let k = 0; k < 4; k++) R('#73eff7', ((k * 53 + t * 8) % 230) - 20, 86 + (k % 2) * 4, 14, 1); // ombak

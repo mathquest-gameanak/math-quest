@@ -67,6 +67,8 @@ MQ.Data = {
     // ===== Kelas 3 (RENCANA §9): makhluk laut Kepulauan Timbang. Peta mana yang memakai monster mana: tahap 3 per peta. =====
     uburBiru:       {kelas: 3, name: 'Ubur Biru', lore: 'Ubur Biru melayang pelan sambil menghitung ribuan gelembung. Jangan disentuh, gatal!', kat: 'terbang', sprite: 'slime', drop: 'sisikIkan'},
     uburUngu:       {kelas: 3, name: 'Ubur Merah Jambu', lore: 'Ubur Merah Jambu membagi cahayanya sama rata ke semua tentakel.', kat: 'terbang', sprite: 'slime', drop: 'sisikIkan'},
+    kerangMutiara:  {kelas: 3, name: 'Kerang Mutiara', lore: 'Kerang Mutiara punya 12 mutiara. Ia membaginya rata ke 3 teman: masing-masing 4!', kat: 'keras', sprite: 'slime', drop: 'tintaGurita'},
+    kerangRaksasa:  {kelas: 3, name: 'Kerang Raksasa', lore: 'Kerang Raksasa adalah ibu para kerang. Ia menutup diri rapat-rapat sampai mutiaranya dibagi rata dan adil.', kat: 'keras', sprite: 'slime', drop: 'sisikIkan'},
     bajakKecil:     {kelas: 3, name: 'Bajak Laut Kecil', lore: 'Bajak Laut Kecil lebih suka kue daripada emas. Ia menghitung kuenya sampai ribuan... lalu lupa dan mulai lagi!', sprite: 'slime', drop: 'buluCamar'},
     rajaHiu:        {kelas: 3, name: 'Raja Hiu Karet', lore: 'Raja Hiu Karet terbuat dari karet. Kalau dipukul ia memantul: boing! Ia menjaga peti kue para bajak laut.', sprite: 'slime', drop: 'sisikIkan'},
     bintangSegitiga: {kelas: 3, name: 'Bintang Segitiga', lore: 'Bintang Segitiga hanya punya tiga lengan. Tiga ujung, tiga sisi: ia bangga sekali jadi segitiga!', sprite: 'slime', drop: 'sisikIkan'},
@@ -178,6 +180,8 @@ MQ.Data = {
     sisikIkan:   {type: 'bahan', name: 'Sisik Berkilau', icon: 'shard', pal: {c: '#73eff7', C: '#f4a3c8'}, kelas: 3, desc: 'Dari ubur-ubur, buntal, bintang laut & kura-kura (Kelas 3).'},
     tintaGurita: {type: 'bahan', name: 'Tinta Gurita', icon: 'blob', pal: {g: '#29366f', G: '#3b5dc9'}, kelas: 3, desc: 'Dari para Gurita (Kelas 3).'},
     buluCamar:   {type: 'bahan', name: 'Bulu Camar', icon: 'shard', pal: {c: '#f4f4f4', C: '#94b0c2'}, kelas: 3, desc: 'Dari camar & kelomang (Kelas 3).'},
+    karangMerah: {type: 'bahan', name: 'Karang Merah', icon: 'shard', pal: {c: '#e43b44', C: '#f4a3c8'}, from: 'k3kerang', kelas: 3,
+                  desc: 'Bahan khusus PELINDUNG Kelas 3. Dari Gua Kerang Raksasa (makin banyak di ⭐⭐⭐).'},
     mutiaraRibu: {type: 'bahan', name: 'Mutiara Ribuan', icon: 'coin', pal: {y: '#fff3b0', Y: '#ffcd75'}, from: 'k3kapal', kelas: 3,
                   desc: 'Bahan khusus SENJATA Kelas 3. Dari Kapal Bajak Laut Kue (makin banyak di ⭐⭐⭐).'},
 
@@ -201,6 +205,13 @@ MQ.Data = {
                       desc: 'Serangan +34. Ekstra +10 di soal bilangan, bersusun & perkalian Kelas 3. Kritikal +15%, damage kritikal +40%.'},
     pedangMutiara:   {type: 'senjata', name: 'Pedang Mutiara', icon: 'sword', pal: {w: '#fff3b0', y: '#c7f0ff'}, kelas: 3, atk: 42, crit: 20, critDmg: 60, upMat: 'mutiaraRibu',
                       recipe: {mutiaraRibu: 8, sisikIkan: 4, mahkota: 3, koin: 300}, desc: 'Serangan +42. Kritikal +20%, damage kritikal +60%.'},
+    // Kelas 3: pelindung, bahan khusus Karang Merah dari Gua Kerang Raksasa
+    perisaiTempurung: {type: 'pelindung', name: 'Perisai Tempurung', icon: 'shield', pal: {b: '#38b764', y: '#a7f070'}, price: 350, kelas: 3, hp: 105, def: 18, upMat: 'karangMerah',
+                       desc: 'HP +105, Pertahanan +18. Perisai dasar Kelas 3.'},
+    perisaiSisik:     {type: 'pelindung', name: 'Perisai Sisik', icon: 'shield', pal: {b: '#41a6f6', y: '#73eff7'}, kelas: 3, hp: 120, def: 21, upMat: 'karangMerah',
+                       recipe: {sisikIkan: 8, buluCamar: 4, koin: 150}, desc: 'HP +120, Pertahanan +21.'},
+    perisaiKarang:    {type: 'pelindung', name: 'Perisai Karang Merah', icon: 'shield', pal: {b: '#b13e53', y: '#f4a3c8'}, kelas: 3, hp: 150, def: 25, upMat: 'karangMerah',
+                       recipe: {karangMerah: 8, tintaGurita: 4, mahkota: 3, koin: 300}, desc: 'HP +150, Pertahanan +25.'},
     perisaiBesi:     {type: 'pelindung', name: 'Perisai Besi', icon: 'shield', pal: {b: '#566c86', y: '#c7d3de'}, price: 180, kelas: 2, hp: 35, def: 7, upMat: 'pasirWaktu',
                       desc: 'HP +35, Pertahanan +7. Perisai dasar Kelas 2.'},
     perisaiCangkang: {type: 'pelindung', name: 'Perisai Cangkang', icon: 'shield', pal: {b: '#b13e53', y: '#ef7d57'}, kelas: 2, hp: 45, def: 9, upMat: 'pasirWaktu',
@@ -218,11 +229,11 @@ MQ.Data = {
   },
 
   /** Urutan barang di Toko dan resep di Pandai Besi. */
-  shop: ['ramuan', 'pedangKayu', 'perisaiKayu', 'pedangBesi', 'perisaiBesi', 'pedangKarang'],
+  shop: ['ramuan', 'pedangKayu', 'perisaiKayu', 'pedangBesi', 'perisaiBesi', 'pedangKarang', 'perisaiTempurung'],
   smith: ['pedangPenjumlah', 'kapakPengurang', 'perisaiBatu', 'kalungKoin', 'jimatKilat', 'tongkatBentuk', 'paluPuluhan', 'cincinBintang',
           'pedangKristal', 'perisaiMutiara', 'jimatTinta', 'pedangPahlawan', 'zirahPahlawan', 'mahkotaBijak', 'pedangBintang',
           'pedangRobot', 'perisaiCangkang', 'kalungEmbun', 'tombakKali', 'pedangPetir', 'zirahWaktu', 'jamSaku', 'pedangSalju', 'perisaiEs', 'mahkotaSalju',
-          'tombakTrisula', 'pedangMutiara'],
+          'tombakTrisula', 'pedangMutiara', 'perisaiSisik', 'perisaiKarang'],
 
   /* Area = jalur 5 titik: 1, 2, ⭐ mini bos (mini, atau monster biasa yang lebih besar), 4, 👑 bos. Bisa diulang.
      Field Kelas 1, berurutan. spec.kinds = jenis soal (lihat questions.js GEN);
@@ -322,7 +333,11 @@ MQ.Data = {
     {id: 'k3kapal', kelas: 3, music: 'dgKapal', pace: 1.4, name: 'Kapal Bajak Laut Kue', icon: '⛵', req: 'k3kali', lv: [34, 37], rooms: 6, keyRoom: 3, key: 'kelomangEmas',
      dungeon: true, desc: 'Bajak laut kecil salah menghitung peti kue. Bantu hitung ulang!', topic: 'Bilangan 10.000, bersusun & perkalian',
      spec: {kinds: ['ribuan', 'susunBesar', 'kurangBesar', 'kaliAturan', 'kaliPuluhan'], max: 10000, tabel: [2, 3, 4, 5, 6, 7, 8, 9]}, mobs: ['bajakKecil', 'buntalKuning'], boss: 'rajaHiu',
-     reward: {coins: 70, items: {ramuan: 3, mahkota: 2, mutiaraRibu: 2}}}
+     reward: {coins: 70, items: {ramuan: 3, mahkota: 2, mutiaraRibu: 2}}},
+    {id: 'k3kerang', kelas: 3, music: 'dgGua', pace: 1.4, name: 'Gua Kerang Raksasa', icon: '🦪', req: 'k3sisa', lv: [39, 42], rooms: 6, keyRoom: 3, key: 'guritaTinta',
+     dungeon: true, desc: 'Kerang raksasa menutup diri. Bagi mutiaranya dengan rata!', topic: 'Pembagian & bagi bersisa',
+     spec: {kinds: ['bagi', 'bagi', 'bagiSisa', 'bagiSisa', 'bagiCerita']}, mobs: ['kerangMutiara', 'kelomangMerah'], boss: 'kerangRaksasa',
+     reward: {coins: 80, items: {ramuan: 3, mahkota: 2, karangMerah: 2}}}
   ],
 
   /* Dungeon bercerita (dibuka dari menu 🏰 Dungeon, js/dungeon.js; tingkat ⭐/⭐⭐/⭐⭐⭐ di balance.js "tiers"):

@@ -301,6 +301,21 @@ MQ.ItemArt = (() => {
     tombakKali: () => { const P = grid(N, N); for (let k = 0; k < 17; k++) P.px(3 + k, 21 - k, '#ab5236').px(4 + k, 21 - k, '#5d3a28'); P.ell(20, 4, 3.5, 3.5, '#b06fd0'); for (let i = -2; i <= 2; i++) P.px(20 + i, 4 + i, '#f4f4f4').px(20 + i, 4 - i, '#f4f4f4'); return P.outline(); },
     mahkotaBijak: () => crown('#73eff7', '#41a6f6', ['#b06fd0', '#ffcd75', '#b06fd0']),
     // Kelas 3: senjata laut & bahan khusus Mutiara Ribuan (mutiara emas)
+    karangMerah() {
+      const P = grid(N, N);
+      P.ell(12, 21, 9, 2.5, '#d4a373');                                                                     // pasir
+      P.rect(11, 9, 3, 12, '#e43b44').rect(6, 12, 5, 2, '#e43b44').rect(6, 6, 2, 7, '#e43b44');           // batang & cabang kiri
+      P.rect(14, 14, 5, 2, '#e43b44').rect(17, 8, 2, 7, '#e43b44').rect(11, 4, 3, 6, '#e43b44');          // cabang kanan & atas
+      P.recolor('#e43b44', '#b13e53', (x, y) => x === 13 || x === 7 || x === 18);
+      [[7, 5], [18, 7], [12, 3]].forEach(([x, y]) => P.ell(x, y, 1.6, 1.6, '#f4a3c8'));                   // ujung membulat
+      P.px(11, 10, W).px(6, 8, W);
+      return P.outline();
+    },
+    perisaiTempurung: () => kite('#257179', ['#a7f070', '#38b764'], P => { P.ell(12, 11, 4.5, 3.8, '#257179').ell(12, 11, 3.2, 2.6, '#a7f070');
+      P.rect(12, 3, 1, 5, '#257179').rect(12, 15, 1, 5, '#257179').rect(4, 11, 4, 1, '#257179').rect(17, 11, 4, 1, '#257179'); }),
+    perisaiSisik: () => kite('#3b5dc9', ['#73eff7', '#41a6f6'], P => { for (let y = 5; y < 19; y += 4) for (let x = (y % 8 === 5 ? 5 : 7); x < 19; x += 4) P.px(x, y, '#3b5dc9').px(x + 1, y + 1, '#3b5dc9').px(x + 2, y + 1, '#3b5dc9').px(x + 3, y, '#3b5dc9'); }),
+    perisaiKarang: () => kite('#5d275d', ['#f4a3c8', '#ef7d57'], P => { P.rect(11, 7, 2, 11, '#b13e53').rect(7, 11, 4, 1, '#b13e53').rect(7, 7, 1, 4, '#b13e53').rect(13, 13, 4, 1, '#b13e53').rect(16, 9, 1, 4, '#b13e53');
+      [[7, 6], [16, 8], [11.5, 6]].forEach(([x, y]) => P.ell(x + 0.5, y, 1.3, 1.3, '#e43b44')); }),
     mutiaraRibu: () => recol('mutiara', {'#c7f0ff': '#fff3b0', '#73a8c8': '#ffcd75'}),
     pedangKarang: () => sword(['#f4a3c8', '#ef7d57', '#b13e53'], '#ffcd75', '#ab5236', '#5d275d'),
     pedangMutiara: () => sword(['#f4f4f4', '#fff3b0', '#ffcd75'], '#73eff7', '#41a6f6', '#3b5dc9', '#c7f0ff'),
