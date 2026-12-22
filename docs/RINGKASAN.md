@@ -1,6 +1,6 @@
 # Math Quest — Ringkasan Proyek (untuk memulai sesi baru)
 
-_Terakhir diperbarui: 2026-12-22 · versi `mq-v123`_
+_Terakhir diperbarui: 2026-12-22 · versi `mq-v124`_
 
 ## Inti
 Game RPG matematika pixel art 2D (PWA, Bahasa Indonesia) untuk anak SD, dimulai dari **Kelas 1**. Dibuat ayah untuk anaknya, kelak **dijual**.
@@ -33,6 +33,7 @@ Game RPG matematika pixel art 2D (PWA, Bahasa Indonesia) untuk anak SD, dimulai 
 - iPad: viewport khusus tablet (penuh lebar).
 - Soal menyesuaikan kelemahan anak (20 jawaban terakhir per jenis, soal salah diulang), soal ketik sendiri dengan papan angka (Kelas 2+), pengingat cadangan, ikon pixel pengganti emoji (`js/emoji.js`).
 - Halaman Orang Tua: 3 tab (Laporan / Pengaturan / Data).
+- Lencana Mahir per jenis soal (🥉🥈🥇, tidak bisa hilang) + 2 medali; kenalan jenis soal baru (kartu materi Kelas sebelum soal pertama).
 - Alat uji: `node tools/uji-soal.js` dan `tools/galeri.html` (buka di iPad/HP).
 
 ## Rencana lanjutan (urutan saran)
@@ -40,7 +41,7 @@ Game RPG matematika pixel art 2D (PWA, Bahasa Indonesia) untuk anak SD, dimulai 
 2. **Uji di iPad/HP asli** (buka `…/math-quest/tools/galeri.html` di iPad). Bug iPad 2026-12-09 (gambar bangun 0×0 di Safari) sudah diperbaiki; scan 2026-12-15 tidak menemukan gambar lain tanpa ukuran. Bug tombol kiri atas Perpustakaan Tua belum bisa diulang.
 3. **Persiapan jual:** uji coba keluarga lain, versi gratis (2 area) + kode lisensi tanpa server, nama game final, beberapa profil anak, bahan iklan.
 4. **Menunggu user:** suara pujian ElevenLabs (`docs/SUARA-PUJIAN.md`), titik simpan menara tiap 50 tingkat, balance menara (jangan diubah dulu).
-5. **Saran 2026-12-22 yang belum:** bintang penguasaan per jenis soal, bos dengan fase/perisai, ringkasan mingguan untuk orang tua, kenalan jenis soal baru.
+5. **Saran 2026-12-22 yang belum:** bos dengan fase/perisai, ringkasan mingguan untuk orang tua; 14 ikon pelajaran Kelas masih emoji perangkat (□ 🏦 🐊 🐸 👯 📦 🔗 🔟 🔴 🔷 🥛 🥢 🧩 🧺).
 6. **Bahasa Inggris** (±2–3 sesi), opsional: misi dunia nyata, gambar ulang benda hitungan.
 
 ## Catatan kerja

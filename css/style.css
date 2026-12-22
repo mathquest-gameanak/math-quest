@@ -620,7 +620,7 @@ body.calm .csStage.shake, body.calm #mWrap.hit, body.calm .ans.salah, body.calm 
 .learnNext { font-weight: 900; font-size: 20px; padding: 12px 22px; background: var(--kuning); color: var(--hitam); border: 3px solid var(--hitam); }
 .lvList { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
 .lvPick { display: flex; align-items: center; gap: 8px; padding: 10px; font-weight: 900; font-size: 15px; text-align: left; background: #566c86; border: 3px solid var(--hitam); color: #f4f4f4; }
-.lvPick span { font-size: 22px; }
+.lvPick span { font-size: 22px; flex: none; } /* ikon pixel: jangan menyusut tertimpa judul */
 .lvPick.soon { opacity: .5; }
 .lvPick small { font-size: 11px; margin-left: auto; }
 .lvPick.must { background: var(--kuning); color: var(--hitam); animation: bob 1s steps(1) infinite; }
@@ -988,9 +988,9 @@ html.tablet .cutscene { max-width: none; }
 .sBadge em { font-style: normal; font-size: 10px; opacity: .85; text-align: center; line-height: 1.1; }
 .sBadge .plus { position: absolute; top: -10px; right: -6px; width: 30px; height: 30px; min-height: 0; padding: 0; font-size: 20px; line-height: 1;
   background: #38b764; color: #fff; border: 3px solid #1a1c2c; border-image: none; border-radius: 50%; box-shadow: 0 2px 0 #1a1c2c; animation: bob .8s steps(1) infinite; }
-.charTabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
-.charTabs button { font-weight: 900; font-size: 14px; padding: 8px 2px; background: #333c57; color: #c7d3de; border: 3px solid #1a1c2c; }
-.charTabs button.on { background: #ffcd75; color: #1a1c2c; box-shadow: 0 3px 0 #1a1c2c; }
+.charTabs, .pTabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.charTabs button, .pTabs button { font-weight: 900; font-size: 14px; padding: 8px 2px; background: #333c57; color: #c7d3de; border: 3px solid #1a1c2c; }
+.charTabs button.on, .pTabs button.on { background: #ffcd75; color: #1a1c2c; box-shadow: 0 3px 0 #1a1c2c; }
 .charTabBody { margin-top: -4px; }
 #charHero { background: none; border: 0; }
 body.skinK #charHero { border: 0; }
@@ -1417,3 +1417,23 @@ body.skinK #answers.ketik .kOk:disabled { border-image-source: url(../ui/steel.p
 .pExp[open] > summary { margin-bottom: 6px; }
 #parentBody .dataMsg:not(:empty) { position: sticky; bottom: 10px; z-index: 6; margin: 8px 0; padding: 8px 12px; background: #1a1c2c; color: #a7f070;
   border: 3px solid #a7f070; font-weight: 800; text-align: center; }
+
+/* ===== Lencana Mahir (GDD §4): ikon di daftar Kelas, Karakter → Kemampuan ===== */
+.lvBadge, .lvBadges { margin-left: auto; display: inline-flex; gap: 2px; font-style: normal; font-size: 22px; line-height: 1; flex: none; }
+.lvBadges { font-size: 16px; }
+.lvPick.bab { flex-wrap: wrap; row-gap: 2px; }
+.lvPick.bab .lvBadges { flex-basis: 100%; justify-content: flex-end; margin: 0; }
+.lvBadges .lvBadge { margin-left: 0; font-size: inherit; }
+.lvBadge.none img, .lvBadge.none { filter: grayscale(1); opacity: .35; }
+.lvBadge.none { opacity: 1; }
+.lvBadgeGot { font-weight: 900; font-size: 20px; color: var(--kuning); }
+.skill .lvBadge { margin: 0 4px 0 0; font-size: 18px; }
+.skill > span:first-child { display: inline-flex; align-items: center; }
+.skNext { grid-column: 1 / -1; display: block; font-size: 12px; font-weight: 700; color: #94b0c2; margin: -4px 0 2px; }
+#charSkills .skill { grid-template-columns: 146px 1fr; row-gap: 0; font-size: 15px; }
+body.skinK .skNext { color: var(--tinta2); }
+.badgeLegend { font-size: 13px; }
+
+/* Kenalan jenis soal baru: kartu materi Kelas di dalam pesan (overlay) */
+#ovIcon .ovLesson { max-width: 100%; margin: 0 auto 4px; font-size: 14px; }
+#ovIcon .ovLesson svg { max-width: 100%; height: auto; max-height: 150px; }

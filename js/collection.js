@@ -123,6 +123,9 @@ MQ.Collection = (() => {
     {id: 'bentuk30', icon: '🔺', name: 'Ahli Bentuk', desc: 'Jawab benar 30 soal bentuk & pola', target: 30, val: () => totalB('bentuk') + totalB('pola'), reward: {coins: 15}},
     {id: 'puluhan30', icon: '🧮', name: 'Ahli Bilangan 11–20', desc: 'Jawab benar 30 soal bilangan 11–20 & puluhan', target: 30, val: () => totalB('puluhan') + totalB('belasan'), reward: {coins: 15}},
     {id: 'data30', icon: '📊', name: 'Ahli Diagram', desc: 'Jawab benar 30 soal diagram & turus', target: 30, val: () => totalB('data') + totalB('turus'), reward: {coins: 15}},
+    // Lencana Mahir (2026-12-22, GDD §4)
+    {id: 'lencana5', icon: '🥉', name: 'Murid Rajin', desc: 'Dapatkan lencana di 5 jenis soal', target: 5, val: () => Object.values(S.mastery).filter(v => v >= 1).length, reward: {coins: 50}},
+    {id: 'emas5', icon: '🥇', name: 'Juara Kelas', desc: 'Dapatkan lencana 🥇 Emas di 5 jenis soal', target: 5, val: () => Object.values(S.mastery).filter(v => v >= 3).length, reward: {coins: 150}},
     {id: 'cerita30', icon: '📜', name: 'Pembaca Cerita', desc: 'Jawab benar 30 soal cerita', target: 30, val: () => totalB('cerita'), reward: {coins: 20}},
     {id: 'buku10', icon: '📖', name: 'Peneliti Monster', desc: 'Temukan 10 monster di Buku Monster', target: 10, val: found, reward: {coins: 30}},
     {id: 'bukuSemua', icon: '🌟', name: 'Ensiklopedia Hidup', desc: `Temukan semua ${ids().length} monster`, target: ids().length, val: found, reward: {coins: 100}},

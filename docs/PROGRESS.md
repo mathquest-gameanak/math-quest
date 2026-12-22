@@ -606,5 +606,10 @@ Baca file ini + `GDD.md` di awal setiap sesi kerja. Perbarui setelah setiap taha
 - **Halaman Orang Tua** (GDD §8): 3 tab (Laporan / Pengaturan / Data), pengaturan dikelompokkan, tombol eksperimen dilipat, "Mulai di Kelas 2" & "Atur ulang poin" jadi baris kecil, pesan melayang di bawah. Panjang halaman di HP 2.700 px → ±1.050–1.450 px per tab. Ringkasan "Kelas" kini `Kelas ${S.grade}` (dulu selalu "Lulus Kelas 1").
 - Ikon pixel baru: ⌫ (hapus), ⚙ (pengaturan), 🌙 (jam tidur). SW `mq-v123`.
 
+### 2026-12-22 — Lencana Mahir, kenalan jenis soal baru, perbaikan tab Karakter
+- **Lencana Mahir** (GDD §4, `balance.mastery`): 🥉 7/10, 🥈 17/20, 🥇 19/20 jawaban terakhir per jenis soal; terbaik disimpan di `S.mastery` (simpanan **v16**, simpanan lama dihitung dari `stats.r` saat dimuat). `State.mark(st, ok, kind)` mengembalikan lencana baru; tampil melayang + bunyi di pertarungan/peti, pesan di layar selesai Kelas, tercatat juga dari Latihan Teman. Tampil di 🎓 Kelas (tiap pelajaran; bab = deretan lencana, abu-abu = belum), Karakter → Kemampuan ("Menuju 🥈 Perak: 11 dari 17 benar"), Laporan Orang Tua. Medali **Murid Rajin** (5 jenis 🥉, 50 koin) & **Juara Kelas** (5 jenis 🥇, 150 koin). Ikon pixel 🥉🥈🥇. Bukan ⭐ karena ⭐ = Bintang Misi/mini bos/tingkat dungeon.
+- **Kenalan jenis soal baru** (GDD §5): jenis yang belum pernah dijawab & punya materi Kelas → maks 3 kartu materi di pesan sebelum soal pertama (waktu musuh berhenti). Diuji: Pembagian 3 kartu → soal muncul.
+- **Perbaikan**: tab Karakter (Status/Kemampuan/Catatan) tidak bisa diganti sejak mq-v123, karena tab Orang Tua memakai kelas `charTabs` yang sama dan `querySelector('.charTabs')` mengambil yang pertama → tab Orang Tua kini `.pTabs`, pemilih di screens.js dibatasi `#scr-char`. Ikon pelajaran di daftar Kelas menyusut jadi 0 px & tertimpa judul (sejak ikon pixel) → `.lvPick span { flex: none }`. Catatan Karakter "Kelas" kini `Kelas ${S.grade}`. SW `mq-v124`.
+
 ## Catatan dari anak (isi setelah anak bermain)
 - 2026-11-24: terasa kurang menantang → ditambah HP & serangan musuh berwaktu.

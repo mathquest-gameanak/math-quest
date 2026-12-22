@@ -130,12 +130,40 @@ MQ.State = (() => {
   const save = () => MQ.Save.save(S);
 
   /** Catat satu jawaban di statistik jenis soal: total benar/salah + 20 jawaban terakhir (r, untuk soal menyesuaikan kelemahan). */
-  const mark = (st, ok) => { if (ok) st.b++; else st.s++; st.r = ((st.r || '') + (ok ? '1' : '0')).slice(-((MQ.Balance.adapt || {}).recentN || 20)); };
+  /* Catat satu jawaban di stats jenis soal (+ 20 jawaban terakhir). Dengan kind: Lencana Mahir ikut diperiksa;
+     hasilnya = tingkat lencana BARU yang baru saja didapat (1 Perunggu, 2 Perak, 3 Emas) atau 0. */
+  const mark = (st, ok, kind) => {
+    if (ok) st.b++; else st.s++;
+    st.r = ((st.r || '') + (ok ? '1' : '0')).slice(-((MQ.Balance.adapt || {}).recentN || 20));
+    if (!kind) return 0;
+    const lv = masteryOf(st.r), old = S.mastery[kind] || 0;
+    if (lv <= old) return 0;
+    S.mastery[kind] = lv;
+    return lv;
+  };
+  /** Tingkat lencana dari jawaban terakhir r ('1'/'0'): 0 belum, 1 🥉, 2 🥈, 3 🥇 (balance.mastery). */
+  function masteryOf(r) {
+    let lv = 0;
+    (MQ.Balance.mastery || []).forEach(([n, need], i) => { if (r.length >= n && r.slice(-n).split('1').length - 1 >= need) lv = i + 1; });
+    return lv;
+  }
+  /** Lencana jenis soal (terbaik yang pernah didapat). */
+  const mastery = kind => S.mastery[kind] || 0;
+  /** Lencana berikutnya: {lv, n, need, got} = butuh `need` benar dari `n` terakhir, sekarang `got`. null bila sudah Emas. */
+  function masteryNext(kind) {
+    const lv = mastery(kind), M = MQ.Balance.mastery || [];
+    if (lv >= M.length) return null;
+    const [n, need] = M[lv], r = ((S.stats[kind] || {}).r || '').slice(-n);
+    return {lv: lv + 1, n, need, got: r.split('1').length - 1, len: r.length};
+  }
+  const BADGE = ['', '🥉', '🥈', '🥇'], BADGE_NAME = ['', 'Perunggu', 'Perak', 'Emas'];
+  // simpanan lama (sebelum v16): lencana dihitung dari jawaban terakhir yang sudah tercatat
+  Object.entries(S.stats).forEach(([k, st]) => { const lv = masteryOf(st.r || ''); if (lv > (S.mastery[k] || 0)) S.mastery[k] = lv; });
 
   /** Nama item beserta tingkatnya, mis. "Pedang Kayu +2". */
   const itemName = id => items[id].name + (upLevel(id) ? ` +${upLevel(id)}` : '');
 
-  return {S, mark, POINTS_PER_LEVEL, itemPower, heroPower, upLevel, upSteps, upBonus, itemName, maxHp, atk, def, critChance, critMul, xpNeed, bonusFor, effect, gear, addXp, spendPoint,
+  return {S, mark, mastery, masteryNext, BADGE, BADGE_NAME, POINTS_PER_LEVEL, itemPower, heroPower, upLevel, upSteps, upBonus, itemName, maxHp, atk, def, critChance, critMul, xpNeed, bonusFor, effect, gear, addXp, spendPoint,
           count, addItem, removeItem, equip, unequip, isEquipped, unlocked, mainFields, shards, save, modeList, modeOpen, storyMode, unlockedIn, examId, bukaSemua,
           today, dateKey, logDay, setTowerBuff};
 })();

@@ -112,6 +112,11 @@ MQ.Battle = (() => {
   /** Teks melayang. side 'hero' = di atas pahlawan (damage yang diterima). */
   /* Teks melayang bertumpuk rapi per sisi (tidak saling tindih), berlatar gelap supaya terbaca, & dijaga tetap di dalam layar. */
   const floatSlots = {hero: [], monster: []};
+  /** Lencana Mahir baru di pertarungan: tulisan melayang + bunyi (GDD §4). */
+  function badgeFloat(kind, lv) {
+    showFloat(`${State.BADGE[lv]} Lencana ${State.BADGE_NAME[lv]}: ${Questions.NAMES[kind] || kind}!`, 'xp', 0.6, 'hero');
+    later(sfx.loot, 700);
+  }
   function showFloat(text, cls, delay = 0, side = 'monster') {
     const s = document.createElement('span');
     s.className = 'float ' + cls; s.textContent = text;
@@ -246,7 +251,7 @@ MQ.Battle = (() => {
   function start(place, opt = {}) {
     if (MQ.Learn && !MQ.Learn.gate()) return; // pahlawan masih istirahat setelah pingsan
     if (MQ.Daily && !MQ.Daily.gate()) return; // batas main harian / jam tidur dari orang tua
-    B.run++; B.wrongs = {}; B.retry = []; B.qn = 0; B.potUsed = 0; // ramuan yang sudah diminum di pertarungan ini
+    B.run++; B.wrongs = {}; B.retry = []; B.qn = 0; B.introDone = {}; B.potUsed = 0; // ramuan yang sudah diminum di pertarungan ini
     B.field = place; B.combo = 0; B.q = null; B.last = ''; B.room = 0;
     B.mode = place.exam ? 'exam' : place.dungeon ? 'dungeon' : place.tower ? 'tower' : place.id === 'arena' ? 'arena' : 'field';
     B.from = B.mode === 'tower' ? place.from : 1; // tingkat pertama jalan menara ini (awal blok)
@@ -416,7 +421,19 @@ MQ.Battle = (() => {
         if (ketikOk(q)) { q.ketik = true; q.time = (q.time || 1) * BAL.ketik.timeMul; } // sesekali jawaban diketik sendiri
       }
     }
-    showQuestion(q);
+    introThen(q, () => showQuestion(q));
+  }
+  /* Kenalan jenis soal baru (GDD §5): jenis yang belum pernah dijawab & punya materi Kelas → kartu materinya dulu
+     (maks 3, waktu musuh berhenti selama pesan tampil). Sekali per pertarungan; setelah dijawab tidak muncul lagi. */
+  function introThen(q, go) {
+    const st = S.stats[q.kind], les = MQ.Learn && MQ.Learn.LESSONS[q.kind];
+    if (B.mode === 'exam' || B.chest || !les || (st && st.b + st.s > 0) || B.introDone[q.kind]) return go();
+    B.introDone[q.kind] = true;
+    const cards = les.cards.slice(0, 3), r = B.run;
+    const step = i => UI.overlay({img: `<div class="lvVis ovLesson">${cards[i].v()}</div>`, title: i ? les.title : `Soal baru: ${les.title}!`,
+      text: cards[i].t, btn: i + 1 < cards.length ? 'Lanjut ▶' : 'Ayo coba! ⚔️',
+      cb: () => { if (r !== B.run) return; if (i + 1 < cards.length) step(i + 1); else go(); }});
+    sfx.loot(); step(0);
   }
   /* ===== Soal ketik sendiri (balance.ketik, GDD §5): papan angka, benar = JITU (pasti kritikal) ===== */
   const isNum = v => /^\d{1,3}(\.\d{3})*$/.test(String(v)); // angka biasa, boleh bertitik ribuan (1.234)
@@ -511,7 +528,8 @@ MQ.Battle = (() => {
     const exam = B.mode === 'exam', typed = !!q.ketik;
     if (typed ? val === digits(q.ans) : val === q.ans) {
       // BENAR → pahlawan menyerang; 3+ beruntun = kritis (2×). Ujian: tiap benar = -10 HP tetap.
-      State.mark(stat, 1); State.logDay('b', 1);
+      const badge = State.mark(stat, 1, q.kind); State.logDay('b', 1);
+      if (badge) badgeFloat(q.kind, badge); // Lencana Mahir baru
       if (MQ.Daily && MQ.Daily.onCorrect()) showFloat('🌟 Target hari ini tercapai!', 'xp', 0.5); // stempel kalender
       (btn || els.kDisp).classList.add('benar');
       B.combo++; S.bestCombo = Math.max(S.bestCombo, B.combo);
@@ -658,7 +676,8 @@ MQ.Battle = (() => {
       B.locked = false;
       return;
     }
-    State.mark(stat, 1); State.logDay('b', 1); if (MQ.Daily) MQ.Daily.onCorrect();
+    const badge = State.mark(stat, 1, q.kind); State.logDay('b', 1); if (MQ.Daily) MQ.Daily.onCorrect();
+    if (badge) badgeFloat(q.kind, badge);
     quest('chest');
     btn.classList.add('benar'); sfx.correct();
     const first = ch.tries === 0, mul = mods().rewardMul;

@@ -273,6 +273,7 @@ MQ.Learn = (() => {
       cheer();
       $('learnStep').textContent = '🎉 Selesai!';
       $('learnBody').innerHTML = `<p class="lvText">Hebat! Kamu sudah belajar ${les.title}.</p>` +
+        (L.badge ? `<p class="lvText lvBadgeGot">${State.BADGE[L.badge]} Kamu dapat Lencana ${State.BADGE_NAME[L.badge]}!</p>` : '') +
         (L.rest ? `<p class="lvText">${leftMs() > 0 ? `Pahlawan masih istirahat ${clock(leftMs())} lagi. Nanti kembali ya!` : 'Pahlawan sudah segar lagi. Ayo bertualang!'}</p>` : '');
       next.hidden = false; next.textContent = L.rest && leftMs() <= 0 ? '⚔️ Ke Peta' : '🏠 Beranda';
       return;
@@ -299,7 +300,8 @@ MQ.Learn = (() => {
         if (b.disabled) return;
         const st = S.stats[q.kind] || (S.stats[q.kind] = {b: 0, s: 0});
         if (c.v === q.ans) {
-          State.mark(st, 1); State.logDay('b', 1); if (MQ.Daily) MQ.Daily.onCorrect(); sfx.correct(); b.classList.add('benar'); cheer();
+          const badge = State.mark(st, 1, q.kind); if (badge) L.badge = badge; // Lencana Mahir baru → diumumkan di layar selesai
+          State.logDay('b', 1); if (MQ.Daily) MQ.Daily.onCorrect(); sfx.correct(); b.classList.add('benar'); cheer();
           box.querySelectorAll('button').forEach(x => (x.disabled = true));
           L.ok++; L.q = null;
           setTimeout(() => {
@@ -339,11 +341,13 @@ MQ.Learn = (() => {
     $('learnNext').hidden = true;
     $('learnAnswers').innerHTML = ''; $('learnAnswers').className = '';
     const must = S.rest && !S.rest.learned ? S.rest.kind : null;
-    const lesson = k => `<button class="lvPick${must === k ? ' must' : ''}" data-k="${k}"><span>${LESSONS[k].icon}</span>${LESSONS[k].title}</button>`;
+    // Lencana Mahir tiap pelajaran (abu-abu = belum dapat)
+    const badge = k => { const lv = State.mastery(k); return `<em class="lvBadge${lv ? '' : ' none'}">${State.BADGE[lv || 1]}</em>`; };
+    const lesson = k => `<button class="lvPick${must === k ? ' must' : ''}" data-k="${k}"><span>${LESSONS[k].icon}</span>${LESSONS[k].title}${badge(k)}</button>`;
     let html;
     if (bab) html = bab.k.map(lesson).join('');
-    else if (K) html = KELAS[K].map((b, i) => `<button class="lvPick${b.k ? '' : ' soon'}" data-bab="${i}"${b.k ? '' : ' disabled'}>` +
-      `<span>${b.k ? i + 1 : '🔒'}</span>${b.t}</button>`).join('');
+    else if (K) html = KELAS[K].map((b, i) => `<button class="lvPick bab${b.k ? '' : ' soon'}" data-bab="${i}"${b.k ? '' : ' disabled'}>` +
+      `<span>${b.k ? i + 1 : '🔒'}</span>${b.t}${b.k ? `<em class="lvBadges">${b.k.map(badge).join('')}</em>` : ''}</button>`).join('');
     else html = (must ? lesson(must) : '') + [1, 2, 3, 4, 5, 6].map(n => `<button class="lvPick${KELAS[n] ? '' : ' soon'}" data-kelas="${n}"${KELAS[n] ? '' : ' disabled'}>` +
       `<span>🎒</span>Kelas ${n}${KELAS[n] ? '' : ' <small>Segera</small>'}</button>`).join('');
     $('learnBody').innerHTML = `<div class="lvList">${html}</div>`;

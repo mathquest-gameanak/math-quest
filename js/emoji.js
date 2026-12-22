@@ -37,7 +37,28 @@ MQ.Emoji = (() => {
     return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
   });
 
+  /* Lencana Mahir (🥉🥈🥇): pita merah-biru + piringan; A = warna utama, H = kilap, D = bayangan */
+  const MEDAL = (a, h, d) => [
+    '................',
+    '...rr......bb...',
+    '...rrr....bbb...',
+    '....rrr..bbb....',
+    '.....rrrbbb.....',
+    '......rbbb......',
+    '.....AAAAAA.....',
+    '....AHHAAAAA....',
+    '...AHAAAAAAAD...',
+    '...AHAAAAAAAD...',
+    '...AAAAAAAAAD...',
+    '...AAAAAAAADD...',
+    '....AAAAAADD....',
+    '.....ADDDDD.....',
+    '................',
+    '................'].map(l => l.replace(/A/g, a).replace(/H/g, h).replace(/D/g, d));
   const DRAW = {
+    bronze: () => R(MEDAL('t', 'o', 'T')),
+    silver: () => R(MEDAL('i', 'w', 's')),
+    gold: () => R(MEDAL('y', 'Y', 'o')),
     star() {
       const P = poly(grid(N, N), starPts(8, 8.7, 7.6, 3.2), C.y);
       P.recolor(C.y, C.o, (x, y) => x + y > 17 && y > 7);
@@ -1145,7 +1166,7 @@ MQ.Emoji = (() => {
     '🔁': 'repeat', '🔄': 'repeat', '♻': 'repeat', '⏸': 'pause', '⏭': 'skip', '🗼': 'tower', '🎓': 'grad',
     '🌼': 'flower', '🌷': 'flower', '🌲': 'pine', '⛰': 'mountain', '🌊': 'wave', '🕳': 'hole', '⛵': 'boat', '💯': 'hundred',
     '🍕': 'pizza', '🏭': 'factory', '❄': 'snow', '🔢': 'numbers', '🐚': 'shell', '⚖': 'scales', '🍰': 'cake', '⭕': 'ring',
-    '🌋': 'volcano', '🦉': 'owl', '💾': 'disk', '⌫': 'del', '⚙': 'gear', '🌙': 'moon'
+    '🌋': 'volcano', '🦉': 'owl', '💾': 'disk', '⌫': 'del', '⚙': 'gear', '🌙': 'moon', '🥉': 'bronze', '🥈': 'silver', '🥇': 'gold'
   };
   const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   // emoji terpanjang dulu (pasangan surrogate), boleh diikuti FE0F (gaya emoji)

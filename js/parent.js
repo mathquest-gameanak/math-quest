@@ -63,7 +63,8 @@ MQ.Parent = (() => {
     const level = sk => sk.n < 5 ? ['few', 'Data sedikit'] : sk.p < 70 ? ['low', 'Perlu latihan'] : sk.p < 85 ? ['mid', 'Cukup'] : ['high', 'Mahir'];
     $('repSkills').innerHTML = skills.length ? skills.map(sk => {
       const [cls, label] = level(sk);
-      return `<div class="skRow"><span><b>${Questions.NAMES[sk.k] || sk.k}</b><small>${sk.n} soal · ${sk.p}% benar</small></span><em class="tag ${cls}">${label}</em></div>`;
+      const lv = State.mastery(sk.k), badge = lv ? ` · ${State.BADGE[lv]} ${State.BADGE_NAME[lv]}` : ''; // Lencana Mahir
+      return `<div class="skRow"><span><b>${Questions.NAMES[sk.k] || sk.k}</b><small>${sk.n} soal · ${sk.p}% benar${badge}</small></span><em class="tag ${cls}">${label}</em></div>`;
     }).join('') : '<p class="note">Belum ada data. Ajak anak bermain dulu.</p>';
 
     // Saran

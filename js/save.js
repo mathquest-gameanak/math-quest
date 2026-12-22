@@ -6,7 +6,7 @@ window.MQ = window.MQ || {};
 
 MQ.Save = (() => {
   const KEY = 'mathQuest.v1'; // nama kunci tetap; versi format ada di dalam data (field v)
-  const VERSION = 15; // v15: + stats[jenis].r (20 jawaban terakhir, untuk soal menyesuaikan kelemahan). v14: + Menara Tanpa Akhir (tower: per kelas rekor, titik mulai, Kristal, status menara, hadiah harian). v13: teman selain Kiki tumbuh dari Makanan Teman (days = jumlah makanan). v12: + kelas (dunia kelas yang sedang dimainkan). v11: + Mode Legenda (storyMode), tingkat equipment. v10: + bintang dungeon, Mode Pahlawan.          // v1: level/xp/monsters/mode. v2: + area selesai, kill per field, statistik. v3: + koin, tas, equipment. v4: + kelas, ujian, misi harian. v5: + poin status (HP/ATK/DEF). v6: + catatan harian, pengaturan. v7: + penampilan pahlawan. v8: + cerita (adegan yang sudah ditonton). v9: + Buku Monster, medali, kostum
+  const VERSION = 16; // v16: + mastery (Lencana Mahir per jenis soal, 0–3; dihitung ulang dari stats saat dimuat). v15: + stats[jenis].r (20 jawaban terakhir, untuk soal menyesuaikan kelemahan). v14: + Menara Tanpa Akhir (tower: per kelas rekor, titik mulai, Kristal, status menara, hadiah harian). v13: teman selain Kiki tumbuh dari Makanan Teman (days = jumlah makanan). v12: + kelas (dunia kelas yang sedang dimainkan). v11: + Mode Legenda (storyMode), tingkat equipment. v10: + bintang dungeon, Mode Pahlawan.          // v1: level/xp/monsters/mode. v2: + area selesai, kill per field, statistik. v3: + koin, tas, equipment. v4: + kelas, ujian, misi harian. v5: + poin status (HP/ATK/DEF). v6: + catatan harian, pengaturan. v7: + penampilan pahlawan. v8: + cerita (adegan yang sudah ditonton). v9: + Buku Monster, medali, kostum
   const MODES = ['campur', 'tambah', 'kurang', 'kali', 'seribu'];
   const OPS = ['tambah', 'kurang', 'kali'];
   const num = (v, def, min) => (Number.isFinite(v) && v >= min ? Math.floor(v) : def);
@@ -76,6 +76,7 @@ MQ.Save = (() => {
       outfits: Array.isArray(d.outfits) ? d.outfits.filter(x => typeof x === 'string') : [], // pakaian Toko Fashion
       allowance: typeof d.allowance === 'string' ? d.allowance : '',
       lessonsDone: num(d.lessonsDone, 0, 0),
+      mastery: Object.fromEntries(Object.entries(obj(d.mastery)).map(([k, v]) => [k, Math.min(3, num(v, 0, 0))]).filter(([, v]) => v > 0)), // Lencana Mahir
       starTokens: num(d.starTokens, 0, 0),                                    // ⭐ Bintang Misi (dari misi harian)
       starBuys: Array.isArray(d.starBuys) ? d.starBuys.filter(x => typeof x === 'string') : [], // barang sekali-beli dari Tukar Bintang                                  // pelajaran Kelas yang diselesaikan (medali)        // tanggal terakhir uang saku dari orang tua
       allowancePending: num(d.allowancePending, 0, 0),                      // uang saku yang belum diumumkan ke anak
@@ -143,7 +144,7 @@ MQ.Save = (() => {
         v: VERSION, level: s.level, xp: s.xp, monsters: s.monsters, mode: s.mode,
         cleared: s.cleared, fieldKills: s.fieldKills, bestCombo: s.bestCombo, stats: s.stats,
         coins: s.coins, inv: s.inv, equip: s.equip, grade: s.grade, kelas: s.kelas, examBest: s.examBest, daily: s.daily,
-        alloc: s.alloc, points: s.points, settings: s.settings, stamps: s.stamps, weekClaims: s.weekClaims, outfits: s.outfits, lessonsDone: s.lessonsDone, starTokens: s.starTokens, starBuys: s.starBuys, allowance: s.allowance, allowancePending: s.allowancePending, pets: s.pets, village: s.village, dayParty: s.dayParty, extra: s.extra, days: pruneDays(s.days), hero: s.hero, story: s.story,
+        alloc: s.alloc, points: s.points, settings: s.settings, stamps: s.stamps, weekClaims: s.weekClaims, outfits: s.outfits, lessonsDone: s.lessonsDone, mastery: s.mastery, starTokens: s.starTokens, starBuys: s.starBuys, allowance: s.allowance, allowancePending: s.allowancePending, pets: s.pets, village: s.village, dayParty: s.dayParty, extra: s.extra, days: pruneDays(s.days), hero: s.hero, story: s.story,
         bestiary: s.bestiary, medals: s.medals, costumes: s.costumes, kilat: s.kilat, crafted: s.crafted,
         dungeonStars: s.dungeonStars, storyMode: s.storyMode, heroCleared: s.heroCleared, legendCleared: s.legendCleared, upgrades: s.upgrades, rest: s.rest, tower: s.tower, backupAt: s.backupAt
       }));

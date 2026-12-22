@@ -206,7 +206,7 @@ MQ.Kiki = (() => {
       const h = q.hint && q.hint(); if (h) $('kikiHint').innerHTML = h;
       return;
     }
-    State.mark(st, 1); State.logDay('b', 1); if (MQ.Daily) MQ.Daily.onCorrect();
+    State.mark(st, 1, q.kind); State.logDay('b', 1); if (MQ.Daily) MQ.Daily.onCorrect(); // lencana ikut dihitung
     P().seen[q.kind] = today();
     sfx().correct(); btn.classList.add('benar');
     $('kikiAns').querySelectorAll('button').forEach(b => (b.disabled = true));

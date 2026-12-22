@@ -187,7 +187,7 @@ MQ.UI = (() => {
       `<div class="sBadge ${k}"><span class="sbIco">${label.split(' ')[0]}</span><b>${val[k]}</b><small>${label.split(' ').slice(1).join(' ')}</small>` +
       `<em>${effect()}</em>${S.points ? `<button class="plus" data-stat="${k}" aria-label="Tambah ${label}">+</button>` : ''}</div>`).join('');
     // tab
-    document.querySelectorAll('.charTabs [data-ct]').forEach(b => b.classList.toggle('on', b.dataset.ct === charTab));
+    document.querySelectorAll('#scr-char .charTabs [data-ct]').forEach(b => b.classList.toggle('on', b.dataset.ct === charTab));
     const statusRows = [
       ['🎯 Peluang kritikal', `${State.critChance()}%`],
       ['💥 Damage kritikal', `×${Math.round(State.critMul() * 10) / 10}`],
@@ -198,7 +198,7 @@ MQ.UI = (() => {
       ['📦 Poin dibagi', `❤️ ${S.alloc.hp} · ⚔️ ${S.alloc.atk} · 🛡️ ${S.alloc.def}`]
     ];
     const logRows = [
-      ['🎓 Kelas', S.grade > 1 ? 'Lulus Kelas 1!' : 'Kelas 1'],
+      ['🎓 Kelas', `Kelas ${S.grade}`],
       ['📝 Nilai ujian terbaik', S.examBest ? `${S.examBest} / 12` : '–'],
       ['🏆 Area selesai', `${State.mainFields().filter(f => S.cleared.includes(f.id)).length} / ${State.mainFields().length}`],
       ['👾 Monster dikalahkan', S.monsters],
@@ -211,13 +211,19 @@ MQ.UI = (() => {
     $('charStats').innerHTML = rows.map(([k, v]) => `<div class="stat"><span>${k}</span><b>${v}</b></div>`).join('');
     const skills = Object.entries(S.stats).filter(([, s]) => s.b + s.s > 0).sort((a, b) => pct(a[1]) - pct(b[1])); // yang perlu dilatih di atas
     const col = p => (p >= 90 ? '#38b764' : p >= 75 ? '#ffcd75' : '#ef7d57');
+    // Lencana Mahir: lencana sekarang + langkah menuju lencana berikutnya (GDD §4)
+    const nextTxt = op => { const n = State.masteryNext(op);
+      return n ? `Menuju ${State.BADGE[n.lv]} ${State.BADGE_NAME[n.lv]}: ${Math.min(n.got, n.need)} dari ${n.need} benar` : '🥇 Emas! Hebat sekali!'; };
+    const M = MQ.Balance.mastery;
     $('charSkills').innerHTML = skills.length
-      ? skills.map(([op, s]) => `<div class="skill"><span>${OP_NAMES[op] || op}</span><div class="bar"><div style="width:${pct(s)}%;background:${col(pct(s))}"></div>` +
-                                 `<span>${pct(s)}%</span></div></div>`).join('') + '<p class="note">Yang paling atas paling perlu dilatih. Coba di 🎓 Kelas!</p>'
+      ? `<p class="note left badgeLegend">Jawab benar terus untuk dapat lencana: 🥉 ${M[0][1]} dari ${M[0][0]} soal · 🥈 ${M[1][1]} dari ${M[1][0]} · 🥇 ${M[2][1]} dari ${M[2][0]}. Lencana tidak bisa hilang!</p>` +
+        skills.map(([op, s]) => { const lv = State.mastery(op);
+          return `<div class="skill"><span><em class="lvBadge${lv ? '' : ' none'}">${State.BADGE[lv || 1]}</em>${OP_NAMES[op] || op}</span><div class="bar"><div style="width:${pct(s)}%;background:${col(pct(s))}"></div>` +
+                 `<span>${pct(s)}%</span></div><small class="skNext">${nextTxt(op)}</small></div>`; }).join('') + '<p class="note">Yang paling atas paling perlu dilatih. Coba di 🎓 Kelas!</p>'
       : '<p class="note">Ayo bertarung dulu!</p>';
   };
   const items = id => Data.items[id];
-  document.querySelector('.charTabs').addEventListener('click', e => {
+  document.querySelector('#scr-char .charTabs').addEventListener('click', e => {
     const b = e.target.closest('[data-ct]');
     if (!b) return;
     charTab = b.dataset.ct; MQ.Audio.sfx.click(); renderers.char();
