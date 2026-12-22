@@ -197,6 +197,16 @@ MQ.Story = (() => {
       {bg: 'k3sisa', actors: {hero: 30, rajaKepiting: 72}, who: 'rajaKepiting', text: 'Kamu tidak pernah lupa sisanya. Baiklah, ini batu kelima.'},
       {actors: {rajaKepiting: null, pipo: 60, shard: 78}, fx: 'sparkle', who: 'pipo', text: 'Lima batu! Neracanya hampir lurus separuh. Pelan-pelan, kita pasti bisa.'}
     ],
+    // Bukit Timbang: batu belum diberi nomor (Dermaga Waktu, peta 6, belum dibangun)
+    'k3timbang-intro': [
+      {bg: 'k3timbang', actors: {hero: 30, pipo: 55}, who: 'pipo', text: 'Bukit Timbang! Di sini semua ditimbang dulu sebelum dibagi.'},
+      {actors: {rajaKura: 80}, fx: 'shake', who: 'rajaKura', text: 'Hmm... aku berat sekali. Coba saja geser aku dari batu timbang ini!'},
+      {actors: {rajaKura: null, kelomangEmas: 80}, who: 'kiki', text: 'Ingat: 1 kilogram = 1.000 gram. Lihat ujung jarum timbangan!'}
+    ],
+    'k3timbang-shard': [
+      {bg: 'k3timbang', actors: {hero: 30, rajaKura: 72}, who: 'rajaKura', text: 'Kamu menimbang lebih teliti dariku. Ambillah batu timbang ini.'},
+      {actors: {rajaKura: null, pipo: 60, shard: 78}, fx: 'sparkle', who: 'pipo', text: 'Satu batu lagi kembali! Neraca Emas makin lurus. Pelan-pelan, hitung dulu!'}
+    ],
     /* ===== Kelas 2: Jam Besar Kota Seribu (GDD §13) ===== */
     'k2ribu-intro': [
       {bg: 'seribu', actors: {hero: 30, kiki: 55}, who: 'kiki', text: 'Kuk-kuk! Kita sampai di Kota Seribu. Di sini angkanya sampai seribu!'},
@@ -374,7 +384,7 @@ MQ.Story = (() => {
   };
   // Kelas 2: cadangan latar sederhana (bila mesin latar pertarungan tidak ada) = latar Kelas 1 yang mirip
   BG.k2susun = BG.hutan; BG.k2kurang = BG.danau; BG.k2ukur = BG.lembah; BG.k2waktu = BG.desa; BG.k2kali1 = BG.padang; BG.k2kali2 = BG.gua; BG.k2bangun = BG.bukit; BG.k2pecahan = BG.malam; BG.k2pabrik = BG.gua; BG.k2menaraJam = BG.menara; BG.k2guaPetir = BG.gua; BG.k2istanaSalju = BG.kastil;
-  BG.k3ribu = BG.kapal; BG.k3susun = BG.lembah; BG.k3kali = BG.hutan; BG.k3bagi = BG.kapal; BG.k3sisa = BG.gua; // Kelas 3
+  BG.k3ribu = BG.kapal; BG.k3susun = BG.lembah; BG.k3kali = BG.hutan; BG.k3bagi = BG.kapal; BG.k3sisa = BG.gua; BG.k3timbang = BG.lembah; // Kelas 3
   function drawBg(canvas, kind) {
     // Kanvas tegak (160×230) agar pas di layar HP; pemandangan digambar di 96 baris bawah (OFF = geser ke bawah)
     const W = 160, H = 230, OFF = H - 96, SC = 4, b = BG[kind] || BG.desa;

@@ -56,6 +56,101 @@ MQ.Emoji = (() => {
     '................',
     '................'].map(l => l.replace(/A/g, a).replace(/H/g, h).replace(/D/g, d));
   const DRAW = {
+    /* ===== Ikon pelajaran 🎓 Kelas (2026-12-22) ===== */
+    croc() { // 🐊 Lebih Besar, Lebih Kecil: mulut buaya terbuka (seperti tanda <), gigi putih, mata di rahang atas
+      const P = grid(N, N);
+      poly(P, [[4, 8], [10, 5.5], [10, 10.5]], C.r);                                 // dalam mulut
+      poly(P, [[1, 7], [12.5, 1.5], [14.5, 3.5], [4.5, 8.6]], C.g);                  // rahang atas
+      poly(P, [[1, 9], [4.5, 7.4], [14.5, 12.5], [12.5, 14.5]], C.g);                // rahang bawah
+      poly(P, [[2, 9.8], [4.5, 8.6], [13.5, 13.2], [12.5, 14.5]], C.l);              // perut terang
+      [[7, 7], [10, 5], [13, 4]].forEach(([x, y]) => P.px(x, y, C.w));               // gigi atas
+      [[7, 9], [10, 11], [13, 12]].forEach(([x, y]) => P.px(x, y, C.w));             // gigi bawah
+      P.px(4, 5, C.w).px(5, 5, C.w).px(5, 4, C.k);                                    // mata
+      return P.outline();
+    },
+    blank() { // □ Mengisi Kotak Kosong: kotak putih bertanda tanya
+      const P = grid(N, N).rect(2, 2, 12, 12, C.w).rect(3, 12, 11, 1, C.i).rect(12, 3, 1, 10, C.i);
+      ['.bbb.', 'b...b', '....b', '...b.', '..b..', '.....', '..b..'].forEach((l, j) => [...l].forEach((ch, i) => { if (ch === 'b') P.px(5 + i, 4 + j, C.B); }));
+      return P.outline();
+    },
+    bond() { // 🔗 Pasangan Bilangan: diagram ikatan bilangan (1 atas, 2 bawah)
+      const P = grid(N, N);
+      [[8, 4], [4, 12], [12, 12]].forEach(([x0, y0], i) => { // garis penghubung dulu
+        if (i) for (let t = 0; t <= 1; t += 0.05) P.px(8 + (x0 - 8) * t, 4 + (y0 - 4) * t, C.S); });
+      P.ell(8, 4, 3.2, 3.2, C.y).ell(4, 12, 3.2, 3.2, C.c).ell(12, 12, 3.2, 3.2, C.p);
+      return P.outline();
+    },
+    pattern() { // 🔴 Pola: merah-biru-merah berulang
+      const P = grid(N, N);
+      [[3, C.r], [8, C.b], [13, C.r]].forEach(([x, c]) => P.ell(x, 8, 2.1, 2.6, c));
+      [[2.2, C.p], [7.2, C.c], [12.2, C.p]].forEach(([x, c]) => P.px(x, 7, c)); // kilap
+      return P.outline();
+    },
+    sticks() { // 🥢 Puluhan & Satuan: seikat 10 lidi + 1 lidi
+      const P = grid(N, N).rect(2, 2, 7, 12, C.e);
+      [3, 5, 7].forEach(x => P.rect(x, 2, 1, 12, C.t));
+      P.rect(2, 7, 7, 2, C.r).rect(12, 2, 2, 12, C.e).rect(13, 2, 1, 12, C.t);
+      return P.outline();
+    },
+    shapes() { // 🔷 Mengelompokkan Bentuk: lingkaran, persegi, segitiga
+      const P = grid(N, N).ell(4.5, 4.5, 2.8, 2.8, C.y).rect(9, 2, 5, 5, C.r);
+      poly(P, [[8, 8], [13.5, 14.5], [2.5, 14.5]], C.b);
+      return P.outline();
+    },
+    tangram() { // 🧩 Menyusun Bangun Datar: 2 segitiga jadi persegi
+      const P = grid(N, N);
+      poly(P, [[2, 2], [14, 2], [2, 14]], C.y); poly(P, [[14, 2], [14, 14], [2, 14]], C.b);
+      for (let i = 0; i < 12; i++) P.px(13 - i, 2 + i, C.k);
+      return P.outline();
+    },
+    ten() { // 🔟 Bilangan 11–20: tombol angka 10
+      const P = grid(N, N).rect(1, 2, 14, 12, C.b).rect(1, 2, 14, 1, C.c).rect(1, 13, 14, 1, C.B);
+      P.rect(4, 5, 2, 6, C.w).px(3, 6, C.w);                             // 1
+      P.rect(8, 5, 4, 1, C.w).rect(8, 10, 4, 1, C.w).rect(8, 5, 1, 6, C.w).rect(11, 5, 1, 6, C.w); // 0
+      return P.outline();
+    },
+    domino() { // 👯 Dobel: domino kembar 3 | 3
+      const P = grid(N, N).rect(1, 4, 14, 8, C.w).rect(1, 11, 14, 1, C.i).rect(7, 4, 2, 8, C.s);
+      [[2, 5], [4, 7], [6, 9], [9, 5], [11, 7], [13, 9]].forEach(([x, y]) => P.px(x, y, C.d)); // 3 titik tiap sisi
+      return P.outline();
+    },
+    frog() { // 🐸 Loncat 10 & 100
+      const P = grid(N, N).ell(4, 5, 2.6, 2.6, C.g).ell(11.5, 5, 2.6, 2.6, C.g).ell(8, 10, 7, 4.6, C.g);
+      P.ell(8, 12, 4.5, 2, C.l);                                           // perut
+      P.ell(4, 4.6, 1.4, 1.4, C.w).ell(11.5, 4.6, 1.4, 1.4, C.w).px(4, 5, C.k).px(12, 5, C.k);
+      P.rect(5, 9, 6, 1, C.G).px(4, 8, C.G).px(11, 8, C.G);                 // senyum
+      return P.outline();
+    },
+    beaker() { // 🥛 Liter & Desiliter: gelas ukur berisi susu
+      const P = grid(N, N).rect(4, 2, 8, 13, C.c).rect(4, 6, 8, 9, C.w).rect(10, 6, 1, 9, C.i);
+      [5, 8, 11].forEach(y => P.rect(4, y, 3, 1, C.b));                  // garis takaran
+      P.rect(12, 4, 2, 1, C.c);                                            // bibir tuang
+      return P.outline();
+    },
+    basket() { // 🧺 Arti Perkalian: keranjang berisi apel (kelompok sama banyak)
+      const P = grid(N, N).ell(4.5, 6.5, 2.2, 2.2, C.r).ell(8, 5.5, 2.2, 2.2, C.r).ell(11.5, 6.5, 2.2, 2.2, C.r);
+      [[4, 4], [8, 3], [12, 4]].forEach(([x, y]) => P.px(x, y, C.g));       // tangkai daun
+      poly(P, [[1, 8], [15, 8], [13, 14.5], [3, 14.5]], C.t);
+      P.rect(1, 8, 14, 1, C.e);
+      [10, 12].forEach(y => P.rect(3, y, 10, 1, C.T));                     // anyaman
+      [6, 10].forEach(x => P.rect(x, 9, 1, 5, C.T));
+      return P.outline();
+    },
+    cube() { // 📦 Kubus & Balok
+      const P = grid(N, N);
+      poly(P, [[1.5, 5], [8, 1.5], [14.5, 5], [8, 8.5]], C.f);
+      poly(P, [[1.5, 5], [8, 8.5], [8, 15], [1.5, 11.5]], C.e);
+      poly(P, [[8, 8.5], [14.5, 5], [14.5, 11.5], [8, 15]], C.t);
+      return P.outline();
+    },
+    bank() { // 🏦 Bilangan sampai 10.000: gedung bank berpilar
+      const P = grid(N, N);
+      poly(P, [[0.5, 6], [8, 1], [15.5, 6]], C.i);
+      P.rect(1, 6, 14, 1, C.s);
+      [2, 5, 9, 12].forEach(x => P.rect(x, 7, 2, 6, C.w).rect(x + 1, 7, 1, 6, C.i));
+      P.rect(1, 13, 14, 2, C.s).px(8, 4, C.y).px(7, 4, C.y);
+      return P.outline();
+    },
     bronze: () => R(MEDAL('t', 'o', 'T')),
     silver: () => R(MEDAL('i', 'w', 's')),
     gold: () => R(MEDAL('y', 'Y', 'o')),
@@ -1166,7 +1261,9 @@ MQ.Emoji = (() => {
     '🔁': 'repeat', '🔄': 'repeat', '♻': 'repeat', '⏸': 'pause', '⏭': 'skip', '🗼': 'tower', '🎓': 'grad',
     '🌼': 'flower', '🌷': 'flower', '🌲': 'pine', '⛰': 'mountain', '🌊': 'wave', '🕳': 'hole', '⛵': 'boat', '💯': 'hundred',
     '🍕': 'pizza', '🏭': 'factory', '❄': 'snow', '🔢': 'numbers', '🐚': 'shell', '⚖': 'scales', '🍰': 'cake', '⭕': 'ring',
-    '🌋': 'volcano', '🦉': 'owl', '💾': 'disk', '⌫': 'del', '⚙': 'gear', '🌙': 'moon', '🥉': 'bronze', '🥈': 'silver', '🥇': 'gold'
+    '🌋': 'volcano', '🦉': 'owl', '💾': 'disk', '⌫': 'del', '⚙': 'gear', '🌙': 'moon', '🥉': 'bronze', '🥈': 'silver', '🥇': 'gold',
+    '🐊': 'croc', '□': 'blank', '🔗': 'bond', '🔴': 'pattern', '🥢': 'sticks', '🔷': 'shapes', '🧩': 'tangram', '🔟': 'ten',
+    '👯': 'domino', '🐸': 'frog', '🥛': 'beaker', '🧺': 'basket', '📦': 'cube', '🏦': 'bank'
   };
   const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   // emoji terpanjang dulu (pasangan surrogate), boleh diikuti FE0F (gaya emoji)

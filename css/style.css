@@ -1437,3 +1437,8 @@ body.skinK .skNext { color: var(--tinta2); }
 /* Kenalan jenis soal baru: kartu materi Kelas di dalam pesan (overlay) */
 #ovIcon .ovLesson { max-width: 100%; margin: 0 auto 4px; font-size: 14px; }
 #ovIcon .ovLesson svg { max-width: 100%; height: auto; max-height: 150px; }
+
+/* Diagram batang Kelas 3 (Vis.bars, 2026-12-22): mendatar, boleh lebih tinggi dari batas gambar soal */
+svg.bars { width: 100%; max-width: 260px; height: auto; border: 2px solid var(--hitam); }
+#scr-battle #qView > svg.bars { max-height: none; max-width: 230px; }
+.lvVis svg.bars { max-width: 220px; }

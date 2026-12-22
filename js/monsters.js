@@ -371,6 +371,22 @@ window.MQ = window.MQ || {};
     return P.outline();
   }
 
+  /** Kura gunung (bos Bukit Timbang): tempurung batu setinggi bukit berlumut, kaki tebal, kepala bermahkota menghadap kiri. */
+  function tortoise(o) {
+    const P = grid(42, 36), cx = 24, cy = 20, hx = 7, hy = cy;
+    [[cx - 11, 0], [cx + 6, 1]].forEach(([x]) => { P.rect(x, 28, 6, 6, o.skin).rect(x, 33, 6, 1, o.skinSh); P.px(x + 1, 33, K).px(x + 4, 33, K); }); // kaki
+    P.ell(cx, cy + 2, 14.5, 12, o.shell, (x, y) => y <= cy + 9);
+    shade(P, o.shell, o.shSh, o.hi, cx, cy + 2, 14.5, 12);
+    [[-7, 0], [0, -3], [7, 0], [-4, 5], [4, 5], [0, 3]].forEach(([dx, dy]) => P.rect(cx + dx - 2, cy + dy - 1, 4, 3, o.plate).rect(cx + dx - 1, cy + dy - 1, 2, 1, o.hi));
+    P.ell(cx + 1, cy - 8, 7, 2.5, '#38b764', (x, y) => y <= cy - 8); [[-4, -10], [0, -11], [4, -10], [6, -9]].forEach(([dx, dy]) => P.px(cx + dx, cy + dy, '#a7f070')); // lumut di puncak
+    P.rect(cx - 14, cy + 8, 29, 3, o.rim).rect(cx - 14, cy + 10, 29, 1, o.rimSh);
+    P.ell(hx + 1, hy + 1, 6, 5, o.skin); P.rect(hx + 5, hy + 1, 6, 6, o.skin); P.rect(hx + 5, hy + 6, 6, 1, o.skinSh); // kepala & leher
+    P.rect(hx - 3, hy - 1, 3, 3, W).rect(hx - 3, hy, 2, 2, K); P.rect(hx - 4, hy - 2, 4, 1, K).px(hx, hy - 3, K); // mata & alis marah
+    P.rect(hx - 5, hy + 3, 4, 1, K).px(hx - 2, hy + 4, K); P.px(hx + 2, hy + 3, '#f4a3c8');
+    crown(P, hx + 1, hy - 3, 10, o.gem);
+    return P.outline();
+  }
+
   /* ===== Resep tiap monster ===== */
   const GREEN = {b: '#38b764', d: '#257179', l: '#a7f070'};
   const ART = {
@@ -439,6 +455,7 @@ window.MQ = window.MQ || {};
     bintangLaut:   () => star({b: '#ef7d57', d: '#b13e53', l: '#ffcd75'}),
     bintangJam:    () => star({b: '#73eff7', d: '#3b5dc9', l: W, clock: true}),
     rajaBintang:   () => star({boss: true, b: '#ffcd75', d: '#ef7d57', l: W, angry: true, crown: true, gem: '#3b5dc9'}),
+    rajaKura:       () => tortoise({shell: '#566c86', shSh: '#333c57', hi: '#94b0c2', plate: '#333c57', rim: '#ffcd75', rimSh: '#ab5236', skin: '#d4a373', skinSh: '#ab5236', gem: '#38b764'}),
     pipo:           () => turtle({shell: '#38b764', shSh: '#257179', rim: '#ffcd75', skin: '#a7f070'}), // tokoh cerita Kelas 3 (bukan monster)
     kepitingKelapa: () => crab({large: true, b: '#ab5236', sh: '#5d275d', hi: '#d4a373'}),
 

@@ -611,5 +611,13 @@ Baca file ini + `GDD.md` di awal setiap sesi kerja. Perbarui setelah setiap taha
 - **Kenalan jenis soal baru** (GDD §5): jenis yang belum pernah dijawab & punya materi Kelas → maks 3 kartu materi di pesan sebelum soal pertama (waktu musuh berhenti). Diuji: Pembagian 3 kartu → soal muncul.
 - **Perbaikan**: tab Karakter (Status/Kemampuan/Catatan) tidak bisa diganti sejak mq-v123, karena tab Orang Tua memakai kelas `charTabs` yang sama dan `querySelector('.charTabs')` mengambil yang pertama → tab Orang Tua kini `.pTabs`, pemilih di screens.js dibatasi `#scr-char`. Ikon pelajaran di daftar Kelas menyusut jadi 0 px & tertimpa judul (sejak ikon pixel) → `.lvPick span { flex: none }`. Catatan Karakter "Kelas" kini `Kelas ${S.grade}`. SW `mq-v124`.
 
+### 2026-12-22 — 14 ikon pelajaran Kelas & Peta 7 Bukit Timbang (Kelas 3)
+- **Ikon pixel** untuk 14 ikon pelajaran Kelas yang masih emoji perangkat: 🐊 □ 🔗 🔴 🥢 🔷 🧩 🔟 👯 🐸 🥛 🧺 📦 🏦 (js/emoji.js).
+- **Peta 7 Bukit Timbang bisa dimainkan** (GDD §17): `berat` + soal baru `batang` (diagram batang mendatar `Vis.bars`, skala 2/5/10 dengan setengah garis, membaca / paling banyak-sedikit / selisih / jumlah dua batang; pikir 2) dan `beratCerita` (2 langkah dengan bar model: lebih ringan/berat lalu jumlah, kali lalu kurang, kg → g lalu tambah; pikir 2,5). Kelomang Emas & Gurita Batu, **bos baru Raja Kura Gunung** (`tortoise` di monsters.js, kura batu berlumut bermahkota). Latar `THEMES.k3timbang`: bukit rumput, batu besar & neraca kayu (`treeShape: 'neraca'`). Cerita intro & batu kembali **tanpa nomor batu** (peta 6 belum ada). Materi bab 7 Kelas: Berat, Diagram Batang, Cerita Berat 2 Langkah.
+- **Sementara** `req: 'k3sisa'` (Dermaga Waktu masih 🚧). Saat peta 6 jadi: kembalikan ke `'k3waktu'` & beri nomor batu di cerita.
+- Diagram batang dibuat mendatar & ringkas (viewBox 124 lebar) supaya tulisan ±12 px di kotak soal HP yang selebar setengah layar; muat di 375×667, 375×812 & iPad.
+- `tools/galeri.html`: animasi dimatikan di kartu (animasi "pop" petunjuk berhenti di tab tersembunyi → ukuran 0 → kartu merah palsu).
+- Uji: `node tools/uji-soal.js 300` (45.000 soal) aman; galeri semua kartu tampil; pertarungan, lencana Perunggu batang, kenalan soal baru, pelajaran & cerita dicoba di browser. SW `mq-v125`.
+
 ## Catatan dari anak (isi setelah anak bermain)
 - 2026-11-24: terasa kurang menantang → ditambah HP & serangan musuh berwaktu.

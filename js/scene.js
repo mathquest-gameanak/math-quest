@@ -82,7 +82,10 @@ MQ.Scene = (() => {
                tree: ['#ab5236', '#d4a373', '#5d275d'], treeShape: 'mast', trees: 0.55, grass: ['#41a6f6', '#73eff7'], path: ['#ab5236', '#d4a373', '#5d275d'], deco: 'bubbles', sign: '#ffcd75'}),
     // Gua Sisa: gua laut yang gelap & basah, kristal kecil
     k3sisa: T({sky: ['#1a1c2c', '#1f2a3f', '#25374f', '#29366f', '#2f4890'], sun: null, clouds: false, far: ['#29366f', '#3b5dc9'], mid: ['#333c57', '#566c86'],
-               tree: ['#333c57', '#566c86', '#1a1c2c'], treeShape: 'rock', trees: 0.7, grass: ['#257179', '#41a6f6'], path: ['#566c86', '#94b0c2', '#333c57'], deco: 'crystals', sign: '#ffcd75'})
+               tree: ['#333c57', '#566c86', '#1a1c2c'], treeShape: 'rock', trees: 0.7, grass: ['#257179', '#41a6f6'], path: ['#566c86', '#94b0c2', '#333c57'], deco: 'crystals', sign: '#ffcd75'}),
+    // Bukit Timbang: bukit rumput berbatu, neraca-neraca kayu di antara batu besar
+    k3timbang: T({sky: ['#7ec4e8', '#8ccbea', '#9fd4ee', '#b4def2', '#cde9f5'], far: ['#38b764', '#7fdc84'], mid: ['#5a9e4a', '#8fbf6a'],
+                  tree: ['#566c86', '#94b0c2', '#ab5236'], treeShape: 'neraca', trees: 0.55, grass: ['#8fbf6a', '#a7f070'], path: ['#d4a373', '#e8c49a', '#ab5236'], deco: 'rocks', sign: '#ffcd75'})
   });
   // 🗼 Dalam Menara Tanpa Akhir (2026-12-05): lapisan di backgrounds.js (dalamMenara0–3 = zona batu, awan, senja, angkasa)
   [['#333c57', '#94b0c2'], ['#94b0c2', '#f4f4f4'], ['#8a4b2a', '#e8c49a'], ['#29366f', '#3b5dc9']].forEach(([w, f], i) => {
@@ -172,6 +175,12 @@ MQ.Scene = (() => {
         const tx = sx + Math.round(lean * 5.4), ty = y - 18; [[-7, 1], [-4, -1], [1, -2], [4, 0], [6, 2]].forEach(([dx, dy]) => { R(K, tx + dx - 1, ty + dy - 1, 5, 3); R(d, tx + dx, ty + dy, 3, 1); R(l, tx + dx, ty + dy + 1, 2, 1); });
         R('#5d3a28', tx, ty + 1, 2, 2); break; }
       case 'mast': R(K, sx - 1, y - 30, 3, 30); R(d, sx, y - 29, 1, 29); R('#f4f4f4', sx + 2, y - 27, 9, 10); R('#c7d3de', sx + 2, y - 19, 9, 2); break;
+      case 'neraca': // batu besar, tiap ketiga diganti neraca kayu (tiang, lengan, dua piring)
+        if (k % 3) { circle(sx, y - r + 2, r + 1, K); circle(sx, y - r + 2, r, d); circle(sx - 2, y - r, r - 2, l); break; }
+        R(K, sx - 2, y - 24, 4, 24); R(t, sx - 1, y - 23, 2, 23); R(K, sx - 5, y - 2, 10, 2);
+        R(K, sx - 11, y - 25, 23, 3); R('#ffcd75', sx - 10, y - 24, 21, 1);
+        [-10, 10].forEach(dx => { R(K, sx + dx, y - 22, 1, 6); R(K, sx + dx - 4, y - 16, 9, 3); R('#ffcd75', sx + dx - 3, y - 15, 7, 1); });
+        break;
       case 'shelf':
         R(K, sx - 8, y - 24, 17, 24); R(t, sx - 7, y - 23, 15, 22);
         for (let row = 0; row < 3; row++) for (let i = 0; i < 6; i++) R(['#b13e53', '#3b5dc9', '#38b764', '#ffcd75'][(i + row + k) & 3], sx - 6 + i * 2.4, y - 21 + row * 7, 2, 5);

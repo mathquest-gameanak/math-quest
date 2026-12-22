@@ -279,6 +279,19 @@ MQ.Vis = (() => {
       `<line x1="30" y1="31" x2="${nx}" y2="${ny}" stroke="#e43b44" stroke-width="1.6" stroke-linecap="round"/><circle cx="30" cy="31" r="2.5" fill="#1a1c2c"/></g>`, 'clock');
   }
 
+  /** Diagram batang mendatar (Kelas 3): data = [[label, nilai]], step = nilai tiap garis, 6 garis.
+      Mendatar supaya tetap terbaca di layar pertarungan yang pendek. */
+  function bars(data, step) {
+    const g = 6, x0 = 30, W = 86, rowH = 13, H = data.length * rowH + 2, X = v => x0 + v / (g * step) * W;
+    let inner = '';
+    for (let i = 0; i <= g; i++) inner += `<line x1="${X(i * step)}" y1="1" x2="${X(i * step)}" y2="${H}" stroke="${i ? '#94b0c2' : K}" stroke-width="${i ? 0.8 : 1.6}"/>` +
+      `<text x="${X(i * step)}" y="${H + 9}" text-anchor="middle" font-size="8.5" font-weight="900" fill="${K}">${i * step}</text>`;
+    data.forEach(([l, v], i) => { const y = 2 + i * rowH;
+      inner += `<text x="${x0 - 3}" y="${y + 8.5}" text-anchor="end" font-size="10" font-weight="900" fill="${K}">${l}</text>` +
+        `<rect x="${x0}" y="${y + 1}" width="${(X(v) - x0).toFixed(1)}" height="9" fill="${['#41a6f6', '#ef7d57', '#38b764', '#ffcd75'][i % 4]}" stroke="${K}" stroke-width="1.4"/>`; });
+    return svg(`0 0 124 ${H + 12}`, `<rect x="0" y="0" width="124" height="${H + 12}" fill="#f4f4f4"/>${inner}`, 'bars');
+  }
+
   /** Pecahan (Kelas 2): persegi panjang dibagi n bagian sama, k bagian diwarnai. */
   function frac(n, k) {
     const w = 60 / n;
@@ -287,7 +300,7 @@ MQ.Vis = (() => {
     return svg('0 0 64 28', inner, 'frac');
   }
 
-  return {clock, scale, frac, queue, groups, frameMix, tens20, hintMake10, shapeC, shapeRow, split, pieces, FRUITS, fruit, picto, tally, tallyTable,
+  return {clock, scale, bars, frac, queue, groups, frameMix, tens20, hintMake10, shapeC, shapeRow, split, pieces, FRUITS, fruit, picto, tally, tallyTable,
           count, SHAPES, shape, COLORS, token, patternRow, pencils, ruler, lidi, story, bar, bond, tenFrame,
           hintAdd, hintSub, hintCompare, hintCount, hintTens, hintLine, hintRuler, hintBond, hintTen, hintBar, hintBar2, hintSeq, hintNote, hintEqual};
 })();

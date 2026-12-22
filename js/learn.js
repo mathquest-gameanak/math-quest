@@ -166,6 +166,17 @@ MQ.Learn = (() => {
     bagiCerita: {title: 'Cerita 2 Langkah', icon: '📖', cards: [
       {t: 'Baca pelan-pelan. Cari dulu jumlah semuanya (langkah 1), lalu bagi rata (langkah 2).', v: () => V().hintNote('1) 4 × 6 = 24   2) 24 : 3 = 8')},
       {t: 'Gambar batang membantu: batang panjang = semua, dipotong sama besar = tiap bagian.', v: () => V().hintBar([{n: 8, label: '?', c: '#ffcd75'}, {n: 8, label: '?', c: '#ffcd75'}, {n: 8, label: '?', c: '#ffcd75'}], 'semua = 24', '24 : 3 = 8')}]},
+    berat: {title: 'Berat: Gram & Kilogram', icon: '⚖️', cards: [
+      {t: '1 kilogram (kg) = 1.000 gram (g). Benda ringan ditimbang dengan gram, benda berat dengan kilogram.', v: () => V().hintNote('1 kg = 1.000 g')},
+      {t: 'Membaca timbangan: lihat ujung jarum. Di timbangan ini garis panjang 100 g, garis pendek 50 g. Jarum di 350 g.', v: () => V().scale(1000, 100, 50, 350, 'g')},
+      {t: '2 kg 300 g = 2.000 g + 300 g = 2.300 g.', v: () => V().hintNote('2 kg 300 g = 2.300 g')}]},
+    batang: {title: 'Diagram Batang', icon: '📊', cards: [
+      {t: 'Diagram batang: makin panjang batangnya, makin banyak. Ikuti ujung batang ke angka di bawah.', v: () => V().bars([['Kiki', 4], ['Momo', 7], ['Pipo', 3]], 2)},
+      {t: 'Lihat dulu angka garisnya! Di sini tiap garis 5. Batang Momo sampai garis ke-4, jadi 20.', v: () => V().bars([['Kiki', 10], ['Momo', 20], ['Pipo', 15]], 5)},
+      {t: 'Selisih = yang banyak dikurangi yang sedikit. Momo 20, Kiki 10 → 20 − 10 = 10.', v: () => V().hintNote('20 − 10 = 10')}]},
+    beratCerita: {title: 'Cerita Berat 2 Langkah', icon: '📖', cards: [
+      {t: 'Semangka 1.200 g. Melon 400 g lebih ringan. Langkah 1: cari berat melon: 1.200 − 400 = 800 g.', v: () => V().hintBar([{n: 1200, label: '1.200', c: '#ffcd75'}, {n: 800, label: '?', c: '#73eff7'}], 'keduanya = ?', '1) 1.200 − 400 = 800')},
+      {t: 'Langkah 2: jumlahkan keduanya: 1.200 + 800 = 2.000 g. Cari dulu yang belum diketahui!', v: () => V().hintNote('2) 1.200 + 800 = 2.000 g')}]},
     teka: {title: 'Teka-teki Bilangan', icon: '📜', cards: [
       {t: '"Aku lebih dari 5 dan kurang dari 7." Bilangan yang ada di antara 5 dan 7 adalah 6.', v: () => V().hintLine(6, 6)},
       {t: 'Pola loncat: lihat berapa yang ditambah setiap kali. 2, 4, 6, 8 → loncat 2.', v: () => V().hintSeq([2, 4, 6, 8], 10, 'Setiap kali +2')}]}
@@ -194,7 +205,7 @@ MQ.Learn = (() => {
     // Kelas 3 (GDD §17): 9 bab = 9 peta. Bab tanpa k = belum dibuat (Segera). Nama bab dicocokkan lagi dengan buku asli.
     3: [{t: 'Bilangan sampai 10.000', k: ['ribuan'], max: 10000},
         {t: 'Jumlah & Kurang Bersusun', k: ['bersusun', 'kurangSusun'], max: 100}, {t: 'Perkalian', k: ['kaliTabel', 'kaliPola'], max: 90}, {t: 'Pembagian', k: ['bagi', 'bagiCerita'], max: 81}, {t: 'Pembagian Bersisa', k: ['bagiSisa'], max: 81},
-        {t: 'Waktu & Panjang'}, {t: 'Berat & Diagram'}, {t: 'Pecahan'}, {t: 'Lingkaran & Segitiga'}]
+        {t: 'Waktu & Panjang'}, {t: 'Berat & Diagram', k: ['berat', 'batang', 'beratCerita'], max: 1000}, {t: 'Pecahan'}, {t: 'Lingkaran & Segitiga'}]
   };
   // Jenis soal Kelas 3 memakai pelajaran yang sudah ada (untuk pelajaran saat pingsan)
   Object.assign(LESSONS, {susunBesar: LESSONS.bersusun, kurangBesar: LESSONS.kurangSusun, kaliAturan: LESSONS.kaliPola, kaliPuluhan: LESSONS.kaliTabel});

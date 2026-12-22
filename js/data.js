@@ -83,6 +83,7 @@ MQ.Data = {
     bintangLaut:    {kelas: 3, name: 'Bintang Laut', lore: 'Bintang Laut punya lima lengan. Lima, sepuluh, lima belas... ia suka loncat lima-lima.', sprite: 'slime', drop: 'sisikIkan'},
     bintangJam:     {kelas: 3, name: 'Bintang Jam', lore: 'Bintang Jam selalu tepat waktu. Lengannya menunjuk jam seperti jarum.', sprite: 'slime', drop: 'sisikIkan'},
     rajaBintang:    {kelas: 3, name: 'Raja Bintang', lore: 'Raja Bintang bersinar di Pulau Bentuk. Ia kenal semua lingkaran dan segitiga di pantai.', sprite: 'slime', drop: 'sisikIkan'},
+    rajaKura:       {kelas: 3, name: 'Raja Kura Gunung', lore: 'Raja Kura Gunung beratnya 900 kilogram. Ia menyimpan batu timbang di bawah tempurungnya yang berlumut.', kat: 'keras', sprite: 'slime', drop: 'sisikIkan'},
     kepitingKelapa: {kelas: 3, name: 'Kepiting Kelapa', lore: 'Kepiting Kelapa memanjat pohon kelapa dan menghitung buahnya: puluhan kali satuan!', kat: 'keras', sprite: 'crab', drop: 'tintaGurita'}
   },
 
@@ -170,7 +171,7 @@ MQ.Data = {
     esAbadi:     {type: 'bahan', name: 'Es Abadi', icon: 'shard', pal: {c: '#73eff7', C: '#f4f4f4'}, from: 'k2istanaSalju', kelas: 2,
                   desc: 'Bahan perlengkapan TERKUAT Kelas 2. Dari Istana Salju.'},
     // Kelas 3: bahan monster laut (bahan khusus dungeon menyusul di tahap 5)
-    sisikIkan:   {type: 'bahan', name: 'Sisik Berkilau', icon: 'shard', pal: {c: '#73eff7', C: '#f4a3c8'}, kelas: 3, desc: 'Dari ubur-ubur, buntal & bintang laut (Kelas 3).'},
+    sisikIkan:   {type: 'bahan', name: 'Sisik Berkilau', icon: 'shard', pal: {c: '#73eff7', C: '#f4a3c8'}, kelas: 3, desc: 'Dari ubur-ubur, buntal, bintang laut & kura-kura (Kelas 3).'},
     tintaGurita: {type: 'bahan', name: 'Tinta Gurita', icon: 'blob', pal: {g: '#29366f', G: '#3b5dc9'}, kelas: 3, desc: 'Dari para Gurita (Kelas 3).'},
     buluCamar:   {type: 'bahan', name: 'Bulu Camar', icon: 'shard', pal: {c: '#f4f4f4', C: '#94b0c2'}, kelas: 3, desc: 'Dari camar & kelomang (Kelas 3).'},
 
@@ -292,7 +293,8 @@ MQ.Data = {
     {id: 'k3sisa', kelas: 3, music: 'dgGua', pace: 1.4, name: 'Gua Sisa', icon: '🐚', lv: [38, 39], req: 'k3bagi', desc: 'Pembagian bersisa',
      spec: {kinds: ['bagiSisa', 'bagiSisa', 'bagiSisa', 'bagi', 'bagiCerita']}, mobs: ['buntalDuri', 'guritaBatu'], boss: 'rajaKepiting'}, // bos: teman lama Kelas 1
     {id: 'k3waktu', kelas: 3, soon: true, name: 'Dermaga Waktu', icon: '⏱️', lv: [39, 41], req: 'k3sisa', desc: 'Jam, menit & detik, lama waktu, panjang (km, m, cm)'},
-    {id: 'k3timbang', kelas: 3, soon: true, name: 'Bukit Timbang', icon: '⚖️', lv: [41, 42], req: 'k3waktu', desc: 'Berat (g, kg), membaca timbangan, tabel & diagram batang'},
+    {id: 'k3timbang', kelas: 3, music: 'k2alam', pace: 1.4, name: 'Bukit Timbang', icon: '⚖️', lv: [41, 42], req: 'k3sisa', desc: 'Berat (g, kg), membaca timbangan & diagram batang', // req sementara k3sisa: kembalikan ke 'k3waktu' saat Dermaga Waktu jadi
+     spec: {kinds: ['berat', 'berat', 'berat', 'batang', 'batang', 'beratCerita']}, mobs: ['kelomangEmas', 'guritaBatu'], boss: 'rajaKura'},
     {id: 'k3pecahan', kelas: 3, soon: true, name: 'Laguna Pecahan', icon: '🍰', lv: [42, 44], req: 'k3timbang', desc: 'Pecahan: membaca, membandingkan & menjumlah pecahan'},
     {id: 'k3bentuk', kelas: 3, soon: true, name: 'Pulau Bentuk', icon: '⭕', lv: [44, 45], req: 'k3pecahan', desc: 'Lingkaran & bola, segitiga, bilangan yang belum diketahui'},
     {id: 'k3benteng', kelas: 3, soon: true, name: 'Benteng Ujian', icon: '🌋', lv: [45, 45], exam: true, reqAll: true, boss: 'naga',

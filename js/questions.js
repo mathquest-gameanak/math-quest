@@ -668,6 +668,43 @@ MQ.Questions = (() => {
       () => V().hintNote(`${a} + ${b} = ${ribu(c)} g` + (c >= 1000 ? ` = ${kgTxt(c)}` : '.')));
   };
 
+  /** Diagram batang (Kelas 3): membaca batang dengan skala 2/5/10, paling banyak/sedikit, selisih, jumlah dua batang. */
+  const BTG = [{unit: 'ikan', verb: 'ditangkap', who: 1}, {unit: 'kerang', verb: 'dikumpulkan', who: 1}, {unit: 'kue', verb: 'terjual', who: 0}, {unit: 'buku', verb: 'dibaca', who: 1}];
+  const HARI = {Sen: 'Senin', Sel: 'Selasa', Rab: 'Rabu', Kam: 'Kamis', Jum: "Jum'at"};
+  GEN.batang = () => {
+    const T = pick(BTG), step = pick([2, 5, 10]), half = step === 5 ? step : step / 2, labs = T.who ? shuffle(['Pipo', 'Kiki', 'Momo', 'Robo']) : (o => Object.keys(HARI).slice(o, o + 4))(rand(0, 1));
+    let vals; do { vals = labs.map(() => rand(1, 6 * step / half) * half); } while (new Set(vals).size < 4);
+    const data = labs.map((l, i) => [l, vals[i]]), view = V().bars(data, step), u = T.unit;
+    const nm = l => (T.who ? l : `hari ${HARI[l]}`), Nm = l => (T.who ? l : `Hari ${HARI[l]}`), t = rand(0, 4);
+    const note = extra => V().hintNote(`Tiap garis = ${step}. ` + extra);
+    if (t <= 1) { const [l, v] = pick(data);
+      return hint(bigQ('batang', T.who ? `Berapa ${u} ${l}?` : `Berapa ${u} terjual ${nm(l)}?`, `Lihat diagram batang. Berapa ${u} yang ${T.verb} ${nm(l)}?`, v, [v + step, v - step, v + half, v - half, v + 2 * step].filter(w => w > 0), view), () => note(`Batang ${nm(l)} sampai ${v}.`)); }
+    if (t === 2) { const most = rand(0, 1), [l] = data.reduce((m, d) => ((most ? d[1] > m[1] : d[1] < m[1]) ? d : m));
+      return hint(optQ('batang', T.who ? `Siapa paling ${most ? 'banyak' : 'sedikit'}?` : `Hari apa paling ${most ? 'banyak' : 'sedikit'}?`,
+        T.who ? `Siapa yang ${u}nya paling ${most ? 'banyak' : 'sedikit'}?` : `Hari apa ${u} paling ${most ? 'banyak' : 'sedikit'} terjual?`, l,
+        labs.map(v => ({v, html: T.who ? v : HARI[v]})), view), () => note(`Batang ${most ? 'paling panjang' : 'paling pendek'}: ${nm(l)}.`)); }
+    const [x, y] = shuffle(data.slice()).slice(0, 2).sort((p, q) => q[1] - p[1]);
+    if (t === 3) return hint(bigQ('batang', `${Nm(x[0])} lebih banyak berapa dari ${nm(y[0])}?`, `Berapa ${u} lebih banyak ${nm(x[0])} daripada ${nm(y[0])}?`, x[1] - y[1], [x[1], y[1], x[1] + y[1], x[1] - y[1] + step], view),
+      () => note(`${x[1]} − ${y[1]} = ${x[1] - y[1]}`));
+    return hint(bigQ('batang', `${Nm(x[0])} dan ${nm(y[0])}, semua berapa ${u}?`, `Berapa ${u} ${nm(x[0])} dan ${nm(y[0])} jika digabung?`, x[1] + y[1], [x[1] - y[1], x[1] + y[1] + step, x[1] + y[1] - step, x[1]].filter(w => w > 0), view),
+      () => note(`${x[1]} + ${y[1]} = ${x[1] + y[1]}`));
+  };
+  /** Cerita berat 2 langkah (Kelas 3, petunjuk bar model): lebih ringan/berat lalu jumlah, kali lalu kurang, kg → g lalu tambah. */
+  GEN.beratCerita = () => {
+    const P = (n, l, c) => ({n, label: l, c}), Y = '#ffcd75', C = '#73eff7', t = rand(0, 2);
+    if (t === 0) { const [A, B] = pick([['Semangka', 'melon'], ['Tas Kiki', 'tas Momo'], ['Kucing', 'kelinci'], ['Karung beras', 'karung gula']]);
+      const a = rand(8, 20) * 100, d = rand(1, 5) * 100, heavy = rand(0, 1), b = heavy ? a + d : a - d, c = a + b, word = heavy ? 'lebih berat' : 'lebih ringan';
+      return hint(bigQ('beratCerita', `${A} ${ribu(a)} g. ${B[0].toUpperCase() + B.slice(1)} ${d} g ${word}. Berat keduanya?`,
+        `Berat ${A.toLowerCase()} ${a} gram. ${B} ${d} gram ${word}. Berapa gram berat keduanya?`, c, [b, heavy ? a + a - d : a + a + d, c + 100, c - 100]),
+        () => V().hintBar([P(a, ribu(a), Y), P(b, '?', C)], 'keduanya = ?', `1) ${ribu(a)} ${heavy ? '+' : '−'} ${d} = ${ribu(b)}   2) ${ribu(a)} + ${ribu(b)} = ${ribu(c)}`)); }
+    if (t === 1) { const [X, W] = pick([['beras', 'karung'], ['gula', 'kantong'], ['ikan', 'ember'], ['jeruk', 'keranjang']]), n = rand(2, 6), k = rand(2, 9), all = n * k, m = rand(1, all - 1), c = all - m;
+      return hint(numQ('beratCerita', `${n} ${W} ${X}, tiap ${W} ${k} kg. Dipakai ${m} kg. Sisa?`, `Ada ${n} ${W} ${X}, tiap ${W} beratnya ${k} kilogram. Dipakai ${m} kilogram. Sisanya berapa kilogram?`, c, [all, all + m, n + k].filter(v => v !== c && v > 0), 1),
+        () => V().hintBar(Array.from({length: n}, () => P(k, k, Y)), `semua = ${n} × ${k} = ${all} kg`, `1) ${n} × ${k} = ${all}   2) ${all} − ${m} = ${c}`)); }
+    const kg = rand(1, 4), g = rand(1, 9) * 100 + pick([0, 50]), c = kg * 1000 + g, [X, Y2] = pick([['jeruk', 'apel'], ['beras', 'gula'], ['tepung', 'telur'], ['ikan', 'udang']]), who = pick(['Kiki', 'Pipo', 'Momo']);
+    return hint(bigQ('beratCerita', `${who} beli ${kg} kg ${X} dan ${g} g ${Y2}. Semua berapa gram?`, `${who} membeli ${kg} kilogram ${X} dan ${g} gram ${Y2}. Semuanya berapa gram?`, c, [kg + g, kg * 100 + g, c + 1000, kg * 1000 + g * 10]),
+      () => V().hintBar([P(kg * 1000, ribu(kg * 1000), Y), P(Math.max(g, kg * 250), g, C)], 'semua = ?', `1) ${kg} kg = ${ribu(kg * 1000)} g   2) ${ribu(kg * 1000)} + ${g} = ${ribu(c)} g`));
+  };
+
   /** Pola perkalian: tambah satu kelompok, urutan ditukar, atau mencari bilangan yang hilang. */
   GEN.kaliPola = s => {
     const a = pick(s.tabel || [6, 7, 8, 9]), b = rand(2, 8), c = a * b, t = rand(0, 2);
@@ -771,7 +808,7 @@ MQ.Questions = (() => {
                  pasangan: 'Pasangan bilangan', cerita: 'Soal cerita', teka: 'Teka-teki',
                  posisi: 'Bilangan urutan', berulang: 'Tambah berulang', keluarga: 'Hubungan + dan −', kelompok: 'Mengelompokkan bentuk',
                  susun: 'Menyusun bangun', belasan: 'Bilangan 11–20', dobel: 'Dobel', data: 'Diagram gambar', turus: 'Tabel turus',
-                 ratusan: 'Ratusan', nilai: 'Nilai tempat', lompat: 'Loncat 10 & 100', bersusun: 'Tambah bersusun', hitungCepat: 'Berhitung cepat', kurangSusun: 'Kurang bersusun', kurangCepat: 'Mengurang cepat', cm: 'Panjang (cm & m)', air: 'Banyaknya air (L & dL)', jam: 'Membaca jam', durasi: 'Lama waktu', uang: 'Uang', kaliArti: 'Arti perkalian', kaliTabel: 'Perkalian', kaliCerita: 'Cerita perkalian', kaliPola: 'Pola perkalian', segi: 'Segitiga & segiempat', kotak: 'Kubus & balok', ribuan: 'Bilangan sampai 10.000', pecahan: 'Pecahan', bagi: 'Pembagian', bagiSisa: 'Pembagian bersisa', bagiCerita: 'Cerita 2 langkah', susunBesar: 'Tambah bersusun besar', kurangBesar: 'Kurang bersusun besar', kaliAturan: 'Aturan perkalian', kaliPuluhan: 'Puluhan × satuan', berat: 'Berat (g & kg)'};
+                 ratusan: 'Ratusan', nilai: 'Nilai tempat', lompat: 'Loncat 10 & 100', bersusun: 'Tambah bersusun', hitungCepat: 'Berhitung cepat', kurangSusun: 'Kurang bersusun', kurangCepat: 'Mengurang cepat', cm: 'Panjang (cm & m)', air: 'Banyaknya air (L & dL)', jam: 'Membaca jam', durasi: 'Lama waktu', uang: 'Uang', kaliArti: 'Arti perkalian', kaliTabel: 'Perkalian', kaliCerita: 'Cerita perkalian', kaliPola: 'Pola perkalian', segi: 'Segitiga & segiempat', kotak: 'Kubus & balok', ribuan: 'Bilangan sampai 10.000', pecahan: 'Pecahan', bagi: 'Pembagian', bagiSisa: 'Pembagian bersisa', bagiCerita: 'Cerita 2 langkah', susunBesar: 'Tambah bersusun besar', kurangBesar: 'Kurang bersusun besar', kaliAturan: 'Aturan perkalian', kaliPuluhan: 'Puluhan × satuan', berat: 'Berat (g & kg)', batang: 'Diagram batang', beratCerita: 'Cerita berat'};
 
   return {make, GEN, NAMES, maxFor, specForLevel, nearChoices, weakWeight};
 })();
