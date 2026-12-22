@@ -23,7 +23,7 @@ MQ.Battle = (() => {
   ['scr-battle', 'overlay', 'fastBar', 'fastFill', 'btnExit', 'btnPotion', 'potionCount', 'fieldName', 'lvl', 'heroHpFill', 'heroHpText', 'xpFill', 'xpText',
    'count', 'combo', 'modes', 'mTop', 'mName', 'hpFill', 'hpText', 'atkBar', 'atkFill', 'fx', 'dots', 'question', 'arena', 'scene',
    'mTop2', 'mName2', 'hpFill2', 'hpText2', 'atkFill2',
-   'qText', 'qView', 'btnSpeak', 'answers', 'thinkTag', 'kDisp'].forEach(id => (els[id] = $(id)));
+   'qText', 'qView', 'btnSpeak', 'answers', 'thinkTag', 'kDisp', 'mulTag'].forEach(id => (els[id] = $(id)));
   const Scene = MQ.Scene;
 
   /* Status satu pertarungan. run = nomor sesi: dinaikkan saat masuk/keluar,
@@ -47,8 +47,10 @@ MQ.Battle = (() => {
     els.mName2.textContent = monLabel(o);
     const p = o.hp / o.maxHp * 100;
     els.hpFill2.style.width = p + '%'; els.hpFill2.style.background = p > 50 ? '#38b764' : p > 25 ? '#ffcd75' : '#e43b44';
-    els.hpText2.textContent = `HP ${o.hp} / ${o.maxHp}`;
+    els.hpText2.textContent = `HP ${N(o.hp)} / ${N(o.maxHp)}`;
   }
+  /** Angka HP/damage untuk ditampilkan: × pengali kelas (Kelas 3 = ×10), titik ribuan. Hitungan tetap memakai angka asli. */
+  const N = v => (v * (B.mul || 1)).toLocaleString('id-ID');
   const monLabel = M => (B.mode === 'exam' ? '📝 UJIAN: ' : M.isBoss ? '👑 BOS: ' : M.isKey ? '⭐ KUNCI: ' : M.isMini ? '⭐ MINI BOS: ' : '') +
     Data.monsters[M.monId].name + (B.mode === 'exam' ? '' : ` · Lv ${M.mLv}`);
   /** Pengubah kesulitan: tingkat dungeon atau Mode Pahlawan (balance.js), selain itu netral. */
@@ -74,7 +76,8 @@ MQ.Battle = (() => {
     els.lvl.textContent = `LV ${S.level}`;
     els.heroHpFill.style.width = p + '%';
     els.heroHpFill.style.background = p > 50 ? '#38b764' : p > 25 ? '#ffcd75' : '#e43b44';
-    els.heroHpText.textContent = `HP ${Math.max(0, S.hp)} / ${max}`;
+    els.heroHpText.textContent = `HP ${N(Math.max(0, S.hp))} / ${N(max)}`;
+    els.mulTag.hidden = (B.mul || 1) === 1; els.mulTag.textContent = `×${B.mul}`;
     UI.fillXp(els.xpFill, els.xpText);
     const pots = State.count('ramuan'); // tombol ramuan: tampil jika punya (bukan saat ujian), aktif jika HP belum penuh
     els.btnPotion.hidden = pots === 0 || B.mode === 'exam';
@@ -106,7 +109,7 @@ MQ.Battle = (() => {
     const p = B.hp / B.maxHp * 100;
     els.hpFill.style.width = p + '%';
     els.hpFill.style.background = p > 50 ? '#38b764' : p > 25 ? '#ffcd75' : '#e43b44';
-    els.hpText.textContent = `HP ${B.hp} / ${B.maxHp}`;
+    els.hpText.textContent = `HP ${N(B.hp)} / ${N(B.maxHp)}`;
   }
 
   /** Teks melayang. side 'hero' = di atas pahlawan (damage yang diterima). */
@@ -186,7 +189,7 @@ MQ.Battle = (() => {
     S.hp = Math.max(0, S.hp - dmg);
     sfx.enemy(soundKind(M)); setTimeout(sfx.hurt, 120); // bunyi serangan khas monster, lalu pahlawan terkena
     Scene.act('mon', 'atk', 0.45, M.slot); Scene.act('hero', 'hurt', 0.6);
-    showFloat('-' + dmg, 'hurt', 0, 'hero');
+    showFloat('-' + N(dmg), 'hurt', 0, 'hero');
     updateHud();
     if (S.hp > 0) return false;
     knockedOut();
@@ -254,6 +257,8 @@ MQ.Battle = (() => {
     B.run++; B.wrongs = {}; B.retry = []; B.qn = 0; B.introDone = {}; B.potUsed = 0; // ramuan yang sudah diminum di pertarungan ini
     B.field = place; B.combo = 0; B.q = null; B.last = ''; B.room = 0;
     B.mode = place.exam ? 'exam' : place.dungeon ? 'dungeon' : place.tower ? 'tower' : place.id === 'arena' ? 'arena' : 'field';
+    B.mul = MQ.Calc.angkaMul(place.kelas || (place.tower || place.id === 'arena' ? S.kelas : 1)); // Kelas 3: HP & damage tampil ×10
+    if (B.mul > 1 && MQ.Cutscene && !MQ.Cutscene.seen('k3angka')) return MQ.Cutscene.playOnce('k3angka', () => start(place, opt)); // sekali: kenapa angka ×10
     B.from = B.mode === 'tower' ? place.from : 1; // tingkat pertama jalan menara ini (awal blok)
     B.tier = B.mode === 'dungeon' ? (opt.tier || 0) : 0;
     B.story = B.mode === 'field' || B.mode === 'exam' ? storyMode() : 0; // 0 Normal, 1 Pahlawan, 2 Legenda
@@ -550,7 +555,7 @@ MQ.Battle = (() => {
       crit ? sfx.crit() : sfx.correct();
       sfx.slash();
       Scene.slash(crit, B.slot, fast); // pahlawan menerjang; efek benturan saat senjata mengenai (scene.js)
-      showFloat(exam ? '✔ Benar!' : (fast ? '⚡KILAT! ' : jitu ? '✏️JITU! ' : crit ? 'KRITIS! ' : teliti ? '🧠TELITI! ' : '') + '-' + dmg, crit || teliti ? 'crit' : '');
+      showFloat(exam ? '✔ Benar!' : (fast ? '⚡KILAT! ' : jitu ? '✏️JITU! ' : crit ? 'KRITIS! ' : teliti ? '🧠TELITI! ' : '') + '-' + N(dmg), crit || teliti ? 'crit' : '');
       updateHP(); updateHud();
       later(exam ? examNext : B.hp <= 0 ? defeatMonster : nextQuestion, 750);
     } else {
@@ -592,7 +597,7 @@ MQ.Battle = (() => {
     // Di luar dungeon, HP pulih 20% setiap mengalahkan monster
     if (!dungeon) {
       const heal = Math.min(State.maxHp() - S.hp, Math.round(State.maxHp() * BAL.combat.healOnKillPct / 100));
-      if (heal > 0) { S.hp += heal; showFloat(`+${heal} HP`, 'heal', 0.1, 'hero'); }
+      if (heal > 0) { S.hp += heal; showFloat(`+${N(heal)} HP`, 'heal', 0.1, 'hero'); }
     }
     // XP berkurang jika pemain sudah jauh di atas level tempat (Arena: selalu penuh)
     // XP sesuai level monster; dikurangi jika pemain jauh lebih kuat (kecuali Arena). Rumus di balance.js.
@@ -800,7 +805,7 @@ MQ.Battle = (() => {
     State.removeItem('ramuan');
     const heal = State.maxHp() - S.hp;
     S.hp = State.maxHp();
-    sfx.potion(); showFloat(`+${heal} HP`, 'heal', 0, 'hero');
+    sfx.potion(); showFloat(`+${N(heal)} HP`, 'heal', 0, 'hero');
     State.save(); updateHud();
   });
 

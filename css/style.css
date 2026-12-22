@@ -1457,3 +1457,7 @@ svg.tri { width: 108px; height: 84px; border: 2px solid var(--hitam); }
 #scr-battle #qView > svg.tri { width: 90px; height: 70px; }
 .lvVis svg.circ { width: 110px; height: 110px; }
 .lvVis svg.tri { width: 140px; height: 109px; }
+/* Kelas 3: tanda angka ×10 di samping HP pahlawan (battle.js mulTag) */
+.mulTag { flex: none; margin-left: 4px; padding: 0 4px; font-size: 12px; font-weight: 900; line-height: 16px; color: var(--hitam);
+  background: var(--kuning); border: 2px solid var(--hitam); border-radius: 4px; }
+.mulTag[hidden] { display: none; }

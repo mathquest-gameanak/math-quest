@@ -206,6 +206,26 @@ MQ.Story = (() => {
       {bg: 'k3pecahan', actors: {hero: 30, ratuUbur: 72}, who: 'ratuUbur', text: '4/4 potong kembali, mahkotaku utuh lagi! Terimalah batu timbang kedelapan.'},
       {actors: {ratuUbur: null, pipo: 60, shard: 78}, fx: 'sparkle', who: 'pipo', text: 'Delapan batu! Tinggal satu lagi di Pulau Bentuk.'}
     ],
+    // Dungeon Kelas 3: Kapal Bajak Laut Kue (peta 1–3)
+    'k3kapal-intro': [
+      {bg: 'k3kapal', actors: {hero: 25, pipo: 45, bajakKecil: 75}, music: 'csSad', who: 'bajakKecil', text: 'Tolong! Kami salah menghitung peti kue. Kapten bisa marah!'},
+      {who: 'pipo', text: 'Bajak laut kecil ini baik hati. Mereka cuma suka kue.'},
+      {actors: {bajakKecil: null}, who: 'kiki', text: 'Ayo hitung ulang! Ingat nilai tempat: ribuan, ratusan, puluhan, satuan.'}
+    ],
+    'k3kapal-key': [
+      {bg: 'k3kapal', actors: {hero: 25, kelomangEmas: 72}, who: 'kelomangEmas', text: 'Aku bersembunyi di peti emas. Ternyata isinya 1.000 kue!'},
+      {who: 'kiki', text: 'Kuncinya sudah dapat. Raja Hiu Karet menunggu di ujung kapal!'}
+    ],
+    'k3kapal-end': [
+      {bg: 'k3kapal', actors: {hero: 25, bajakKecil: 60}, fx: 'sparkle', who: 'bajakKecil', text: 'Peti kue terhitung benar! Kapten pasti senang.'},
+      {who: 'bajakKecil', text: 'Terima kasih! Ambil Mutiara Ribuan ini untuk membuat senjata.'}
+    ],
+    // sekali saat pertama bertarung di wilayah Kelas 3 (battle.js): HP & damage tampil ×10 (GDD §17)
+    'k3angka': [
+      {bg: 'k3ribu', actors: {hero: 30, pipo: 60}, who: 'pipo', text: 'Tunggu! Di Kepulauan Timbang, semua angka 10 kali lebih besar.'},
+      {who: 'kiki', text: 'HP-mu dikali 10. Serangan monster juga dikali 10. Jadi tetap seimbang!'},
+      {who: 'pipo', text: 'Kali 10 itu mudah: tambah satu nol di belakang. HP 200 jadi 2.000!'}
+    ],
     'k3bentuk-intro': [
       {bg: 'k3bentuk', actors: {hero: 30, pipo: 55}, who: 'pipo', text: 'Pulau Bentuk! Batunya ada yang bulat seperti bola, ada yang runcing seperti segitiga.'},
       {actors: {rajaBintang: 80}, fx: 'shake', who: 'rajaBintang', text: 'Batu timbang terakhir ada padaku. Kenal lingkaran dan segitiga? Buktikan!'},
@@ -413,7 +433,7 @@ MQ.Story = (() => {
   };
   // Kelas 2: cadangan latar sederhana (bila mesin latar pertarungan tidak ada) = latar Kelas 1 yang mirip
   BG.k2susun = BG.hutan; BG.k2kurang = BG.danau; BG.k2ukur = BG.lembah; BG.k2waktu = BG.desa; BG.k2kali1 = BG.padang; BG.k2kali2 = BG.gua; BG.k2bangun = BG.bukit; BG.k2pecahan = BG.malam; BG.k2pabrik = BG.gua; BG.k2menaraJam = BG.menara; BG.k2guaPetir = BG.gua; BG.k2istanaSalju = BG.kastil;
-  BG.k3ribu = BG.kapal; BG.k3susun = BG.lembah; BG.k3kali = BG.hutan; BG.k3bagi = BG.kapal; BG.k3sisa = BG.gua; BG.k3timbang = BG.lembah; BG.k3waktu = BG.kapal; BG.k3pecahan = BG.danau; BG.k3bentuk = BG.kapal; // Kelas 3
+  BG.k3ribu = BG.kapal; BG.k3susun = BG.lembah; BG.k3kali = BG.hutan; BG.k3bagi = BG.kapal; BG.k3sisa = BG.gua; BG.k3timbang = BG.lembah; BG.k3waktu = BG.kapal; BG.k3pecahan = BG.danau; BG.k3bentuk = BG.kapal; BG.k3kapal = BG.kapal; // Kelas 3
   function drawBg(canvas, kind) {
     // Kanvas tegak (160×230) agar pas di layar HP; pemandangan digambar di 96 baris bawah (OFF = geser ke bawah)
     const W = 160, H = 230, OFF = H - 96, SC = 4, b = BG[kind] || BG.desa;

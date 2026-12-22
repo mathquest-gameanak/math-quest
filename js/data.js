@@ -67,6 +67,8 @@ MQ.Data = {
     // ===== Kelas 3 (RENCANA §9): makhluk laut Kepulauan Timbang. Peta mana yang memakai monster mana: tahap 3 per peta. =====
     uburBiru:       {kelas: 3, name: 'Ubur Biru', lore: 'Ubur Biru melayang pelan sambil menghitung ribuan gelembung. Jangan disentuh, gatal!', kat: 'terbang', sprite: 'slime', drop: 'sisikIkan'},
     uburUngu:       {kelas: 3, name: 'Ubur Merah Jambu', lore: 'Ubur Merah Jambu membagi cahayanya sama rata ke semua tentakel.', kat: 'terbang', sprite: 'slime', drop: 'sisikIkan'},
+    bajakKecil:     {kelas: 3, name: 'Bajak Laut Kecil', lore: 'Bajak Laut Kecil lebih suka kue daripada emas. Ia menghitung kuenya sampai ribuan... lalu lupa dan mulai lagi!', sprite: 'slime', drop: 'buluCamar'},
+    rajaHiu:        {kelas: 3, name: 'Raja Hiu Karet', lore: 'Raja Hiu Karet terbuat dari karet. Kalau dipukul ia memantul: boing! Ia menjaga peti kue para bajak laut.', sprite: 'slime', drop: 'sisikIkan'},
     bintangSegitiga: {kelas: 3, name: 'Bintang Segitiga', lore: 'Bintang Segitiga hanya punya tiga lengan. Tiga ujung, tiga sisi: ia bangga sekali jadi segitiga!', sprite: 'slime', drop: 'sisikIkan'},
     uburPecahan:    {kelas: 3, name: 'Ubur Seperempat', lore: 'Kubah Ubur Seperempat dibagi 4 sama besar. Satu bagian berkilau emas: itu 1/4!', kat: 'terbang', sprite: 'slime', drop: 'sisikIkan'},
     ratuUbur:       {kelas: 3, name: 'Ratu Ubur-ubur', lore: 'Ratu Ubur-ubur kehilangan potongan mahkotanya. Tiap potongan adalah satu pecahan.', kat: 'terbang', sprite: 'slime', drop: 'sisikIkan'},
@@ -176,6 +178,8 @@ MQ.Data = {
     sisikIkan:   {type: 'bahan', name: 'Sisik Berkilau', icon: 'shard', pal: {c: '#73eff7', C: '#f4a3c8'}, kelas: 3, desc: 'Dari ubur-ubur, buntal, bintang laut & kura-kura (Kelas 3).'},
     tintaGurita: {type: 'bahan', name: 'Tinta Gurita', icon: 'blob', pal: {g: '#29366f', G: '#3b5dc9'}, kelas: 3, desc: 'Dari para Gurita (Kelas 3).'},
     buluCamar:   {type: 'bahan', name: 'Bulu Camar', icon: 'shard', pal: {c: '#f4f4f4', C: '#94b0c2'}, kelas: 3, desc: 'Dari camar & kelomang (Kelas 3).'},
+    mutiaraRibu: {type: 'bahan', name: 'Mutiara Ribuan', icon: 'coin', pal: {y: '#fff3b0', Y: '#ffcd75'}, from: 'k3kapal', kelas: 3,
+                  desc: 'Bahan khusus SENJATA Kelas 3. Dari Kapal Bajak Laut Kue (makin banyak di ⭐⭐⭐).'},
 
     pedangBesi:      {type: 'senjata', name: 'Pedang Besi', icon: 'sword', pal: {w: '#c7d3de', y: '#566c86'}, price: 150, kelas: 2, atk: 10, crit: 5, upMat: 'rodaGigi',
                       desc: 'Serangan +10. Kritikal +5%. Senjata dasar Kelas 2.'},
@@ -189,6 +193,14 @@ MQ.Data = {
                       recipe: {rodaGigi: 8, kristalPetir: 3, mahkota: 3, koin: 200}, desc: 'Serangan +20. Kritikal +20%, damage kritikal +60%.'},
     pedangSalju:     {type: 'senjata', name: 'Pedang Salju', icon: 'sword', pal: {w: '#f4f4f4', y: '#73eff7'}, kelas: 2, atk: 26, crit: 25, critDmg: 80, upMat: 'rodaGigi',
                       recipe: {esAbadi: 6, rodaGigi: 6, mahkota: 5, koin: 400}, desc: 'Serangan +26. Kritikal +25%, damage kritikal +80%. Senjata terkuat Kelas 2.'},
+    // Kelas 3 (GDD §17): senjata, bahan khusus Mutiara Ribuan dari Kapal Bajak Laut Kue
+    pedangKarang:    {type: 'senjata', name: 'Pedang Karang', icon: 'sword', pal: {w: '#f4a3c8', y: '#b13e53'}, price: 300, kelas: 3, atk: 30, crit: 10, upMat: 'mutiaraRibu',
+                      desc: 'Serangan +30. Kritikal +10%. Senjata dasar Kelas 3.'},
+    tombakTrisula:   {type: 'senjata', name: 'Tombak Trisula', icon: 'staff', pal: {g: '#73eff7', G: '#ffcd75'}, kelas: 3, atk: 34, crit: 15, critDmg: 40, upMat: 'mutiaraRibu',
+                      bonus: {kinds: ['ribuan', 'susunBesar', 'kurangBesar', 'kaliAturan', 'kaliPuluhan'], dmg: 10}, recipe: {sisikIkan: 8, tintaGurita: 4, koin: 150},
+                      desc: 'Serangan +34. Ekstra +10 di soal bilangan, bersusun & perkalian Kelas 3. Kritikal +15%, damage kritikal +40%.'},
+    pedangMutiara:   {type: 'senjata', name: 'Pedang Mutiara', icon: 'sword', pal: {w: '#fff3b0', y: '#c7f0ff'}, kelas: 3, atk: 42, crit: 20, critDmg: 60, upMat: 'mutiaraRibu',
+                      recipe: {mutiaraRibu: 8, sisikIkan: 4, mahkota: 3, koin: 300}, desc: 'Serangan +42. Kritikal +20%, damage kritikal +60%.'},
     perisaiBesi:     {type: 'pelindung', name: 'Perisai Besi', icon: 'shield', pal: {b: '#566c86', y: '#c7d3de'}, price: 180, kelas: 2, hp: 35, def: 7, upMat: 'pasirWaktu',
                       desc: 'HP +35, Pertahanan +7. Perisai dasar Kelas 2.'},
     perisaiCangkang: {type: 'pelindung', name: 'Perisai Cangkang', icon: 'shield', pal: {b: '#b13e53', y: '#ef7d57'}, kelas: 2, hp: 45, def: 9, upMat: 'pasirWaktu',
@@ -206,10 +218,11 @@ MQ.Data = {
   },
 
   /** Urutan barang di Toko dan resep di Pandai Besi. */
-  shop: ['ramuan', 'pedangKayu', 'perisaiKayu', 'pedangBesi', 'perisaiBesi'],
+  shop: ['ramuan', 'pedangKayu', 'perisaiKayu', 'pedangBesi', 'perisaiBesi', 'pedangKarang'],
   smith: ['pedangPenjumlah', 'kapakPengurang', 'perisaiBatu', 'kalungKoin', 'jimatKilat', 'tongkatBentuk', 'paluPuluhan', 'cincinBintang',
           'pedangKristal', 'perisaiMutiara', 'jimatTinta', 'pedangPahlawan', 'zirahPahlawan', 'mahkotaBijak', 'pedangBintang',
-          'pedangRobot', 'perisaiCangkang', 'kalungEmbun', 'tombakKali', 'pedangPetir', 'zirahWaktu', 'jamSaku', 'pedangSalju', 'perisaiEs', 'mahkotaSalju'],
+          'pedangRobot', 'perisaiCangkang', 'kalungEmbun', 'tombakKali', 'pedangPetir', 'zirahWaktu', 'jamSaku', 'pedangSalju', 'perisaiEs', 'mahkotaSalju',
+          'tombakTrisula', 'pedangMutiara'],
 
   /* Area = jalur 5 titik: 1, 2, ⭐ mini bos (mini, atau monster biasa yang lebih besar), 4, 👑 bos. Bisa diulang.
      Field Kelas 1, berurutan. spec.kinds = jenis soal (lihat questions.js GEN);
@@ -305,7 +318,12 @@ MQ.Data = {
     {id: 'k3benteng', kelas: 3, soon: true, name: 'Benteng Ujian', icon: '🌋', lv: [45, 45], exam: true, reqAll: true, boss: 'naga',
      desc: 'Ujian Naik Kelas 3 di Pulau Gunung Api'}
   ],
-  dungeonsKelas3: [],
+  dungeonsKelas3: [
+    {id: 'k3kapal', kelas: 3, music: 'dgKapal', pace: 1.4, name: 'Kapal Bajak Laut Kue', icon: '⛵', req: 'k3kali', lv: [34, 37], rooms: 6, keyRoom: 3, key: 'kelomangEmas',
+     dungeon: true, desc: 'Bajak laut kecil salah menghitung peti kue. Bantu hitung ulang!', topic: 'Bilangan 10.000, bersusun & perkalian',
+     spec: {kinds: ['ribuan', 'susunBesar', 'kurangBesar', 'kaliAturan', 'kaliPuluhan'], max: 10000, tabel: [2, 3, 4, 5, 6, 7, 8, 9]}, mobs: ['bajakKecil', 'buntalKuning'], boss: 'rajaHiu',
+     reward: {coins: 70, items: {ramuan: 3, mahkota: 2, mutiaraRibu: 2}}}
+  ],
 
   /* Dungeon bercerita (dibuka dari menu 🏰 Dungeon, js/dungeon.js; tingkat ⭐/⭐⭐/⭐⭐⭐ di balance.js "tiers"):
      rooms ruang beruntun, HP tidak pulih; ruang keyRoom = monster kunci (key), ruang terakhir = bos, lalu peti.

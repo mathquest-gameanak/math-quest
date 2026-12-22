@@ -197,7 +197,9 @@ MQ.UI = (() => {
       ['🧠 Soal pikir benar', `TELITI! ×${MQ.Balance.think.telitiMul}`],
       ['🪙 Koin tambahan', State.effect('coins') ? `+${State.effect('coins')} / monster` : '–'],
       ['✨ XP tambahan', State.effect('xp') ? `+${State.effect('xp')}%` : '–'],
-      ['📦 Poin dibagi', `❤️ ${S.alloc.hp} · ⚔️ ${S.alloc.atk} · 🛡️ ${S.alloc.def}`]
+      ['📦 Poin dibagi', `❤️ ${S.alloc.hp} · ⚔️ ${S.alloc.atk} · 🛡️ ${S.alloc.def}`],
+      ...(MQ.Calc.angkaMul(S.kelas) > 1 ? [[`🔟 Di Kelas ${S.kelas} (×${MQ.Calc.angkaMul(S.kelas)})`, // Kepulauan Timbang: angka tampil ×10 (GDD §17)
+        (m => `HP ${(State.maxHp() * m).toLocaleString('id-ID')} · ⚔️ ${[...new Set([lo, hi])].map(v => (v * m).toLocaleString('id-ID')).join('–')}`)(MQ.Calc.angkaMul(S.kelas))]] : [])
     ];
     const logRows = [
       ['🎓 Kelas', `Kelas ${S.grade}`],

@@ -645,5 +645,11 @@ Baca file ini + `GDD.md` di awal setiap sesi kerja. Perbarui setelah setiap taha
 - Perbaikan umum: judul kotak pesan yang panjang ("Soal baru: Mencari Bilangan □!") dikecilkan otomatis sampai muat di pita (`UI.overlay`). Galeri sekarang memakai cara pengecilan kata yang sama dengan pertarungan (`fitWords`) dan menandai merah kata yang keluar dari tombol.
 - Uji: `node tools/uji-soal.js 300` (51.300 soal) aman; galeri Kelas 3 semua tampil; pertarungan HP, cerita & pelajaran iPad, urutan buka (setelah Laguna Pecahan). SW `mq-v128`.
 
+### 2026-12-22 — Angka ×10 Kelas 3 & Dungeon 1 Kapal Bajak Laut Kue
+- **Angka ×10 di wilayah Kelas 3** (keputusan user, GDD §17): `Balance.angka = {3: 10}`, `Calc.angkaMul(kelas)`. Pertarungan di tempat Kelas 3 (Menara/Arena memakai kelas anak) menampilkan HP, damage, sembuh & ramuan ×10 (`N()` di battle.js); hitungan dan simpanan tidak berubah. Tanda **×10** di samping HP pahlawan (`#mulTag`). Cerita sekali `k3angka` (Pipo & Kiki: "tambah satu nol"). Karakter → Status: baris "🔟 Di Kelas 3 (×10)". Kelas 1–2 tetap angka kecil.
+- **Dungeon Kapal Bajak Laut Kue** (`k3kapal`, setelah Hutan Kelapa, Lv 34–37, 6 ruang): monster baru Bajak Laut Kecil (`pirate`) & bos Raja Hiu Karet (`shark`), monster kunci Kelomang Emas, bahan khusus Mutiara Ribuan (senjata). Gambar luar (kapal berlayar kue), dalam, dek pertarungan (`treeShape: 'kapalKue'`, hiasan `cookies`). Cerita intro/kunci/penutup.
+- **3 senjata Kelas 3:** Pedang Karang (toko), Tombak Trisula & Pedang Mutiara (Pandai Besi). Ikon baru: Mutiara Ribuan, 3 senjata.
+- Uji: `node tools/uji-soal.js 150` aman; `node --check` semua JS; di browser (375×812 & 768×1024): ×10 di Kelas 3 (HP 980, monster 1.490, pukulan −80), Kelas 1 tetap HP 98 tanpa tanda; kartu & detail dungeon, penghuni, cerita intro/kunci/penutup, pertarungan dungeon, Toko & Pandai Besi. Bos dan peti harta belum dicoba sampai akhir (main otomatis terlalu lambat saat panel tersembunyi). SW `mq-v129`.
+
 ## Catatan dari anak (isi setelah anak bermain)
 - 2026-11-24: terasa kurang menantang → ditambah HP & serangan musuh berwaktu.

@@ -300,6 +300,14 @@ MQ.ItemArt = (() => {
     mahkotaSalju: () => crown('#f4f4f4', '#c7f0ff', ['#73eff7', '#41a6f6', '#73eff7']),
     tombakKali: () => { const P = grid(N, N); for (let k = 0; k < 17; k++) P.px(3 + k, 21 - k, '#ab5236').px(4 + k, 21 - k, '#5d3a28'); P.ell(20, 4, 3.5, 3.5, '#b06fd0'); for (let i = -2; i <= 2; i++) P.px(20 + i, 4 + i, '#f4f4f4').px(20 + i, 4 - i, '#f4f4f4'); return P.outline(); },
     mahkotaBijak: () => crown('#73eff7', '#41a6f6', ['#b06fd0', '#ffcd75', '#b06fd0']),
+    // Kelas 3: senjata laut & bahan khusus Mutiara Ribuan (mutiara emas)
+    mutiaraRibu: () => recol('mutiara', {'#c7f0ff': '#fff3b0', '#73a8c8': '#ffcd75'}),
+    pedangKarang: () => sword(['#f4a3c8', '#ef7d57', '#b13e53'], '#ffcd75', '#ab5236', '#5d275d'),
+    pedangMutiara: () => sword(['#f4f4f4', '#fff3b0', '#ffcd75'], '#73eff7', '#41a6f6', '#3b5dc9', '#c7f0ff'),
+    tombakTrisula: () => { const P = grid(N, N); for (let k = 0; k < 16; k++) P.px(3 + k, 21 - k, '#ab5236').px(4 + k, 21 - k, '#5d3a28');   // gagang
+      for (let k = 0; k < 6; k++) P.px(17 + k, 4 - k, '#73eff7').px(18 + k, 4 - k, '#41a6f6');                                           // mata tengah
+      for (let k = 0; k < 5; k++) P.px(14 + k, 3 - k + 2, '#73eff7').px(20 + k, 9 - k, '#73eff7');                                        // mata samping
+      P.rect(16, 5, 3, 3, '#ffcd75').px(17, 6, W); return P.outline(); },
 
     /* ----- ikon menu (2026-11-26) ----- */
     /** Logo pahlawan tetap: helm kesatria berjambul merah (tidak ikut berubah penampilan). */

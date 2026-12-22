@@ -89,6 +89,9 @@ MQ.Scene = (() => {
     // Laguna Pecahan: air hijau toska yang tenang, gosong pasir, karang merah jambu
     k3pecahan: T({sky: ['#5ab4e6', '#6cc0ea', '#80cbee', '#97d7f1', '#b2e3f4'], far: ['#257179', '#38b764'], mid: ['#41a6f6', '#73eff7'],
                   tree: ['#b06fd0', '#f4a3c8', '#5d275d'], treeShape: 'karang', trees: 0.6, grass: ['#73eff7', '#a6f4f9'], path: ['#ffe4c4', '#fff3b0', '#d4a373'], deco: 'shells', sign: '#ffcd75'}),
+    // Kapal Bajak Laut Kue (dungeon Kelas 3): dek kapal di laut siang, tiang berlayar kue, tong & peti kue
+    k3kapal: T({sky: ['#5ab4e6', '#6cc0ea', '#80cbee', '#97d7f1', '#b2e3f4'], far: ['#3b5dc9', '#41a6f6'], mid: ['#41a6f6', '#73eff7'],
+                tree: ['#ab5236', '#d4a373', '#5d275d'], treeShape: 'kapalKue', trees: 0.6, grass: ['#ab5236', '#d4a373'], path: ['#d4a373', '#e8c49a', '#ab5236'], deco: 'cookies', sign: '#ffcd75'}),
     // Pulau Bentuk: pantai siang, batu bulat (bola) & batu segitiga di antara pohon kelapa
     k3bentuk: T({sky: ['#41a6f6', '#5ab4e6', '#73c8f0', '#94d8f4', '#b4e8f6'], far: ['#3b5dc9', '#73eff7'], mid: ['#e8c49a', '#fff3b0'],
                  tree: ['#ef7d57', '#ffcd75', '#b13e53'], treeShape: 'bentuk', trees: 0.5, grass: ['#e8c49a', '#ffe4c4'], path: ['#ffe4c4', '#fff3b0', '#d4a373'], deco: 'shells', sign: '#ffcd75'}),
@@ -195,6 +198,13 @@ MQ.Scene = (() => {
         [[-6, 0.45], [5, 0.65], [-4, 0.8]].forEach(([dx, f], i) => { const yy = y - Math.round(hgt * f), x0 = Math.min(sx, sx + dx), w = Math.abs(dx) + 1;
           R(K, x0 - 1, yy - 1, w + 2, 3); R(c, x0, yy, w, 1); R(K, sx + dx - 1, yy - 6 + i, 3, 6 - i); R(c, sx + dx, yy - 5 + i, 1, 5 - i); });
         circle(sx, y - hgt - 1, 2, K); circle(sx, y - hgt - 1, 1, c); break; }
+      case 'kapalKue': // tiang berlayar lambang kue, tong bertumpuk, peti kue (bergantian)
+        if (k % 3 === 0) { R(K, sx - 1, y - 34, 3, 34); R(d, sx, y - 33, 1, 33); R(K, sx + 1, y - 30, 13, 13); R('#f4f4f4', sx + 2, y - 29, 11, 11);
+          circle(sx + 7, y - 24, 3, '#d4a373'); R('#5d3a28', sx + 6, y - 25, 1, 1); R('#5d3a28', sx + 8, y - 23, 1, 1); R('#e43b44', sx + 2, y - 37, 5, 3); break; }
+        if (k % 3 === 1) { [[-5, 0], [4, 0], [0, -9]].forEach(([dx, dy]) => { R(K, sx + dx - 4, y + dy - 9, 9, 9); R(d, sx + dx - 3, y + dy - 8, 7, 7); R(t, sx + dx - 3, y + dy - 6, 7, 1); R(t, sx + dx - 3, y + dy - 3, 7, 1); }); break; }
+        R(K, sx - 7, y - 9, 15, 9); R(d, sx - 6, y - 8, 13, 7); R('#ffcd75', sx - 6, y - 6, 13, 1); R('#ffcd75', sx - 1, y - 7, 2, 3);
+        circle(sx - 3, y - 10, 2, '#5d3a28'); circle(sx - 3, y - 10, 1, '#d4a373'); circle(sx + 3, y - 11, 2, '#5d3a28'); circle(sx + 3, y - 11, 1, '#d4a373');
+        break;
       case 'bentuk': // Pulau Bentuk: batu bola, batu segitiga, pohon kelapa bergantian
         if (k % 3 === 0) { circle(sx, y - 7, 7, K); circle(sx, y - 7, 6, d); circle(sx - 2, y - 9, 2, '#fff3b0'); break; }
         if (k % 3 === 1) { for (let i = 0; i <= 12; i++) { R(K, sx - i - 1, y - 13 + i, 2 * i + 3, 1); if (i && i < 12) { R(l, sx - i, y - 13 + i, 2 * i + 1, 1); R(t, sx + Math.ceil(i / 2), y - 13 + i, Math.floor(i / 2) + 1, 1); } } break; }
@@ -313,6 +323,7 @@ MQ.Scene = (() => {
       case 'logs': R('#5d275d', sx - 2, y - 1, 6, 3); R('#ffe4c4', sx + 3, y - 1, 1, 3); break;
       case 'stars': R('#ffcd75', sx, y - 3, 1, 3); R('#ffcd75', sx - 1, y - 2, 3, 1); break;
       case 'crystals': R(K, sx - 1, y - 5, 4, 7); R('#b06fd0', sx, y - 4, 2, 6); R('#f4a3c8', sx, y - 4, 1, 2); break;
+      case 'cookies': R(K, sx - 1, y - 2, 5, 3); R('#d4a373', sx, y - 1, 3, 1); R('#5d3a28', sx + 1, y - 1, 1, 1); break;
       case 'shells': R(K, sx - 1, y - 2, 5, 3); R(k % 2 ? '#f4a3c8' : '#fff3b0', sx, y - 1, 3, 1); R('#f4f4f4', sx + 1, y - 2, 1, 1); break;
       case 'bubbles': R('#73eff7', sx, y - 6 - Math.round(hash(k) * 10), 2, 2); R('#c7f0ff', sx, y - 6 - Math.round(hash(k) * 10), 1, 1); break;
       case 'books': R(K, sx - 1, y - 1, 6, 3); R(c, sx, y, 4, 1); break;

@@ -137,6 +137,7 @@ MQ.DungeonArt = (() => {
     k2menaraJam: {bg: '#2a1a2e', wall: '#ab5236', wall2: '#5d3a28', lite: '#d4a373', floor: '#4a3420', rug: '#b13e53', acc: '#ffcd75', acc2: '#ef7d57', deco: 'books'},
     k2guaPetir: {bg: '#1a1c2c', wall: '#333c57', wall2: '#1a1c2c', lite: '#566c86', floor: '#29366f', rug: '#5d275d', acc: '#fff3b0', acc2: '#ffcd75', deco: 'crystal'},
     k2istanaSalju: {bg: '#29366f', wall: '#73eff7', wall2: '#41a6f6', lite: '#c7f0ff', floor: '#94b0c2', rug: '#3b5dc9', acc: '#f4f4f4', acc2: '#c7f0ff', deco: 'crystal'},
+    k3kapal: {bg: '#3b2a17', wall: '#ab5236', wall2: '#6d4b27', lite: '#d4a373', floor: '#5d3a28', rug: '#b13e53', acc: '#ffcd75', acc2: '#ef7d57', deco: 'ship'},
     perpustakaan: {bg: '#2a1a2e', wall: '#5d275d', wall2: '#3b2a17', lite: '#b13e53', floor: '#4a3420', rug: '#b13e53', acc: '#ffcd75', acc2: '#ef7d57', deco: 'books'}
   };
   function inside(id, t) {
@@ -194,7 +195,8 @@ MQ.DungeonArt = (() => {
     k2pabrik:      {sky: ['#3b5dc9', '#41a6f6', '#73eff7', '#a7f070', '#c7f0ff'], ground: '#566c86', b: '#94b0c2', b2: '#566c86', win: '#ffcd75', type: 'factory'},
     k2menaraJam:   {sky: ['#5d275d', '#b13e53', '#ef7d57', '#ffcd75', '#fff3b0'], ground: '#5d3a28', b: '#d4a373', b2: '#ab5236', win: '#ffcd75', type: 'clock'},
     k2guaPetir:    {sky: ['#1a1c2c', '#222a44', '#29366f', '#333c57', '#566c86'], ground: '#333c57', b: '#566c86', b2: '#333c57', win: '#ffcd75', type: 'cave'},
-    k2istanaSalju: {sky: ['#3b5dc9', '#41a6f6', '#73eff7', '#c7f0ff', '#f4f4f4'], ground: '#f4f4f4', b: '#c7f0ff', b2: '#73eff7', win: '#41a6f6', type: 'ice'}
+    k2istanaSalju: {sky: ['#3b5dc9', '#41a6f6', '#73eff7', '#c7f0ff', '#f4f4f4'], ground: '#f4f4f4', b: '#c7f0ff', b2: '#73eff7', win: '#41a6f6', type: 'ice'},
+    k3kapal:       {sky: ['#41a6f6', '#5ab4e6', '#73c8f0', '#94d8f4', '#b4e8f6'], ground: '#3b5dc9', b: '#ab5236', b2: '#6d4b27', win: '#ffcd75', type: 'ship'}
   };
   function k2Out(id, t) {
     const P = K2[id], d = MQ.Data.allDungeons().find(x => x.id === id);
@@ -214,6 +216,16 @@ MQ.DungeonArt = (() => {
     } else if (P.type === 'cave') {
       ell(cx, 84, 46, 40, K, 0, 84); ell(cx, 84, 45, 39, P.b, 0, 84); ell(cx - 12, 62, 22, 18, '#94b0c2', 0, 84);
       if (Math.floor(t * 1.5) % 4 === 0) { let x = 40, y = 0; while (y < 40) { const nx = x + (hash(y + Math.floor(t)) - 0.5) * 10; R('#fff3b0', Math.min(x, nx), y, Math.abs(nx - x) + 1, 1); R('#fff3b0', nx, y, 1, 5); x = nx; y += 5; } }
+    } else if (P.type === 'ship') { // kapal bajak laut kue di laut: lambung, dua tiang, layar berlambang kue, bendera
+      const bob = Math.round(Math.sin(t * 1.5) * 1.5);
+      for (let k = 0; k < 4; k++) R('#73eff7', ((k * 53 + t * 8) % 230) - 20, 86 + (k % 2) * 4, 14, 1); // ombak
+      R(K, 52, 62 + bob, 96, 24); R(P.b, 53, 63 + bob, 94, 22); R(P.b2, 53, 79 + bob, 94, 6);
+      for (let k = 0; k < 6; k++) R(K, 52 - k, 62 + bob - k, 1, 1), R(K, 147 + k, 62 + bob - k, 1, 1);   // haluan & buritan naik
+      [66, 82, 118, 134].forEach(x => { ell(x, 71 + bob, 2.5, 2.5, K); ell(x, 71 + bob, 1.5, 1.5, P.win); }); // jendela bulat
+      [[78, 20, 26], [122, 26, 20]].forEach(([x, top, sw]) => { R(K, x - 1, top + bob, 3, 62 - top); R('#6d4b27', x, top + 1 + bob, 1, 61 - top);
+        R(K, x - sw / 2 - 1, top + 4 + bob, sw + 2, 22); R('#f4f4f4', x - sw / 2, top + 5 + bob, sw, 20);
+        ell(x, top + 15 + bob, 5, 5, '#d4a373'); [[-2, -2], [2, 0], [-1, 2]].forEach(([a, b]) => R('#5d3a28', x + a, top + 15 + b + bob, 1, 1)); }); // layar & kue
+      R('#e43b44', 79, 12 + bob + (Math.floor(t * 3) % 2), 9, 5);                                         // bendera berkibar
     } else {
       ell(cx, 84, 40, 36, K, 0, 84); ell(cx, 84, 39, 35, P.b, 0, 84);
       for (let y = 56; y < 84; y += 7) R(P.b2, cx - 38, y, 76, 1);

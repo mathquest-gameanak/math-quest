@@ -343,6 +343,42 @@ window.MQ = window.MQ || {};
     if (o.crown) crown(P, cx + 1, Math.round(cy - 7 * s), big ? 14 : 10, o.gem);
     return P.outline();
   }
+  /** Bajak laut kecil (Kelas 3): anak berbando merah, penutup mata, baju belang, memegang kue. Menghadap kiri. */
+  function pirate(o) {
+    const P = grid(26, 26), cx = 14;
+    P.rect(cx - 4, 21, 3, 3, o.pants).rect(cx + 1, 21, 3, 3, o.pants).rect(cx - 5, 24, 4, 2, K).rect(cx + 1, 24, 4, 2, K); // kaki & sepatu
+    P.rect(cx - 5, 13, 10, 8, W); for (let y = 14; y < 20; y += 2) P.rect(cx - 5, y, 10, 1, o.shirt);               // baju belang
+    P.rect(cx - 5, 20, 10, 1, K).px(cx - 1, 20, '#ffcd75');                                                          // sabuk & gesper
+    P.rect(cx + 5, 14, 2, 5, o.skin);                                                                                // lengan belakang
+    P.rect(cx - 8, 15, 3, 2, o.skin);                                                                                // lengan depan
+    P.ell(cx - 10, 15.5, 3, 3, '#d4a373'); P.px(cx - 11, 14, '#5d3a28').px(cx - 9, 16, '#5d3a28').px(cx - 11, 17, '#5d3a28'); // kue cokelat
+    P.ell(cx, 8, 5.5, 5.5, o.skin);                                                                                  // kepala
+    P.ell(cx, 5, 6, 3.3, o.band, (x, y) => y < 6); P.rect(cx - 6, 5, 12, 1, o.band);                                // bando
+    P.rect(cx + 5, 6, 3, 2, o.band).px(cx + 8, 8, o.band).px(cx + 7, 9, o.band);                                    // simpul bando
+    P.px(cx - 3, 3, W).px(cx + 2, 3, W).px(cx, 4, W);                                                                // titik bando
+    P.rect(cx - 4, 8, 2, 2, K).px(cx - 4, 8, W);                                                                     // mata
+    P.rect(cx + 1, 7, 3, 3, K).rect(cx + 4, 6, 1, 1, K).rect(cx - 2, 7, 3, 1, K);                                   // penutup mata & talinya
+    mouth(P, cx - 1, 11, 'smile');
+    return P.outline();
+  }
+  /** Hiu karet (bos Kelas 3): hiu mainan bulat mengilap, sirip punggung, gigi putih, menghadap kiri. */
+  function shark(o) {
+    const big = o.boss, s = big ? 1.4 : 1, P = grid(big ? 42 : 30, big ? 34 : 24), cx = Math.round(P.w / 2), cy = Math.round(P.h - 9 * s);
+    P.ell(cx + 11 * s, cy - 3 * s, 2.5 * s, 4.5 * s, o.d).ell(cx + 11.5 * s, cy + 3 * s, 2.2 * s, 3 * s, o.d);   // ekor
+    const fh = Math.round(7 * s);
+    for (let j = 0; j < fh; j++) P.rect(Math.round(cx + 2 * s - j * 0.55), Math.round(cy - 6 * s - fh + j), Math.max(1, Math.round(j * 0.9)), 1, o.d); // sirip punggung
+    P.ell(cx, cy, 12 * s, 7.5 * s, o.b);                                                                            // badan
+    P.ell(cx - 1 * s, cy + 3.5 * s, 9 * s, 3.5 * s, W, (x, y) => y > cy + 1);                                     // perut putih
+    P.ell(cx + 2 * s, cy + 2 * s, 3 * s, 1.5 * s, o.d);                                                             // sirip samping
+    P.ell(cx - 3 * s, cy - 4.5 * s, 3 * s, 1.2 * s, o.l);                                                           // kilap karet
+    const ex = Math.round(cx - 7 * s), ey = Math.round(cy - 3 * s);
+    P.rect(ex, ey, 3, 3, W).rect(ex, ey + 1, 2, 2, K);                                                              // mata
+    if (o.angry) P.rect(ex - 1, ey - 2, 2, 1, K).rect(ex + 1, ey - 1, 2, 1, K);
+    const my = Math.round(cy + 1 * s), mx = Math.round(cx - 11 * s);
+    P.rect(mx, my, Math.round(7 * s), 3, K); for (let x = mx + 1; x < mx + 7 * s - 1; x += 2) P.px(x, my, W).px(x + 1, my + 2, W); // gigi
+    if (o.crown) crown(P, cx - 5 * s, Math.round(cy - 6.5 * s), big ? 12 : 9, o.gem);
+    return P.outline();
+  }
   /** Bintang laut: lima lengan, bintik-bintik. */
   function star(o) {
     const big = o.boss, s = big ? 1.4 : 1, P = grid(big ? 38 : 27, big ? 38 : 26), R = 12.5 * s, cx = P.w / 2, A = o.arms || 5;
@@ -461,6 +497,8 @@ window.MQ = window.MQ || {};
     rajaKelomang:  () => hermit({boss: true, b: '#e43b44', d: '#5d275d', shell: '#b06fd0', shSh: '#5d275d', angry: true, crown: true}),
     bintangLaut:   () => star({b: '#ef7d57', d: '#b13e53', l: '#ffcd75'}),
     bintangJam:    () => star({b: '#73eff7', d: '#3b5dc9', l: W, clock: true}),
+    bajakKecil:    () => pirate({skin: '#ffe4c4', shirt: '#e43b44', band: '#b13e53', pants: '#29366f'}),
+    rajaHiu:       () => shark({boss: true, b: '#41a6f6', d: '#3b5dc9', l: '#c7f0ff', angry: true, crown: true, gem: '#e43b44'}),
     bintangSegitiga: () => star({arms: 3, b: '#41a6f6', d: '#3b5dc9', l: '#73eff7'}),
     rajaBintang:   () => star({boss: true, b: '#ffcd75', d: '#ef7d57', l: W, angry: true, crown: true, gem: '#3b5dc9'}),
     rajaKura:       () => tortoise({shell: '#566c86', shSh: '#333c57', hi: '#94b0c2', plate: '#333c57', rim: '#ffcd75', rimSh: '#ab5236', skin: '#d4a373', skinSh: '#ab5236', gem: '#38b764'}),

@@ -117,6 +117,9 @@ MQ.Balance = {
      Biaya naik KE tingkat L = isi daftar ke-L (urutan +1, +2, ... +10): bahan khusus slot, koin, Mahkota Kecil.
      Total +0 → +10 per perlengkapan: 55 bahan khusus, 1055 koin, 11 Mahkota.
      Efek per tingkat = "per"; mulai tingkat strongFrom (+6) tiap tingkat memberi × strongMul (lebih kuat). */
+  /* Tampilan angka per kelas tempat bertarung (GDD §17, 2026-12-22): Kelas 3 = HP & damage DITAMPILKAN ×10.
+     Hanya tampilan; hitungan tetap sama. Kelas yang tidak ada di sini = ×1. */
+  angka: {3: 10},
   upgrade: {max: 10, strongFrom: 6, strongMul: 2,
             coins:  [10, 20, 35, 50, 70, 100, 130, 170, 210, 260],
             mats:   [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
@@ -188,6 +191,8 @@ MQ.Balance = {
 
 /** Rumus bersama (dipakai pertarungan & pratinjau Atur Angka), supaya keduanya selalu sama. */
 MQ.Calc = {
+  /** Pengali tampilan HP & damage untuk kelas k (Balance.angka, mis. Kelas 3 = 10). */
+  angkaMul: k => (MQ.Balance.angka || {})[k] || 1,
   /** Level monster di tingkat cerita: level Normal (1–15) dipetakan ke cfg.lv [dari, sampai]; tanpa lv → + cfg.lvAdd. */
   storyLv(L, cfg) {
     if (!cfg) return L;
