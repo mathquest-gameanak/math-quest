@@ -137,6 +137,7 @@ MQ.DungeonArt = (() => {
     k2menaraJam: {bg: '#2a1a2e', wall: '#ab5236', wall2: '#5d3a28', lite: '#d4a373', floor: '#4a3420', rug: '#b13e53', acc: '#ffcd75', acc2: '#ef7d57', deco: 'books'},
     k2guaPetir: {bg: '#1a1c2c', wall: '#333c57', wall2: '#1a1c2c', lite: '#566c86', floor: '#29366f', rug: '#5d275d', acc: '#fff3b0', acc2: '#ffcd75', deco: 'crystal'},
     k2istanaSalju: {bg: '#29366f', wall: '#73eff7', wall2: '#41a6f6', lite: '#c7f0ff', floor: '#94b0c2', rug: '#3b5dc9', acc: '#f4f4f4', acc2: '#c7f0ff', deco: 'crystal'},
+    k3mercusuar: {bg: '#1a1c2c', wall: '#b13e53', wall2: '#5d275d', lite: '#f4f4f4', floor: '#333c57', rug: '#29366f', acc: '#ffcd75', acc2: '#fff3b0', deco: 'crystal'},
     k3kerang: {bg: '#1a1c2c', wall: '#257179', wall2: '#29366f', lite: '#73eff7', floor: '#333c57', rug: '#b13e53', acc: '#f4a3c8', acc2: '#ffcd75', deco: 'crystal'},
     k3kapal: {bg: '#3b2a17', wall: '#ab5236', wall2: '#6d4b27', lite: '#d4a373', floor: '#5d3a28', rug: '#b13e53', acc: '#ffcd75', acc2: '#ef7d57', deco: 'ship'},
     perpustakaan: {bg: '#2a1a2e', wall: '#5d275d', wall2: '#3b2a17', lite: '#b13e53', floor: '#4a3420', rug: '#b13e53', acc: '#ffcd75', acc2: '#ef7d57', deco: 'books'}
@@ -197,6 +198,7 @@ MQ.DungeonArt = (() => {
     k2menaraJam:   {sky: ['#5d275d', '#b13e53', '#ef7d57', '#ffcd75', '#fff3b0'], ground: '#5d3a28', b: '#d4a373', b2: '#ab5236', win: '#ffcd75', type: 'clock'},
     k2guaPetir:    {sky: ['#1a1c2c', '#222a44', '#29366f', '#333c57', '#566c86'], ground: '#333c57', b: '#566c86', b2: '#333c57', win: '#ffcd75', type: 'cave'},
     k2istanaSalju: {sky: ['#3b5dc9', '#41a6f6', '#73eff7', '#c7f0ff', '#f4f4f4'], ground: '#f4f4f4', b: '#c7f0ff', b2: '#73eff7', win: '#41a6f6', type: 'ice'},
+    k3mercusuar:   {sky: ['#1a1c2c', '#222a44', '#29366f', '#3b4a73', '#566c86'], ground: '#566c86', b: '#f4f4f4', b2: '#e43b44', win: '#ffcd75', type: 'lighthouse'},
     k3kerang:      {sky: ['#29366f', '#3b5dc9', '#41a6f6', '#73c8f0', '#94d8f4'], ground: '#d4a373', b: '#566c86', b2: '#333c57', win: '#ffcd75', type: 'clam'},
     k3kapal:       {sky: ['#41a6f6', '#5ab4e6', '#73c8f0', '#94d8f4', '#b4e8f6'], ground: '#3b5dc9', b: '#ab5236', b2: '#6d4b27', win: '#ffcd75', type: 'ship'}
   };
@@ -218,6 +220,19 @@ MQ.DungeonArt = (() => {
     } else if (P.type === 'cave') {
       ell(cx, 84, 46, 40, K, 0, 84); ell(cx, 84, 45, 39, P.b, 0, 84); ell(cx - 12, 62, 22, 18, '#94b0c2', 0, 84);
       if (Math.floor(t * 1.5) % 4 === 0) { let x = 40, y = 0; while (y < 40) { const nx = x + (hash(y + Math.floor(t)) - 0.5) * 10; R('#fff3b0', Math.min(x, nx), y, Math.abs(nx - x) + 1, 1); R('#fff3b0', nx, y, 1, 5); x = nx; y += 5; } }
+    } else if (P.type === 'lighthouse') { // mercusuar berbelang di batu karang, jam di tengah, lampu berkedip lemah, kabut lewat
+      for (let i = 0; i < 18; i++) if (Math.floor(t * 2 + i) % 4) R('#f4f4f4', hash(i) * W, hash(i + 7) * 40, 1, 1);  // bintang
+      ell(cx, 88, 44, 12, K); ell(cx, 88, 43, 11, '#333c57'); ell(cx - 14, 84, 14, 5, '#566c86');                  // batu karang
+      for (let y = 22; y < 84; y++) { const hw = Math.round(9 + (y - 22) * 0.11); R(K, cx - hw - 1, y, hw * 2 + 3, 1); R(Math.floor((y - 22) / 10) % 2 ? P.b2 : P.b, cx - hw, y, hw * 2 + 1, 1); }
+      R(K, cx - 12, 20, 25, 3); R('#566c86', cx - 11, 21, 23, 1);                                                   // balkon
+      const on = Math.floor(t * 1.3) % 5 === 0;                                                                         // lampu hampir mati: sesekali berkedip
+      R(K, cx - 8, 8, 17, 13); R(on ? '#fff3b0' : '#5d5a48', cx - 7, 9, 15, 11); R(K, cx, 9, 1, 11);
+      for (let k = 0; k < 6; k++) R(K, cx - 9 + k, 7 - k, 19 - k * 2, 1), R('#e43b44', cx - 8 + k, 7 - k, 17 - k * 2, 1); // atap
+      ell(cx, 44, 7, 7, K); ell(cx, 44, 6, 6, '#f4f4f4');                                                              // jam
+      const m = t * 3, h = t / 2; for (let r = 0; r < 5; r++) R(K, cx + Math.sin(m) * r, 44 - Math.cos(m) * r, 1, 1); for (let r = 0; r < 3; r++) R('#e43b44', cx + Math.sin(h) * r, 44 - Math.cos(h) * r, 1, 1);
+      ctx.globalAlpha = 0.75;
+      for (let i = 0; i < 5; i++) { const x = ((hash(i) * 260 + t * (5 + i * 2)) % 260) - 50; ell(x, 30 + i * 11, 22, 4, i % 2 ? '#c7d3de' : '#94b0c2'); } // kabut lewat
+      ctx.globalAlpha = 1;
     } else if (P.type === 'clam') { // gua batu di pantai, kerang raksasa ungu jadi atap pintu, karang merah & gelembung
       ell(cx, 84, 50, 42, K, 0, 84); ell(cx, 84, 49, 41, P.b, 0, 84); ell(cx + 16, 70, 24, 22, P.b2, 0, 84);
       const open = Math.round((Math.sin(t * 1.2) + 1) * 1.5);                                                 // kerang membuka-tutup pelan

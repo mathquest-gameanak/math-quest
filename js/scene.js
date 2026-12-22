@@ -92,6 +92,9 @@ MQ.Scene = (() => {
     // Kapal Bajak Laut Kue (dungeon Kelas 3): dek kapal di laut siang, tiang berlayar kue, tong & peti kue
     k3kapal: T({sky: ['#5ab4e6', '#6cc0ea', '#80cbee', '#97d7f1', '#b2e3f4'], far: ['#3b5dc9', '#41a6f6'], mid: ['#41a6f6', '#73eff7'],
                 tree: ['#ab5236', '#d4a373', '#5d275d'], treeShape: 'kapalKue', trees: 0.6, grass: ['#ab5236', '#d4a373'], path: ['#d4a373', '#e8c49a', '#ab5236'], deco: 'cookies', sign: '#ffcd75'}),
+    // Mercusuar Jam (dungeon Kelas 3): malam berkabut, mercusuar kecil berbelang & batu karang
+    k3mercusuar: T({sky: ['#1a1c2c', '#222a44', '#29366f', '#333c57', '#566c86'], sun: null, far: ['#29366f', '#3b5dc9'], mid: ['#333c57', '#566c86'],
+                    tree: ['#566c86', '#94b0c2', '#333c57'], treeShape: 'mercusuar', trees: 0.55, grass: ['#566c86', '#94b0c2'], path: ['#94b0c2', '#c7d3de', '#566c86'], deco: 'rocks', sign: '#ffcd75'}),
     // Gua Kerang Raksasa (dungeon Kelas 3): gua bawah laut, karang merah, kerang di pasir
     k3kerang: T({sky: ['#1a1c2c', '#1c2738', '#1f3445', '#224352', '#257179'], sun: null, clouds: false, far: ['#29366f', '#257179'], mid: ['#333c57', '#257179'],
                  tree: ['#e43b44', '#b13e53', '#5d275d'], treeShape: 'karang', trees: 0.75, grass: ['#566c86', '#94b0c2'], path: ['#d4a373', '#e8c49a', '#ab5236'], deco: 'shells', sign: '#ffcd75'}),
@@ -201,6 +204,10 @@ MQ.Scene = (() => {
         [[-6, 0.45], [5, 0.65], [-4, 0.8]].forEach(([dx, f], i) => { const yy = y - Math.round(hgt * f), x0 = Math.min(sx, sx + dx), w = Math.abs(dx) + 1;
           R(K, x0 - 1, yy - 1, w + 2, 3); R(c, x0, yy, w, 1); R(K, sx + dx - 1, yy - 6 + i, 3, 6 - i); R(c, sx + dx, yy - 5 + i, 1, 5 - i); });
         circle(sx, y - hgt - 1, 2, K); circle(sx, y - hgt - 1, 1, c); break; }
+      case 'mercusuar': // tiap ketiga: mercusuar kecil berbelang merah-putih dengan lampu; lainnya batu karang
+        if (k % 3 === 0) { for (let j = 0; j < 30; j++) { const w = Math.round(5 - j * 0.07); R(K, sx - w - 1, y - j - 1, w * 2 + 3, 1); R(Math.floor(j / 6) % 2 ? '#f4f4f4' : '#e43b44', sx - w, y - j - 1, w * 2 + 1, 1); }
+          R(K, sx - 4, y - 37, 9, 7); R('#ffcd75', sx - 3, y - 36, 7, 5); R('#fff3b0', sx - 1, y - 35, 3, 3); R(K, sx - 2, y - 41, 5, 4); R('#e43b44', sx - 1, y - 40, 3, 3); break; }
+        circle(sx, y - 4, 6, K); circle(sx, y - 4, 5, d); circle(sx - 2, y - 6, 2, l); break;
       case 'kapalKue': // tiang berlayar lambang kue, tong bertumpuk, peti kue (bergantian)
         if (k % 3 === 0) { R(K, sx - 1, y - 34, 3, 34); R(d, sx, y - 33, 1, 33); R(K, sx + 1, y - 30, 13, 13); R('#f4f4f4', sx + 2, y - 29, 11, 11);
           circle(sx + 7, y - 24, 3, '#d4a373'); R('#5d3a28', sx + 6, y - 25, 1, 1); R('#5d3a28', sx + 8, y - 23, 1, 1); R('#e43b44', sx + 2, y - 37, 5, 3); break; }

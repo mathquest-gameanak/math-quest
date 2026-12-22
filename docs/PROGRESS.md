@@ -656,5 +656,10 @@ Baca file ini + `GDD.md` di awal setiap sesi kerja. Perbarui setelah setiap taha
 - **3 pelindung Kelas 3:** Perisai Tempurung (toko), Perisai Sisik & Perisai Karang Merah (Pandai Besi), ikon baru + ikon Karang Merah.
 - Uji: `node tools/uji-soal.js 150` aman; `node --check` semua JS; browser 768×1024: kartu & gambar dungeon, monster, cerita tiga adegan, pertarungan (HP ×10: 1.020), Toko & Pandai Besi. Bos & peti harta belum dimainkan sampai akhir. SW `mq-v130`.
 
+### 2026-12-23 — Dungeon 3 Mercusuar Jam & aksesori Kelas 3
+- **Dungeon Mercusuar Jam** (`k3mercusuar`, setelah Bukit Timbang, Lv 42–45, 6 ruang): soal waktu, km, berat & diagram batang. Monster baru Kabut Kecil & bos Raja Kabut (tubuh `fog`), Camar Badai, monster kunci Bintang Jam. Bahan khusus Lensa Mercusuar (aksesori). Gambar luar (mercusuar berbelang, jam berputar, lampu berkedip, kabut lewat), dalam, pertarungan malam berkabut. Cerita intro/kunci/penutup. Ikon 🏮 digambar sebagai mercusuar.
+- **2 aksesori Kelas 3:** Kalung Mutiara & Kompas Nakhoda (Pandai Besi), ikon baru + ikon Lensa Mercusuar. Power: Kalung Mutiara 180, Kompas Nakhoda 212 (Mahkota Salju Kelas 2: 194).
+- Uji: `node tools/uji-soal.js 150` aman; `node --check` semua JS; browser 768×1024: gambar luar, monster, ikon, cerita tiga adegan, pertarungan (HP ×10: 1.060), Pandai Besi. Bos & peti harta belum dimainkan sampai akhir. SW `mq-v131`.
+
 ## Catatan dari anak (isi setelah anak bermain)
 - 2026-11-24: terasa kurang menantang → ditambah HP & serangan musuh berwaktu.

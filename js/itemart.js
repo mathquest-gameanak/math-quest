@@ -301,6 +301,16 @@ MQ.ItemArt = (() => {
     tombakKali: () => { const P = grid(N, N); for (let k = 0; k < 17; k++) P.px(3 + k, 21 - k, '#ab5236').px(4 + k, 21 - k, '#5d3a28'); P.ell(20, 4, 3.5, 3.5, '#b06fd0'); for (let i = -2; i <= 2; i++) P.px(20 + i, 4 + i, '#f4f4f4').px(20 + i, 4 - i, '#f4f4f4'); return P.outline(); },
     mahkotaBijak: () => crown('#73eff7', '#41a6f6', ['#b06fd0', '#ffcd75', '#b06fd0']),
     // Kelas 3: senjata laut & bahan khusus Mutiara Ribuan (mutiara emas)
+    lensaMercusuar() {
+      const P = grid(N, N);
+      P.ell(12, 12, 9, 9, '#ab5236').ell(12, 12, 7.5, 7.5, '#ffcd75').ell(12, 12, 5.5, 5.5, '#fff3b0');   // bingkai kuningan & kaca
+      for (let r = 2; r < 7; r += 2) for (let a = 0; a < 24; a++) { const t = a / 24 * Math.PI * 2; P.px(12 + Math.cos(t) * r, 12 + Math.sin(t) * r, '#ffcd75'); } // cincin lensa
+      P.rect(8, 7, 2, 2, W).px(10, 7, W).px(8, 9, W);                                                       // kilau
+      return P.outline();
+    },
+    kalungMutiara: () => pendant('#c7d3de', P => { [[7, 10], [9, 12], [15, 12], [17, 10]].forEach(([x, y]) => P.ell(x, y, 1.3, 1.3, '#f4f4f4')); P.ell(12, 16, 3.5, 3.5, '#f4f4f4').ell(12, 16, 2.2, 2.2, '#c7f0ff').px(11, 15, W); }),
+    kompasNakhoda: () => pendant('#ab5236', P => { P.ell(12, 15, 6, 6, '#ffcd75').ell(12, 15, 4.5, 4.5, '#f4f4f4');
+      P.rect(12, 11, 1, 4, '#e43b44').rect(11, 12, 3, 2, '#e43b44').rect(12, 15, 1, 4, '#29366f').px(12, 15, '#1a1c2c'); }),
     karangMerah() {
       const P = grid(N, N);
       P.ell(12, 21, 9, 2.5, '#d4a373');                                                                     // pasir

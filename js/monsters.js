@@ -361,6 +361,18 @@ window.MQ = window.MQ || {};
     mouth(P, cx - 1, 11, 'smile');
     return P.outline();
   }
+  /** Kabut (Kelas 3): awan kabut menggumpal dengan ujung bawah melambai, mata & mulut. */
+  function fog(o) {
+    const big = o.boss, s = big ? 1.4 : 1, P = grid(big ? 40 : 28, big ? 32 : 22), cx = P.w / 2, cy = Math.round(P.h - 9 * s);
+    [[-6, 1, 6, 5], [6, 1, 6, 5], [0, -3, 8, 6.5], [-10, 3, 3.5, 3], [10, 3, 3.5, 3]].forEach(([dx, dy, rx, ry]) => P.ell(cx + dx * s, cy + dy * s, rx * s, ry * s, o.b));
+    P.recolor(o.b, o.d, (x, y) => y > cy + 3 * s);                                                       // bawah lebih gelap
+    [[-9, 0], [-3, 1], [3, 0], [8, 1]].forEach(([dx, w]) => P.rect(Math.round(cx + dx * s), Math.round(cy + 6 * s), Math.round(3 * s), 1 + w, o.d)); // ujung melambai
+    P.ell(cx - 4 * s, cy - 6 * s, 3 * s, 1.5 * s, o.l);                                                  // kilap
+    eyes(P, Math.round(cx), Math.round(cy - 2 * s), Math.round(3 * s), {angry: o.angry, eh: big ? 4 : 3});
+    mouth(P, Math.round(cx), Math.round(cy + 3 * s), o.angry ? 'fang' : 'o');
+    if (o.crown) crown(P, cx, Math.round(cy - 8.5 * s), big ? 14 : 10, o.gem);
+    return P.outline();
+  }
   /** Kerang (Kelas 3): cangkang atas bergaris kipas dengan mata, celah merah jambu berisi mutiara, cangkang bawah. */
   function clam(o) {
     const big = o.boss, s = big ? 1.4 : 1, P = grid(big ? 40 : 28, big ? 34 : 24), cx = P.w / 2, cy = Math.round(P.h - 8 * s), rx = 12 * s, ry = 9 * s;
@@ -511,6 +523,8 @@ window.MQ = window.MQ || {};
     rajaKelomang:  () => hermit({boss: true, b: '#e43b44', d: '#5d275d', shell: '#b06fd0', shSh: '#5d275d', angry: true, crown: true}),
     bintangLaut:   () => star({b: '#ef7d57', d: '#b13e53', l: '#ffcd75'}),
     bintangJam:    () => star({b: '#73eff7', d: '#3b5dc9', l: W, clock: true}),
+    kabutKecil:    () => fog({b: '#c7d3de', d: '#94b0c2', l: '#f4f4f4'}),
+    rajaKabut:     () => fog({boss: true, b: '#566c86', d: '#333c57', l: '#94b0c2', angry: true, crown: true, gem: '#ffcd75'}),
     kerangMutiara: () => clam({b: '#94b0c2', d: '#566c86', l: '#c7d3de'}),
     kerangRaksasa: () => clam({boss: true, b: '#b06fd0', d: '#5d275d', l: '#f4a3c8', angry: true, crown: true, gem: '#73eff7'}),
     bajakKecil:    () => pirate({skin: '#ffe4c4', shirt: '#e43b44', band: '#b13e53', pants: '#29366f'}),

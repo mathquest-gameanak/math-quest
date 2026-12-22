@@ -67,6 +67,8 @@ MQ.Data = {
     // ===== Kelas 3 (RENCANA §9): makhluk laut Kepulauan Timbang. Peta mana yang memakai monster mana: tahap 3 per peta. =====
     uburBiru:       {kelas: 3, name: 'Ubur Biru', lore: 'Ubur Biru melayang pelan sambil menghitung ribuan gelembung. Jangan disentuh, gatal!', kat: 'terbang', sprite: 'slime', drop: 'sisikIkan'},
     uburUngu:       {kelas: 3, name: 'Ubur Merah Jambu', lore: 'Ubur Merah Jambu membagi cahayanya sama rata ke semua tentakel.', kat: 'terbang', sprite: 'slime', drop: 'sisikIkan'},
+    kabutKecil:     {kelas: 3, name: 'Kabut Kecil', lore: 'Kabut Kecil muncul tiap pagi pukul 5.00 dan hilang pukul 7.00. Lamanya 2 jam, tepat sekali!', sprite: 'slime', drop: 'buluCamar'},
+    rajaKabut:      {kelas: 3, name: 'Raja Kabut', lore: 'Raja Kabut menutupi lampu mercusuar supaya kapal-kapal tersesat. Ia takut pada cahaya terang!', sprite: 'slime', drop: 'sisikIkan'},
     kerangMutiara:  {kelas: 3, name: 'Kerang Mutiara', lore: 'Kerang Mutiara punya 12 mutiara. Ia membaginya rata ke 3 teman: masing-masing 4!', kat: 'keras', sprite: 'slime', drop: 'tintaGurita'},
     kerangRaksasa:  {kelas: 3, name: 'Kerang Raksasa', lore: 'Kerang Raksasa adalah ibu para kerang. Ia menutup diri rapat-rapat sampai mutiaranya dibagi rata dan adil.', kat: 'keras', sprite: 'slime', drop: 'sisikIkan'},
     bajakKecil:     {kelas: 3, name: 'Bajak Laut Kecil', lore: 'Bajak Laut Kecil lebih suka kue daripada emas. Ia menghitung kuenya sampai ribuan... lalu lupa dan mulai lagi!', sprite: 'slime', drop: 'buluCamar'},
@@ -180,6 +182,8 @@ MQ.Data = {
     sisikIkan:   {type: 'bahan', name: 'Sisik Berkilau', icon: 'shard', pal: {c: '#73eff7', C: '#f4a3c8'}, kelas: 3, desc: 'Dari ubur-ubur, buntal, bintang laut & kura-kura (Kelas 3).'},
     tintaGurita: {type: 'bahan', name: 'Tinta Gurita', icon: 'blob', pal: {g: '#29366f', G: '#3b5dc9'}, kelas: 3, desc: 'Dari para Gurita (Kelas 3).'},
     buluCamar:   {type: 'bahan', name: 'Bulu Camar', icon: 'shard', pal: {c: '#f4f4f4', C: '#94b0c2'}, kelas: 3, desc: 'Dari camar & kelomang (Kelas 3).'},
+    lensaMercusuar: {type: 'bahan', name: 'Lensa Mercusuar', icon: 'shard', pal: {c: '#ffcd75', C: '#fff3b0'}, from: 'k3mercusuar', kelas: 3,
+                  desc: 'Bahan khusus AKSESORI Kelas 3. Dari Mercusuar Jam (makin banyak di ⭐⭐⭐).'},
     karangMerah: {type: 'bahan', name: 'Karang Merah', icon: 'shard', pal: {c: '#e43b44', C: '#f4a3c8'}, from: 'k3kerang', kelas: 3,
                   desc: 'Bahan khusus PELINDUNG Kelas 3. Dari Gua Kerang Raksasa (makin banyak di ⭐⭐⭐).'},
     mutiaraRibu: {type: 'bahan', name: 'Mutiara Ribuan', icon: 'coin', pal: {y: '#fff3b0', Y: '#ffcd75'}, from: 'k3kapal', kelas: 3,
@@ -220,6 +224,11 @@ MQ.Data = {
                       recipe: {pasirWaktu: 8, mahkota: 3, koin: 200}, desc: 'HP +65, Pertahanan +12.'},
     perisaiEs:       {type: 'pelindung', name: 'Perisai Es', icon: 'shield', pal: {b: '#73eff7', y: '#f4f4f4'}, kelas: 2, hp: 90, def: 16, upMat: 'pasirWaktu',
                       recipe: {esAbadi: 6, pasirWaktu: 6, mahkota: 5, koin: 400}, desc: 'HP +90, Pertahanan +16. Perisai terkuat Kelas 2.'},
+    // Kelas 3: aksesori, bahan khusus Lensa Mercusuar. Kritikal sudah hampir mentok (critChanceMax/critMulMax), jadi ditambah HP, serangan, XP & koin.
+    kalungMutiara:   {type: 'aksesori', name: 'Kalung Mutiara', icon: 'ring', pal: {r: '#f4f4f4', y: '#c7f0ff'}, kelas: 3, crit: 25, critDmg: 50, hp: 30, xp: 20, upMat: 'lensaMercusuar',
+                      recipe: {tintaGurita: 8, buluCamar: 4, koin: 150}, desc: 'Kritikal +25%, damage kritikal +50%, HP +30, XP +20%.'},
+    kompasNakhoda:   {type: 'aksesori', name: 'Kompas Nakhoda', icon: 'ring', pal: {r: '#ffcd75', y: '#e43b44'}, kelas: 3, crit: 25, critDmg: 50, atk: 4, xp: 40, coins: 4, upMat: 'lensaMercusuar',
+                      recipe: {lensaMercusuar: 6, sisikIkan: 4, mahkota: 3, koin: 250}, desc: 'Kritikal +25%, damage kritikal +50%, Serangan +4, XP +40%, +4 koin tiap monster.'},
     kalungEmbun:     {type: 'aksesori', name: 'Kalung Embun', icon: 'ring', pal: {r: '#73eff7', y: '#c7f0ff'}, kelas: 2, crit: 25, critDmg: 60, xp: 20, upMat: 'kristalPetir',
                       recipe: {embun: 8, cangkang: 4, koin: 80}, desc: 'Kritikal +25%, damage kritikal +60%, XP +20%.'},
     jamSaku:         {type: 'aksesori', name: 'Jam Saku Ajaib', icon: 'ring', pal: {r: '#ffcd75', y: '#ab5236'}, kelas: 2, crit: 15, xp: 40, coins: 3, upMat: 'kristalPetir',
@@ -233,7 +242,7 @@ MQ.Data = {
   smith: ['pedangPenjumlah', 'kapakPengurang', 'perisaiBatu', 'kalungKoin', 'jimatKilat', 'tongkatBentuk', 'paluPuluhan', 'cincinBintang',
           'pedangKristal', 'perisaiMutiara', 'jimatTinta', 'pedangPahlawan', 'zirahPahlawan', 'mahkotaBijak', 'pedangBintang',
           'pedangRobot', 'perisaiCangkang', 'kalungEmbun', 'tombakKali', 'pedangPetir', 'zirahWaktu', 'jamSaku', 'pedangSalju', 'perisaiEs', 'mahkotaSalju',
-          'tombakTrisula', 'pedangMutiara', 'perisaiSisik', 'perisaiKarang'],
+          'tombakTrisula', 'pedangMutiara', 'perisaiSisik', 'perisaiKarang', 'kalungMutiara', 'kompasNakhoda'],
 
   /* Area = jalur 5 titik: 1, 2, ⭐ mini bos (mini, atau monster biasa yang lebih besar), 4, 👑 bos. Bisa diulang.
      Field Kelas 1, berurutan. spec.kinds = jenis soal (lihat questions.js GEN);
@@ -337,7 +346,11 @@ MQ.Data = {
     {id: 'k3kerang', kelas: 3, music: 'dgGua', pace: 1.4, name: 'Gua Kerang Raksasa', icon: '🦪', req: 'k3sisa', lv: [39, 42], rooms: 6, keyRoom: 3, key: 'guritaTinta',
      dungeon: true, desc: 'Kerang raksasa menutup diri. Bagi mutiaranya dengan rata!', topic: 'Pembagian & bagi bersisa',
      spec: {kinds: ['bagi', 'bagi', 'bagiSisa', 'bagiSisa', 'bagiCerita']}, mobs: ['kerangMutiara', 'kelomangMerah'], boss: 'kerangRaksasa',
-     reward: {coins: 80, items: {ramuan: 3, mahkota: 2, karangMerah: 2}}}
+     reward: {coins: 80, items: {ramuan: 3, mahkota: 2, karangMerah: 2}}},
+    {id: 'k3mercusuar', kelas: 3, music: 'dgMenara', pace: 1.4, name: 'Mercusuar Jam', icon: '🏮', req: 'k3timbang', lv: [42, 45], rooms: 6, keyRoom: 3, key: 'bintangJam',
+     dungeon: true, desc: 'Lampu mercusuar mati, kapal-kapal tersesat. Atur jamnya lagi!', topic: 'Waktu, km, berat & diagram batang',
+     spec: {kinds: ['jamMenit', 'lamaWaktu', 'km', 'berat', 'batang', 'jarakCerita', 'beratCerita']}, mobs: ['kabutKecil', 'camarBadai'], boss: 'rajaKabut',
+     reward: {coins: 90, items: {ramuan: 3, mahkota: 2, lensaMercusuar: 2}}}
   ],
 
   /* Dungeon bercerita (dibuka dari menu 🏰 Dungeon, js/dungeon.js; tingkat ⭐/⭐⭐/⭐⭐⭐ di balance.js "tiers"):

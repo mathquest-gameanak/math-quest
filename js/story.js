@@ -234,6 +234,20 @@ MQ.Story = (() => {
       {bg: 'k3kerang', actors: {hero: 25, kerangMutiara: 60}, fx: 'sparkle', who: 'kerangMutiara', text: 'Mutiaranya sudah dibagi rata! Ibu mau terbuka lagi.'},
       {who: 'kerangMutiara', text: 'Terima kasih! Ambil Karang Merah ini untuk membuat perisai.'}
     ],
+    // Dungeon Kelas 3: Mercusuar Jam (peta 6–7)
+    'k3mercusuar-intro': [
+      {bg: 'k3mercusuar', actors: {hero: 25, pipo: 45, kabutKecil: 75}, music: 'csSad', who: 'pipo', text: 'Lampu mercusuar mati! Kapal-kapal tersesat di kabut.'},
+      {who: 'kabutKecil', text: 'Hihi! Jam mercusuar kami kacaukan. Lampunya tidak tahu kapan harus menyala!'},
+      {actors: {kabutKecil: null}, who: 'kiki', text: 'Ayo atur jamnya lagi! Hitung menit dengan teliti, ya.'}
+    ],
+    'k3mercusuar-key': [
+      {bg: 'k3mercusuar', actors: {hero: 25, bintangJam: 72}, who: 'bintangJam', text: 'Aku jarum jam mercusuar yang lepas. Ini kuncinya!'},
+      {who: 'kiki', text: 'Raja Kabut ada di puncak. Dia takut cahaya terang!'}
+    ],
+    'k3mercusuar-end': [
+      {bg: 'k3mercusuar', actors: {hero: 25, pipo: 60}, fx: 'sparkle', who: 'pipo', text: 'Lampunya menyala! Kabutnya pergi. Kapal-kapal bisa pulang.'},
+      {who: 'pipo', text: 'Terima kasih! Ambil Lensa Mercusuar ini untuk membuat aksesori.'}
+    ],
     // sekali saat pertama bertarung di wilayah Kelas 3 (battle.js): HP & damage tampil ×10 (GDD §17)
     'k3angka': [
       {bg: 'k3ribu', actors: {hero: 30, pipo: 60}, who: 'pipo', text: 'Tunggu! Di Kepulauan Timbang, semua angka 10 kali lebih besar.'},
@@ -447,7 +461,7 @@ MQ.Story = (() => {
   };
   // Kelas 2: cadangan latar sederhana (bila mesin latar pertarungan tidak ada) = latar Kelas 1 yang mirip
   BG.k2susun = BG.hutan; BG.k2kurang = BG.danau; BG.k2ukur = BG.lembah; BG.k2waktu = BG.desa; BG.k2kali1 = BG.padang; BG.k2kali2 = BG.gua; BG.k2bangun = BG.bukit; BG.k2pecahan = BG.malam; BG.k2pabrik = BG.gua; BG.k2menaraJam = BG.menara; BG.k2guaPetir = BG.gua; BG.k2istanaSalju = BG.kastil;
-  BG.k3ribu = BG.kapal; BG.k3susun = BG.lembah; BG.k3kali = BG.hutan; BG.k3bagi = BG.kapal; BG.k3sisa = BG.gua; BG.k3timbang = BG.lembah; BG.k3waktu = BG.kapal; BG.k3pecahan = BG.danau; BG.k3bentuk = BG.kapal; BG.k3kapal = BG.kapal; BG.k3kerang = BG.gua; // Kelas 3
+  BG.k3ribu = BG.kapal; BG.k3susun = BG.lembah; BG.k3kali = BG.hutan; BG.k3bagi = BG.kapal; BG.k3sisa = BG.gua; BG.k3timbang = BG.lembah; BG.k3waktu = BG.kapal; BG.k3pecahan = BG.danau; BG.k3bentuk = BG.kapal; BG.k3kapal = BG.kapal; BG.k3kerang = BG.gua; BG.k3mercusuar = BG.kapal; // Kelas 3
   function drawBg(canvas, kind) {
     // Kanvas tegak (160×230) agar pas di layar HP; pemandangan digambar di 96 baris bawah (OFF = geser ke bawah)
     const W = 160, H = 230, OFF = H - 96, SC = 4, b = BG[kind] || BG.desa;
