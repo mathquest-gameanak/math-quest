@@ -1375,3 +1375,45 @@ svg.frac { width: 150px; height: auto; }
 /* Ikon pixel pengganti emoji (js/emoji.js): ukuran ikut huruf di sekitarnya, tidak bisa diketuk (ketukan ke tombolnya) */
 img.emo { display: inline-block; width: 1.2em !important; height: 1.2em !important; min-width: 0 !important; max-width: none !important; max-height: none !important;
   margin: 0 .04em; padding: 0; border: 0; vertical-align: -0.22em; image-rendering: pixelated; pointer-events: none; background: none; box-shadow: none; }
+
+/* ===== Soal ketik sendiri (GDD §5): kotak jawaban di panel soal + papan angka menggantikan pilihan ===== */
+.kDisp { align-self: center; margin: 4px auto 0; min-width: 104px; max-width: 100%; padding: 2px 12px; font-size: 30px; font-weight: 900; line-height: 1.25;
+  text-align: center; background: #fff; color: var(--hitam); border: 3px solid var(--hitam); box-shadow: inset 3px 3px 0 #0002; letter-spacing: 1px; }
+.kDisp.empty { color: #b0b0b0; }
+.kDisp.benar { background: var(--hijau); color: #fff; }
+.kDisp.salah { display: flex; gap: 10px; justify-content: center; align-items: baseline; }
+.kDisp.salah s { color: var(--merah); font-size: 22px; text-decoration-thickness: 3px; }
+.kDisp.salah b { color: #fff; background: var(--hijau); padding: 0 8px; }
+#scr-battle #answers.ketik, #answers.ketik { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; align-content: stretch; }
+#answers.ketik .key { min-height: 46px; padding: 0; font-size: 26px; font-weight: 900; color: var(--hitam); background: #fff3d6;
+  border: 3px solid var(--hitam); box-shadow: inset -4px -4px 0 #0002, 0 4px 0 var(--hitam); }
+#answers.ketik .key:active { transform: translateY(3px); box-shadow: inset -4px -4px 0 #0002, 0 1px 0 var(--hitam); }
+#answers.ketik .kDel { background: #f4a3c8; }
+#answers.ketik .kOk { background: var(--hijau); color: #fff; font-size: 20px; }
+#answers.ketik .kOk:disabled { background: #9aa7b3; color: #e4e9ee; }
+#answers.ketik.done .key { opacity: .5; }
+body.skinK #answers.ketik .key { background: none; box-shadow: none; border: 9px solid transparent; border-image: url(../ui/btn-yellow.png) 6 fill / 9px stretch;
+  color: var(--tinta); text-shadow: none; }
+body.skinK #answers.ketik .key:active { transform: translateY(3px); }
+body.skinK #answers.ketik .kDel { border-image-source: url(../ui/btn-pink.png); }
+body.skinK #answers.ketik .kOk { border-image-source: url(../ui/btn-green.png); color: #fff; text-shadow: 2px 2px 0 #0006; }
+body.skinK #answers.ketik .kOk:disabled { border-image-source: url(../ui/steel.png); color: #c7d3de; }
+
+/* ===== Halaman Orang Tua: tab Laporan / Pengaturan / Data ===== */
+.pTabs { margin: 0 0 10px; }
+.pTabs button { position: relative; font-size: 15px; min-height: 46px; }
+.pTabs button.due::after { content: ''; position: absolute; top: -5px; right: -5px; width: 13px; height: 13px; background: #e43b44; border: 2px solid #f4f4f4; border-radius: 50%; box-shadow: 0 0 0 2px #1a1c2c; }
+.pPage > .panel { margin-bottom: 10px; }
+.setRow > .sBtn.small { align-self: center; min-width: 76px; min-height: 40px; }
+.sBtn.pLink { display: block; width: 100%; margin-top: 8px; font-size: 15px; text-align: center; text-decoration: none; }
+.sBtn.pLink small { display: block; font-size: 12px; }
+.sBtn.pLink small:empty { display: none; }
+.pExp > summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.pExp > summary::-webkit-details-marker { display: none; }
+.pExp > summary::before { content: '▶'; font-size: 13px; color: var(--kuning); }
+.pExp[open] > summary::before { content: '▼'; }
+.pExp > summary h3 { margin: 0; }
+.pExp > summary small { font-size: 13px; color: #94b0c2; }
+.pExp[open] > summary { margin-bottom: 6px; }
+#parentBody .dataMsg:not(:empty) { position: sticky; bottom: 10px; z-index: 6; margin: 8px 0; padding: 8px 12px; background: #1a1c2c; color: #a7f070;
+  border: 3px solid #a7f070; font-weight: 800; text-align: center; }

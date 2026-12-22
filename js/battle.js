@@ -23,7 +23,7 @@ MQ.Battle = (() => {
   ['scr-battle', 'overlay', 'fastBar', 'fastFill', 'btnExit', 'btnPotion', 'potionCount', 'fieldName', 'lvl', 'heroHpFill', 'heroHpText', 'xpFill', 'xpText',
    'count', 'combo', 'modes', 'mTop', 'mName', 'hpFill', 'hpText', 'atkBar', 'atkFill', 'fx', 'dots', 'question', 'arena', 'scene',
    'mTop2', 'mName2', 'hpFill2', 'hpText2', 'atkFill2',
-   'qText', 'qView', 'btnSpeak', 'answers', 'thinkTag'].forEach(id => (els[id] = $(id)));
+   'qText', 'qView', 'btnSpeak', 'answers', 'thinkTag', 'kDisp'].forEach(id => (els[id] = $(id)));
   const Scene = MQ.Scene;
 
   /* Status satu pertarungan. run = nomor sesi: dinaikkan saat masuk/keluar,
@@ -290,7 +290,7 @@ MQ.Battle = (() => {
     if (!B.stops.length) { els.mTop.hidden = false; spawnMonster(); nextQuestion(); return; }
     const n = B.stage + 1, type = B.stops[B.stage];
     els.question.classList.add('walking'); els.answers.classList.add('walking');
-    els.qView.hidden = true; els.fastBar.hidden = true; els.thinkTag.hidden = true;
+    els.qView.hidden = true; els.fastBar.hidden = true; els.thinkTag.hidden = true; els.kDisp.hidden = true;
     els.qText.classList.remove('long');
     els.qText.textContent = ''; // kotak soal & jawaban disembunyikan sampai bertemu monster (2026-11-26)
     els.answers.className = 'walking';
@@ -413,24 +413,68 @@ MQ.Battle = (() => {
       } else {
         let tries = 0;
         do { q = Questions.make(spec, {adapt: true}); } while (B.q && key(q) === key(B.q) && ++tries < 5); // hindari soal kembar; jenis lemah lebih sering
+        if (ketikOk(q)) { q.ketik = true; q.time = (q.time || 1) * BAL.ketik.timeMul; } // sesekali jawaban diketik sendiri
       }
     }
     showQuestion(q);
   }
+  /* ===== Soal ketik sendiri (balance.ketik, GDD §5): papan angka, benar = JITU (pasti kritikal) ===== */
+  const isNum = v => /^\d{1,3}(\.\d{3})*$/.test(String(v)); // angka biasa, boleh bertitik ribuan (1.234)
+  const digits = v => String(v).replace(/\./g, '');
+  const fmtNum = s => s.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  /** Soal ini boleh diketik? Kelas 2+, jawaban & semua pilihan angka, jenisnya sudah dikuasai, lalu peluang acak. */
+  function ketikOk(q) {
+    const K = BAL.ketik, A = BAL.adapt;
+    if (!K || S.settings.ketik === false || B.mode === 'exam' || B.chest || q.retry) return false;
+    const kelas = B.mode === 'tower' || B.mode === 'arena' ? S.kelas : B.field.kelas || 1;
+    if (kelas < K.fromKelas || !isNum(q.ans) || digits(q.ans).length > K.maxDigits) return false;
+    if (!q.choices.every(c => isNum(c.v) && c.html === String(c.v))) return false; // pilihan bergambar/kata: tetap pilihan ganda
+    const r = (S.stats[q.kind] || {}).r || '';
+    if (r.length < A.minN || r.split('1').length - 1 < K.minAcc * r.length) return false; // jenis yang masih lemah: belajar dulu
+    return Math.random() < K.chance;
+  }
+  const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'del', '0', 'ok'];
+  function renderTyped() {
+    els.kDisp.textContent = B.typed ? fmtNum(B.typed) : '?';
+    els.kDisp.classList.toggle('empty', !B.typed);
+    const ok = els.answers.querySelector('.kOk');
+    if (ok) ok.disabled = !B.typed;
+  }
+  function typeKey(k) {
+    if (B.locked || !B.q || !B.q.ketik) return;
+    if (k === 'ok') { if (B.typed) answer(null, B.typed); return; }
+    if (k === 'del') B.typed = B.typed.slice(0, -1);
+    else if (B.typed.length < BAL.ketik.maxDigits) B.typed = B.typed === '0' ? k : B.typed + k;
+    else return;
+    sfx.click(); renderTyped();
+  }
+  els.answers.addEventListener('click', e => { const k = e.target.closest('.key'); if (k) typeKey(k.dataset.k); });
+  addEventListener('keydown', e => { // laptop: angka, Backspace, Enter
+    if (!B.q || !B.q.ketik || !els['scr-battle'].classList.contains('on') || !els.overlay.hidden) return;
+    const k = /^[0-9]$/.test(e.key) ? e.key : e.key === 'Backspace' ? 'del' : e.key === 'Enter' ? 'ok' : '';
+    if (!k) return;
+    e.preventDefault(); typeKey(k);
+  });
   /** Tampilkan soal di panel (soal pertarungan maupun teka-teki peti). */
   function showQuestion(q) {
     B.q = q;
     els.question.classList.remove('walking'); els.answers.classList.remove('walking');
     B.answerTime = 0; els.fastFill.style.width = '100%';
-    els.fastBar.hidden = B.mode === 'exam' || q.think; // ujian: tanpa kritikal; soal pikir: tanpa KILAT
-    els.thinkTag.hidden = B.mode === 'exam' || !(q.think || q.retry);
+    els.fastBar.hidden = B.mode === 'exam' || q.think || q.ketik; // ujian: tanpa kritikal; soal pikir & soal ketik: tanpa KILAT
+    els.thinkTag.hidden = B.mode === 'exam' || !(q.think || q.retry || q.ketik);
     els.thinkTag.textContent = B.chest ? '📜 Peti Teka-teki: tanpa waktu, pikirkan pelan-pelan!' : q.retry ? '🔁 Soal seperti tadi. Kamu pasti bisa!'
-      : '🧠 Soal pikir: serangan musuh lebih lemah, yang penting teliti!';
+      : q.ketik ? '✏️ Ketik jawabanmu sendiri. Benar = JITU!' : '🧠 Soal pikir: serangan musuh lebih lemah, yang penting teliti!';
     els.qText.textContent = q.text;
     els.qText.classList.toggle('long', q.text.length > 12); // kalimat panjang → huruf sedikit lebih kecil
     els.qText.classList.toggle('story', !!q.story);          // soal cerita: kalimat, huruf biasa
     els.qView.innerHTML = q.view || '';  // gambar buatan visuals.js (bukan masukan pengguna)
     els.qView.hidden = !q.view;
+    B.typed = ''; els.kDisp.hidden = !q.ketik; els.kDisp.className = 'kDisp';
+    if (q.ketik) { // papan angka menggantikan tombol pilihan
+      els.answers.className = 'ketik';
+      els.answers.innerHTML = KEYS.map(k => `<button class="key${k === 'del' ? ' kDel' : k === 'ok' ? ' kOk' : ''}" data-k="${k}" aria-label="${k === 'del' ? 'Hapus' : k === 'ok' ? 'Jawab' : k}">${k === 'del' ? '⌫' : k === 'ok' ? 'OK' : k}</button>`).join('');
+      renderTyped();
+    } else {
     els.answers.className = 'cols' + q.cols + (q.choices[0].html.startsWith('<svg') ? ' pics' : ''); // pilihan bergambar → latar netral
     els.answers.innerHTML = '';
     q.choices.forEach(c => {
@@ -441,6 +485,7 @@ MQ.Battle = (() => {
       els.answers.appendChild(b);
     });
     MQ.UI.fitWords(els.answers);
+    }
     updateHud();
     B.locked = false;
     if (S.settings.autoSpeak || (q.story && BAL.think.storySpeak)) Audio.speak(q.speak); // pengaturan orang tua: bacakan setiap soal
@@ -463,19 +508,20 @@ MQ.Battle = (() => {
     try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) { /* - */ } // sudah menjawab → berhenti membacakan (agar musuh tidak tertahan)
     if (B.chest) return chestAnswer(btn, val);
     const q = B.q, stat = S.stats[q.kind] || (S.stats[q.kind] = {b: 0, s: 0});
-    const exam = B.mode === 'exam';
-    if (val === q.ans) {
+    const exam = B.mode === 'exam', typed = !!q.ketik;
+    if (typed ? val === digits(q.ans) : val === q.ans) {
       // BENAR → pahlawan menyerang; 3+ beruntun = kritis (2×). Ujian: tiap benar = -10 HP tetap.
       State.mark(stat, 1); State.logDay('b', 1);
       if (MQ.Daily && MQ.Daily.onCorrect()) showFloat('🌟 Target hari ini tercapai!', 'xp', 0.5); // stempel kalender
-      btn.classList.add('benar');
+      (btn || els.kDisp).classList.add('benar');
       B.combo++; S.bestCombo = Math.max(S.bestCombo, B.combo);
       quest('correct', q.kind); quest('combo', B.combo);
       // Kritikal: pasti jika menjawab cepat (KILAT), selain itu peluang acak dari status & equipment
-      const fast = !exam && !q.think && B.answerTime <= kilatSec();
-      const teliti = !exam && q.think; // soal pikir: benar = serangan TELITI!
+      const fast = !exam && !q.think && !typed && B.answerTime <= kilatSec();
+      const jitu = !exam && typed; // soal ketik sendiri: benar = JITU! (pasti kritikal)
+      const teliti = !exam && q.think && !jitu; // soal pikir: benar = serangan TELITI!
       if (fast) { S.kilat++; quest('kilat'); } // medali "Secepat Kilat" & misi KILAT
-      const crit = !exam && (fast || Math.random() * 100 < State.critChance()), [lo, hi] = State.atk();
+      const crit = !exam && (fast || jitu || Math.random() * 100 < State.critChance()), [lo, hi] = State.atk();
       const extra = exam ? 0 : State.bonusFor(q.kind); // senjata bertopik: damage tambahan untuk jenis soal ini
       const tahan = exam ? 1 : MQ.Calc.monStyle(Data.monsters[B.monId]).tahan; // kategori keras/logam menerima damage lebih kecil
       const dmg = exam ? 10 : Math.max(1, Math.round((rand(lo, hi) + extra) * (crit ? State.critMul() : teliti ? BAL.think.telitiMul : 1) * tahan));
@@ -486,14 +532,20 @@ MQ.Battle = (() => {
       crit ? sfx.crit() : sfx.correct();
       sfx.slash();
       Scene.slash(crit, B.slot, fast); // pahlawan menerjang; efek benturan saat senjata mengenai (scene.js)
-      showFloat(exam ? '✔ Benar!' : (fast ? '⚡KILAT! ' : crit ? 'KRITIS! ' : teliti ? '🧠TELITI! ' : '') + '-' + dmg, crit || teliti ? 'crit' : '');
+      showFloat(exam ? '✔ Benar!' : (fast ? '⚡KILAT! ' : jitu ? '✏️JITU! ' : crit ? 'KRITIS! ' : teliti ? '🧠TELITI! ' : '') + '-' + dmg, crit || teliti ? 'crit' : '');
       updateHP(); updateHud();
       later(exam ? examNext : B.hp <= 0 ? defeatMonster : nextQuestion, 750);
     } else {
       // SALAH → jawaban benar ditunjukkan, kombo hilang, musuh langsung menyerang. Ujian: tanpa serangan.
       State.mark(stat, 0);
-      btn.classList.add('salah');
-      [...els.answers.children].find(b => b.dataset.v === q.ans).classList.add('benar');
+      if (typed) { // ketikan anak dicoret, jawaban benar ditampilkan
+        els.kDisp.classList.add('salah');
+        els.kDisp.innerHTML = `<s>${fmtNum(val)}</s><b>${q.ans}</b>`;
+        els.answers.classList.add('done');
+      } else {
+        btn.classList.add('salah');
+        [...els.answers.children].find(b => b.dataset.v === q.ans).classList.add('benar');
+      }
       B.combo = 0; B.wrongs[q.kind] = (B.wrongs[q.kind] || 0) + 1;
       const A = BAL.adapt;
       if (!exam && A && B.spec && B.retry.length < A.retryMax) B.retry.push({kind: q.kind, spec: B.spec, key: q.text + '|' + q.ans + '|' + (q.view || ''), at: B.qn + A.retryAfter + 1}); // ulangi nanti

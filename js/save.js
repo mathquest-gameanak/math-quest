@@ -86,6 +86,7 @@ MQ.Save = (() => {
       days,
       settings: {santai: st.santai === true, autoSpeak: st.autoSpeak === true, // diatur di layar Orang Tua
                  tenang: st.tenang === true, // kurangi getar & kilatan (aksesibilitas)
+                 ketik: st.ketik !== false,  // soal ketik sendiri (papan angka) mulai Kelas 2
                  mp3Music: st.mp3Music !== false, // musik baru (MP3 CC0); mati = chiptune buatan sendiri
                  bukaSemua: st.bukaSemua === true, // eksperimen: semua peta, dungeon & tingkat terbuka (progress asli tidak diubah)
                  music: vol01(st.music, 0.6), sfx: vol01(st.sfx, 0.8),       // volume 0..1

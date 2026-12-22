@@ -39,8 +39,8 @@ MQ.Parent = (() => {
     const acc = tot.b + tot.s ? Math.round(tot.b / (tot.b + tot.s) * 100) + '%' : '–';
     const areas = `${State.mainFields().filter(f => S.cleared.includes(f.id)).length} / ${State.mainFields().length}`;
     $('repSummary').innerHTML = [
-      ['Kelas', S.grade > 1 ? 'Lulus Kelas 1' : 'Kelas 1'], ['Level', S.level], ['Area selesai', areas],
-      ['Ujian terbaik', S.examBest ? `${S.examBest} / 12` : 'belum'], ['Soal dijawab', tot.b + tot.s], ['Ketepatan', acc]
+      ['Kelas', `Kelas ${S.grade}`], ['Level', S.level], ['Area selesai', areas],
+      ['Ujian Kelas 1', S.examBest ? `${S.examBest} / 12` : 'belum'], ['Soal dijawab', tot.b + tot.s], ['Ketepatan', acc]
     ].map(([k, v]) => `<div class="sumBox"><small>${k}</small><b>${v}</b></div>`).join('');
 
     // 7 hari terakhir: menit bermain & soal benar
@@ -73,20 +73,27 @@ MQ.Parent = (() => {
       : skills.length ? 'Bagus! Semua jenis soal yang sudah cukup sering dikerjakan berada di atas 70% benar.' : 'Belum ada saran.';
 
     renderSettings(); renderLimits(); renderBackupAge();
+    document.querySelector('#parentBody [data-ptab="data"]').classList.toggle('due', backupDue()); // titik merah: saatnya mencadangkan
+    $('btnSkipKelas').closest('.setRow').hidden = S.grade >= 2; // sudah Kelas 2+: tidak perlu
     const n = MQ.Tuner ? MQ.Tuner.changedCount() : 0;
     $('tunBadge').textContent = n ? `${n} angka sedang diubah` : '';
   }
 
   /* ===== Pengaturan ===== */
-  const SETTINGS = [
-    ['santai', 'Mode Santai', 'Musuh tidak menyerang berwaktu. Cocok saat anak lelah atau belajar materi baru.'],
-    ['mp3Music', 'Musik baru', 'Lagu petualangan baru (Ninja Adventure, CC0). Matikan untuk kembali ke musik retro buatan Math Quest.'],
-    ['tenang', 'Kurangi getar & kilatan', 'Layar tidak bergetar dan tidak berkedip saat bertarung dan di cerita. Cocok untuk anak yang mudah pusing atau peka cahaya.'],
-    ['autoSpeak', 'Bacakan soal otomatis', 'Setiap soal langsung dibacakan (untuk anak yang belum lancar membaca).'],
-    ['skin', 'Tampilan Petualangan', 'Panel perkamen, bilah kayu & tombol berbingkai. Matikan untuk kembali ke tampilan lama (biru). Hanya mengubah tampilan.']
-  ];
+  /* Pengaturan nyala/mati, dikelompokkan per kotak di tab Pengaturan: [kunci, nama, penjelasan] */
+  const SETTINGS = {
+    repLearn: [
+      ['santai', 'Mode Santai', 'Musuh tidak menyerang berwaktu. Cocok saat anak lelah atau belajar materi baru.'],
+      ['ketik', 'Soal ketik sendiri', 'Mulai Kelas 2: sesekali jawaban diketik dengan papan angka, hanya untuk jenis soal yang sudah dikuasai. Supaya tidak menebak. Benar = serangan JITU.'],
+      ['autoSpeak', 'Bacakan soal otomatis', 'Setiap soal langsung dibacakan (untuk anak yang belum lancar membaca).']],
+    repSound: [
+      ['mp3Music', 'Musik baru', 'Lagu petualangan baru (Ninja Adventure, CC0). Matikan untuk kembali ke musik retro buatan Math Quest.']],
+    repLook: [
+      ['skin', 'Tampilan Petualangan', 'Panel perkamen, bilah kayu & tombol berbingkai. Matikan untuk kembali ke tampilan lama (biru).'],
+      ['tenang', 'Kurangi getar & kilatan', 'Layar tidak bergetar dan tidak berkedip saat bertarung dan di cerita. Cocok untuk anak yang mudah pusing atau peka cahaya.']]
+  };
   // "skin" disimpan terpisah (MQ.Skin), pengaturan lain di S.settings
-  const isOn = k => (k === 'skin' ? MQ.Skin.get() : S.settings[k]);
+  const isOn = k => (k === 'skin' ? MQ.Skin.get() : !!S.settings[k]);
   /* Kurangi getar & kilatan: nyala dari pengaturan, atau otomatis bila perangkat meminta gerak dikurangi (prefers-reduced-motion).
      Kelas body 'calm' dibaca scene.js (getar & kilat kanvas) dan CSS (getar & kilatan cerita/jawaban). */
   const RM = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : null;
@@ -98,9 +105,9 @@ MQ.Parent = (() => {
     $('repVolumes').innerHTML = VOLUMES.map(([k, label]) =>
       `<label class="volRow"><span>${label}</span><input type="range" min="0" max="100" step="10" value="${Math.round(S.settings[k] * 100)}" data-vol="${k}">` +
       `<b>${Math.round(S.settings[k] * 100)}</b></label>`).join('');
-    $('repSettings').innerHTML = SETTINGS.map(([k, label, desc]) =>
+    Object.entries(SETTINGS).forEach(([id, rows]) => ($(id).innerHTML = rows.map(([k, label, desc]) =>
       `<div class="setRow"><span><b>${label}</b><small>${desc}</small></span>` +
-      `<button class="toggle ${isOn(k) ? 'on' : ''}" data-set="${k}" aria-pressed="${isOn(k)}">${isOn(k) ? 'Nyala' : 'Mati'}</button></div>`).join('');
+      `<button class="toggle ${isOn(k) ? 'on' : ''}" data-set="${k}" aria-pressed="${isOn(k)}">${isOn(k) ? 'Nyala' : 'Mati'}</button></div>`).join('')));
   }
   /* Waktu belajar: target harian, batas main per hari, jam tidur, +15 menit hari ini (daily.js) */
   const LIMITS = [['goal', '🎯 Target harian', 'Soal benar per hari untuk mendapat stempel.', [10, 15, 20, 30, 40], v => `${v} soal`],
@@ -151,19 +158,31 @@ MQ.Parent = (() => {
     State.save();
   });
   $('repVolumes').addEventListener('change', () => MQ.Audio.sfx.coin()); // contoh bunyi setelah menggeser
-  $('repSettings').addEventListener('click', e => {
+  Object.keys(SETTINGS).forEach(id => $(id).addEventListener('click', e => {
     const b = e.target.closest('[data-set]');
     if (!b) return;
     const k = b.dataset.set;
     if (k === 'skin') MQ.Skin.set(!MQ.Skin.get());
-    else S.settings[k] = !S.settings[k];
+    else S.settings[k] = !isOn(k);
     if (k === 'mp3Music') MQ.Audio.music.setMp3(S.settings.mp3Music);
     if (k === 'tenang') applyCalm();
     MQ.Audio.sfx.toggle(); State.save(); renderSettings();
+  }));
+
+  /* Tab halaman Orang Tua: Laporan / Pengaturan / Data */
+  function showTab(t) {
+    document.querySelectorAll('#parentBody [data-ptab]').forEach(b => { b.classList.toggle('on', b.dataset.ptab === t); b.setAttribute('aria-selected', b.dataset.ptab === t); });
+    document.querySelectorAll('#parentBody [data-ppage]').forEach(p => (p.hidden = p.dataset.ppage !== t));
+  }
+  document.querySelector('#parentBody .pTabs').addEventListener('click', e => {
+    const b = e.target.closest('[data-ptab]');
+    if (!b || b.classList.contains('on')) return;
+    MQ.Audio.sfx.click(); showTab(b.dataset.ptab); msg(''); window.scrollTo(0, 0);
   });
 
   /* ===== Data permainan: cadangkan, pulihkan, hapus ===== */
-  const msg = t => ($('dataMsg').textContent = t);
+  let msgTimer = 0;
+  const msg = t => { $('dataMsg').textContent = t; clearTimeout(msgTimer); if (t) msgTimer = setTimeout(() => ($('dataMsg').textContent = ''), 6000); }; // pesan melayang di bawah, hilang sendiri
   const DAY_MS = 864e5;
   /** Perlu diingatkan mencadangkan? (sudah main cukup lama dan cadangan terakhir > 7 hari / belum pernah) */
   const backupDue = () => S.level >= 5 && Date.now() - (S.backupAt || 0) > 7 * DAY_MS;
@@ -239,7 +258,8 @@ MQ.Parent = (() => {
       }});
   });
   /* Eksperimen: buka semua peta (semua kelas), dungeon & tingkat Pahlawan/Legenda tanpa mengubah progress. Bisa dimatikan lagi. */
-  const renderBukaSemua = () => { $('btnBukaSemua').textContent = `🔓 Buka semua peta (eksperimen): ${S.settings.bukaSemua ? 'NYALA' : 'mati'}`; };
+  const renderBukaSemua = () => { const b = $('btnBukaSemua'), on = !!S.settings.bukaSemua;
+    b.textContent = on ? 'Nyala' : 'Mati'; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); };
   $('btnBukaSemua').addEventListener('click', () => {
     S.settings.bukaSemua = !S.settings.bukaSemua; State.save(); renderBukaSemua();
     msg(S.settings.bukaSemua ? 'Semua peta, dungeon & tingkat terbuka untuk eksperimen. Progress asli tidak berubah; matikan lagi kapan saja.' : 'Kunci peta kembali normal sesuai progress.');

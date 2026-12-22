@@ -601,5 +601,10 @@ Baca file ini + `GDD.md` di awal setiap sesi kerja. Perbarui setelah setiap taha
 - **Alat uji**: `node tools/uji-soal.js [n]` (spesifikasi asli semua peta & dungeon; jawaban ada di pilihan, tanpa kembar, tanpa undefined/NaN, tanpa macet; 144 pasangan × 300 = 43.200 soal aman) dan `tools/galeri.html` (semua jenis soal + petunjuk dengan CSS game, kartu merah bila gambar 0×0; untuk dibuka di iPad).
 - **Ikon pengganti emoji** (GDD §9, `js/emoji.js`): 98 emoji (86%+ pemakaian, termasuk semua ikon area peta) jadi ikon pixel 16×16; pengamat DOM menukar otomatis. Efek ketik cutscene memotong per karakter utuh (emoji tidak jadi kotak sesaat). Diuji semua layar: tidak ada ikon 0×0, tanpa error baru. SW `mq-v122`.
 
+### 2026-12-22 — Soal ketik sendiri (Kelas 2+) & halaman Orang Tua dirapikan
+- **Soal ketik sendiri** (GDD §5, `balance.ketik`): peluang 30% per soal berjawaban angka, hanya jenis yang sudah ≥ 60% benar dari ≥ 5 jawaban terakhir, mulai Kelas 2 (peta/dungeon ber-`kelas`, menara & Arena ikut `S.kelas`). Papan angka 1–9/0/⌫/OK menggantikan tombol pilihan; kotak jawaban `#kDisp` di panel soal (titik ribuan otomatis, mis. 3.200). Keyboard laptop: angka, Backspace, Enter. Tanpa KILAT, pengali waktu ×1,5; benar = **✏️ JITU!** (pasti kritikal); salah = ketikan dicoret + jawaban benar hijau + petunjuk seperti biasa. Tidak di ujian, peti, soal ulangan. Saklar Orang Tua `settings.ketik` (bawaan nyala). Diuji: Kelas 2 benar/salah, Kelas 3 "3.200" lewat keyboard, Kelas 1 tetap pilihan ganda, saklar mati = pilihan ganda; HP 375×812 & iPad 768×1024 muat (tanah arena ikut naik).
+- **Halaman Orang Tua** (GDD §8): 3 tab (Laporan / Pengaturan / Data), pengaturan dikelompokkan, tombol eksperimen dilipat, "Mulai di Kelas 2" & "Atur ulang poin" jadi baris kecil, pesan melayang di bawah. Panjang halaman di HP 2.700 px → ±1.050–1.450 px per tab. Ringkasan "Kelas" kini `Kelas ${S.grade}` (dulu selalu "Lulus Kelas 1").
+- Ikon pixel baru: ⌫ (hapus), ⚙ (pengaturan), 🌙 (jam tidur). SW `mq-v123`.
+
 ## Catatan dari anak (isi setelah anak bermain)
 - 2026-11-24: terasa kurang menantang → ditambah HP & serangan musuh berwaktu.

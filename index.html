@@ -186,33 +186,58 @@
       <small id="gateMsg"></small>
     </form>
     <div id="parentBody" hidden>
-      <div class="panel box"><h3>Ringkasan</h3><div id="repSummary" class="sumGrid"></div></div>
-      <div class="panel box"><h3>7 Hari Terakhir</h3><div id="repDays"></div></div>
-      <div class="panel box"><h3>Kemampuan per Jenis Soal</h3><div id="repSkills"></div></div>
-      <div class="panel box"><h3>Saran</h3><p id="repAdvice" class="advice"></p></div>
-      <div class="panel box"><h3>Pengaturan</h3><div id="repVolumes"></div><div id="repSettings"></div></div>
-      <div class="panel box"><h3>⏰ Waktu Belajar</h3><div id="repLimits"></div></div>
-      <div class="panel box"><h3>Data Permainan</h3>
-        <p class="note left">Simpan progress di luar game (catatan/WhatsApp/file), untuk berjaga-jaga dan untuk pindah HP.</p>
-        <p id="backupAge" class="backupAge"></p>
-        <div class="dataBtns">
-          <button id="btnBackupCopy" class="sBtn">Salin kode cadangan</button>
-          <button id="btnBackupFile" class="sBtn">Unduh file cadangan</button>
-        </div>
-        <textarea id="backupText" rows="3" placeholder="Tempel kode cadangan di sini untuk memulihkan" aria-label="Kode cadangan"></textarea>
-        <div class="dataBtns">
-          <button id="btnRestore" class="sBtn">Pulihkan dari kode</button>
-          <label class="sBtn fileBtn">Pulihkan dari file<input id="restoreFile" type="file" accept=".json,.txt,application/json,text/plain" hidden></label>
-        </div>
-        <button id="btnSkipKelas" class="sBtn">🎒 Mulai langsung di Kelas 2</button>
-        <button id="btnRespec" class="sBtn">Atur ulang poin status</button>
-        <button id="btnBukaSemua" class="sBtn tunOpen"></button>
-        <button class="sBtn tunOpen soundOpen" data-go="sound">🎧 Coba Suara</button>
-        <a class="sBtn tunOpen soundOpen" href="contoh-padang.html" style="text-decoration:none">🎨 Contoh tampilan baru (Padang Hitung)</a>
-        <button class="sBtn tunOpen" data-go="tuner">🧪 Atur Angka (eksperimen)<small id="tunBadge"></small></button>
-        <button id="btnReset" class="sBtn danger">Hapus semua progress</button>
-        <small id="dataMsg" class="dataMsg"></small>
+      <div class="charTabs pTabs" role="tablist">
+        <button class="on" data-ptab="rep" role="tab">📊 Laporan</button>
+        <button data-ptab="set" role="tab">⚙️ Pengaturan</button>
+        <button data-ptab="data" role="tab">💾 Data</button>
       </div>
+      <!-- Laporan: yang paling berguna di atas -->
+      <div class="pPage" data-ppage="rep">
+        <div class="panel box"><h3>Ringkasan</h3><div id="repSummary" class="sumGrid"></div></div>
+        <div class="panel box"><h3>🎯 Saran</h3><p id="repAdvice" class="advice"></p></div>
+        <div class="panel box"><h3>📅 7 Hari Terakhir</h3><div id="repDays"></div></div>
+        <div class="panel box"><h3>📊 Kemampuan per Jenis Soal</h3><div id="repSkills"></div></div>
+      </div>
+      <!-- Pengaturan: dikelompokkan per kebutuhan -->
+      <div class="pPage" data-ppage="set" hidden>
+        <div class="panel box"><h3>🎓 Cara Belajar</h3><div id="repLearn" class="setGroup"></div></div>
+        <div class="panel box"><h3>⏰ Waktu &amp; Uang Saku</h3><div id="repLimits"></div></div>
+        <div class="panel box"><h3>🎵 Suara</h3><div id="repVolumes"></div><div id="repSound" class="setGroup"></div>
+          <button class="sBtn pLink" data-go="sound">🎧 Coba Suara</button></div>
+        <div class="panel box"><h3>✨ Tampilan</h3><div id="repLook" class="setGroup"></div></div>
+      </div>
+      <!-- Data: cadangan, pulihkan, karakter, eksperimen, hapus -->
+      <div class="pPage" data-ppage="data" hidden>
+        <div class="panel box"><h3>💾 Cadangkan</h3>
+          <p class="note left">Simpan progress di luar game (catatan/WhatsApp/file), untuk berjaga-jaga dan untuk pindah HP.</p>
+          <p id="backupAge" class="backupAge"></p>
+          <div class="dataBtns">
+            <button id="btnBackupCopy" class="sBtn">Salin kode cadangan</button>
+            <button id="btnBackupFile" class="sBtn">Unduh file cadangan</button>
+          </div>
+        </div>
+        <div class="panel box"><h3>♻️ Pulihkan</h3>
+          <textarea id="backupText" rows="3" placeholder="Tempel kode cadangan di sini untuk memulihkan" aria-label="Kode cadangan"></textarea>
+          <div class="dataBtns">
+            <button id="btnRestore" class="sBtn">Pulihkan dari kode</button>
+            <label class="sBtn fileBtn">Pulihkan dari file<input id="restoreFile" type="file" accept=".json,.txt,application/json,text/plain" hidden></label>
+          </div>
+        </div>
+        <div class="panel box"><h3>🦸 Karakter</h3>
+          <div class="setRow"><span><b>Mulai di Kelas 2</b><small>Untuk anak yang sudah duduk di kelas 2 saat baru mulai main.</small></span>
+            <button id="btnSkipKelas" class="sBtn small">🎒 Mulai</button></div>
+          <div class="setRow"><span><b>Atur ulang poin status</b><small>Semua poin dikembalikan dan bisa dibagi lagi di Karakter.</small></span>
+            <button id="btnRespec" class="sBtn small">🔄 Atur</button></div>
+        </div>
+        <details class="panel box pExp"><summary><h3>🧪 Eksperimen</h3><small>untuk orang tua yang ingin mencoba</small></summary>
+          <div class="setRow"><span><b>Buka semua peta</b><small>Semua peta, dungeon &amp; tingkat terbuka. Progress asli tidak berubah.</small></span>
+            <button id="btnBukaSemua" class="toggle"></button></div>
+          <button class="sBtn pLink" data-go="tuner">🧪 Atur Angka<small id="tunBadge"></small></button>
+          <a class="sBtn pLink" href="contoh-padang.html">🎨 Contoh tampilan baru (Padang Hitung)</a>
+        </details>
+        <div class="panel box"><button id="btnReset" class="sBtn danger">Hapus semua progress</button></div>
+      </div>
+      <small id="dataMsg" class="dataMsg" aria-live="polite"></small>
       <p class="note">Semua data hanya tersimpan di HP ini dan tidak dikirim ke mana pun.</p>
     </div>
   </section>
@@ -390,6 +415,7 @@
       <div id="thinkTag" class="thinkTag" hidden>🧠 Soal pikir: serangan musuh lebih lemah, yang penting teliti!</div>
       <div id="qView" hidden></div>
       <div class="qLine"><span id="qText">?</span><button id="btnSpeak" class="speak" aria-label="Bacakan soal">🔊</button></div>
+      <div id="kDisp" class="kDisp" hidden aria-live="polite"></div>
     </div>
     <div id="answers"></div>
     </div>

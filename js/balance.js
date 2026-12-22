@@ -141,6 +141,9 @@ MQ.Balance = {
      bobot = 1 + boost × (salah / jumlah), hanya bila sudah ≥ minN jawaban; jenis yang belum dikenal bobot 1.
      Soal yang salah diulang (jenis sama, angka baru) setelah `retryAfter` soal lain; antrean maks `retryMax`. Ujian tidak ikut. */
   adapt: {recentN: 20, minN: 5, boost: 2, retryAfter: 2, retryMax: 3},
+  /* Soal ketik sendiri (2026-12-22, GDD §5): mulai Kelas fromKelas, peluang chance per soal berjawaban angka, hanya jenis yang
+     sudah ≥ minAcc benar dari ≥ adapt.minN jawaban terakhir. Pengali waktu × timeMul (serangan musuh lebih lemah), digit maks maxDigits. */
+  ketik: {fromKelas: 2, chance: 0.3, minAcc: 0.6, timeMul: 1.5, maxDigits: 6},
   /* Peti Teka-teki (2026-11-26): kadang muncul di jalur area setelah titik 2 / titik 4. Soal teka-teki TANPA waktu;
      salah = coba lagi (tanpa hukuman), hadiah penuh bila benar pada percobaan pertama. Paling banyak 1 peti per jalan. */
   chest: {
