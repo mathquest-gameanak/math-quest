@@ -301,6 +301,18 @@ MQ.ItemArt = (() => {
     tombakKali: () => { const P = grid(N, N); for (let k = 0; k < 17; k++) P.px(3 + k, 21 - k, '#ab5236').px(4 + k, 21 - k, '#5d3a28'); P.ell(20, 4, 3.5, 3.5, '#b06fd0'); for (let i = -2; i <= 2; i++) P.px(20 + i, 4 + i, '#f4f4f4').px(20 + i, 4 - i, '#f4f4f4'); return P.outline(); },
     mahkotaBijak: () => crown('#73eff7', '#41a6f6', ['#b06fd0', '#ffcd75', '#b06fd0']),
     // Kelas 3: senjata laut & bahan khusus Mutiara Ribuan (mutiara emas)
+    sisikNaga() {
+      const P = grid(N, N);
+      for (let y = 3; y < 22; y++) { const hw = Math.round(8 * Math.sin((y - 2) / 20 * Math.PI)); if (hw > 0) P.rect(12 - hw, y, hw * 2, 1, '#41a6f6'); } // sisik berbentuk tetes
+      P.recolor('#41a6f6', '#3b5dc9', (x, y) => x >= 15 || y >= 18);
+      for (let y = 7; y < 19; y += 4) for (let x = 7; x < 18; x += 4) P.px(x, y, '#73eff7').px(x + 1, y + 1, '#73eff7');        // pola sisik
+      P.rect(8, 5, 2, 3, W).px(10, 5, W);
+      return P.outline();
+    },
+    pedangNaga: () => sword(['#c7f0ff', '#73eff7', '#41a6f6'], '#3b5dc9', '#29366f', '#5d275d', '#e43b44'),
+    perisaiNaga: () => kite('#29366f', ['#73eff7', '#41a6f6'], P => { for (let y = 5; y < 19; y += 3) for (let x = (y % 6 === 5 ? 5 : 7); x < 19; x += 4) P.px(x, y, '#3b5dc9').px(x + 1, y + 1, '#3b5dc9').px(x + 2, y + 1, '#3b5dc9').px(x + 3, y, '#3b5dc9');
+      P.ell(12, 11, 2.5, 2.5, '#ffcd75').px(12, 11, '#e43b44'); }),
+    mahkotaLaut: () => crown('#73eff7', '#41a6f6', ['#f4f4f4', '#e43b44', '#f4f4f4']),
     lensaMercusuar() {
       const P = grid(N, N);
       P.ell(12, 12, 9, 9, '#ab5236').ell(12, 12, 7.5, 7.5, '#ffcd75').ell(12, 12, 5.5, 5.5, '#fff3b0');   // bingkai kuningan & kaca

@@ -44,6 +44,7 @@ MQ.Hero = (() => {
     helmKsatria: {name: 'Helm Ksatria', price: 1000}, helmAstronot: {name: 'Helm Astronot', price: 1000}, mahkotaPelangi: {name: 'Mahkota Pelangi', price: 1500},
     mahkotaBintang: {name: 'Mahkota Bintang', stars: 20}, // hanya dari Tukar Bintang Misi
     // Toko Fashion Kelas 2 (muncul setelah lulus Kelas 1)
+    topiNakhoda: {name: 'Topi Nakhoda', price: 1000, kelas: 3}, helmPenyelam: {name: 'Helm Penyelam', price: 1800, kelas: 3}, mahkotaKarang: {name: 'Mahkota Karang', price: 2500, kelas: 3}, // Toko Fashion Kelas 3
     topiSalju: {name: 'Topi Salju', price: 800, kelas: 2}, helmRobot: {name: 'Helm Robot', price: 1500, kelas: 2}, mahkotaPetir: {name: 'Mahkota Petir', price: 2000, kelas: 2},
     // Hadiah Menara Tanpa Akhir (medali tingkat 25, 100, 300, 1000)
     ikatKepala: {name: 'Ikat Kepala Ninja'}, mahkotaMenara: {name: 'Mahkota Menara'}, helmNaga: {name: 'Helm Naga'}, mahkotaKosmik: {name: 'Mahkota Kosmik'}
@@ -205,6 +206,22 @@ MQ.Hero = (() => {
         P.rect(cx - 6, Y(-1), 12, 4, '#94b0c2').rect(cx - 6, Y(2), 12, 1, '#566c86'); P.recolor('#94b0c2', '#566c86', (x, y) => x >= cx + 3);
         P.rect(cx, Y(-4), 1, 3, '#566c86').ell(cx + 0.5, Y(-4.5), 1.3, 1.3, '#e43b44');
         P.rect(cx - 4, Y(0), 2, 1, '#73eff7').rect(cx + 2, Y(0), 2, 1, '#73eff7');
+        break;
+      case 'topiNakhoda': // topi kapten putih, pita biru tua, lidah topi hitam, jangkar emas
+        P.ell(cx, Y(0), 6.2, 2.4, '#f4f4f4'); P.rect(cx - 5, Y(0), 10, 2, '#f4f4f4').rect(cx - 5, Y(2), 10, 1, '#29366f').rect(cx - 6, Y(3), 12, 1, '#1a1c2c');
+        P.recolor('#f4f4f4', '#c7d3de', (x, y) => x >= cx + 3); P.rect(cx - 1, Y(0), 2, 2, '#ffcd75').px(cx - 2, Y(1), '#ffcd75').px(cx + 1, Y(1), '#ffcd75');
+        break;
+      case 'helmPenyelam': // helm selam kuningan bulat dengan kaca bulat (wajah tetap terlihat), baut & katup di atas
+        P.ell(cx, Y(8.5), 8.6, 8.2, '#ffcd75', (x, y) => { const dx = (x + 0.5 - cx) / 8.6, dy2 = (y + 0.5 - Y(8.5)) / 8.2; return dx * dx + dy2 * dy2 > 0.72; });
+        P.recolor('#ffcd75', '#ef7d57', (x, y) => x >= cx + 5);
+        [[cx - 8, Y(7)], [cx + 7, Y(7)], [cx - 6, Y(2)], [cx + 5, Y(2)]].forEach(([x, y]) => P.px(x, y, '#ab5236'));
+        P.rect(cx - 1, Y(-2), 3, 2, '#ab5236').px(cx, Y(-3), '#ffcd75');
+        P.rect(cx - 6, Y(15), 12, 2, '#ab5236').rect(cx - 5, Y(15), 10, 1, '#ef7d57'); // kerah logam
+        break;
+      case 'mahkotaKarang': // mahkota merah jambu dengan cabang karang merah & mutiara
+        P.rect(cx - 4, Y(1), 8, 3, '#f4a3c8').rect(cx - 4, Y(3), 8, 1, '#b13e53');
+        [[cx - 4, 3], [cx - 1, 4], [cx + 2, 3]].forEach(([x, h]) => { P.rect(x, Y(1 - h), 1, h, '#e43b44').px(x + 1, Y(1 - h + 1), '#e43b44').px(x, Y(-h), '#f4a3c8'); });
+        P.px(cx - 1, Y(2), '#f4f4f4').px(cx, Y(2), '#f4f4f4');
         break;
       case 'mahkotaPetir':
         P.rect(cx - 4, Y(1), 8, 3, '#333c57').rect(cx - 4, Y(3), 8, 1, '#1a1c2c');

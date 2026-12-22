@@ -361,6 +361,22 @@ window.MQ = window.MQ || {};
     mouth(P, cx - 1, 11, 'smile');
     return P.outline();
   }
+  /** Kuda laut (Kelas 3): kepala bermoncong, badan berperut belang, sirip punggung, ekor melingkar. Menghadap kiri. */
+  function seahorse(o) {
+    const big = o.boss, s = big ? 1.4 : 1, P = grid(big ? 34 : 24, big ? 42 : 28), cx = Math.round(P.w / 2), hy = Math.round((big ? 8 : 3) + 4 * s);
+    for (let a = 0; a < Math.PI * 1.7; a += 0.06) { const r = 3.5 * s * (1 - a / (Math.PI * 2.4)); P.ell(cx - 1 * s + Math.cos(a) * r, hy + 17 * s + Math.sin(a) * r, 1.4 * s, 1.4 * s, o.b); } // ekor melingkar
+    P.ell(cx + 1 * s, hy + 8 * s, 5 * s, 6.2 * s, o.b);                                                       // badan
+    for (let k = 0; k < 4; k++) P.rect(Math.round(cx - 3.5 * s), Math.round(hy + 4 * s + k * 2.6 * s), Math.round(3 * s), 1, o.l); // perut belang
+    P.ell(cx + 6 * s, hy + 8 * s, 2 * s, 3.8 * s, o.f);                                                       // sirip punggung
+    P.ell(cx, hy, 4.2 * s, 3.6 * s, o.b);                                                                     // kepala
+    P.rect(Math.round(cx - 8 * s), Math.round(hy), Math.round(5 * s), Math.round(2 * s), o.b).px(Math.round(cx - 8 * s), Math.round(hy), o.f); // moncong
+    [[1, -4], [3, -3], [-1, -4]].forEach(([dx, dy]) => P.px(cx + dx * s, hy + dy * s, o.f));                 // jambul
+    const ex = Math.round(cx - 2 * s), ey = Math.round(hy - 1 * s);
+    P.rect(ex, ey, 2, big ? 3 : 2, K).px(ex, ey, W);
+    if (o.angry) P.px(ex - 1, ey - 2, K).px(ex, ey - 2, K).px(ex + 1, ey - 1, K);
+    if (o.crown) crown(P, cx + 0.5 * s, Math.round(hy - 3.2 * s), big ? 11 : 8, o.gem);
+    return P.outline();
+  }
   /** Kabut (Kelas 3): awan kabut menggumpal dengan ujung bawah melambai, mata & mulut. */
   function fog(o) {
     const big = o.boss, s = big ? 1.4 : 1, P = grid(big ? 40 : 28, big ? 32 : 22), cx = P.w / 2, cy = Math.round(P.h - 9 * s);
@@ -523,6 +539,8 @@ window.MQ = window.MQ || {};
     rajaKelomang:  () => hermit({boss: true, b: '#e43b44', d: '#5d275d', shell: '#b06fd0', shSh: '#5d275d', angry: true, crown: true}),
     bintangLaut:   () => star({b: '#ef7d57', d: '#b13e53', l: '#ffcd75'}),
     bintangJam:    () => star({b: '#73eff7', d: '#3b5dc9', l: W, clock: true}),
+    kudaLaut:      () => seahorse({b: '#ffcd75', f: '#ef7d57', l: '#fff3b0'}),
+    rajaKudaLaut:  () => seahorse({boss: true, b: '#73eff7', f: '#3b5dc9', l: '#c7f0ff', angry: true, crown: true, gem: '#e43b44'}),
     kabutKecil:    () => fog({b: '#c7d3de', d: '#94b0c2', l: '#f4f4f4'}),
     rajaKabut:     () => fog({boss: true, b: '#566c86', d: '#333c57', l: '#94b0c2', angry: true, crown: true, gem: '#ffcd75'}),
     kerangMutiara: () => clam({b: '#94b0c2', d: '#566c86', l: '#c7d3de'}),

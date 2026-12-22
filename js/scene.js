@@ -92,6 +92,9 @@ MQ.Scene = (() => {
     // Kapal Bajak Laut Kue (dungeon Kelas 3): dek kapal di laut siang, tiang berlayar kue, tong & peti kue
     k3kapal: T({sky: ['#5ab4e6', '#6cc0ea', '#80cbee', '#97d7f1', '#b2e3f4'], far: ['#3b5dc9', '#41a6f6'], mid: ['#41a6f6', '#73eff7'],
                 tree: ['#ab5236', '#d4a373', '#5d275d'], treeShape: 'kapalKue', trees: 0.6, grass: ['#ab5236', '#d4a373'], path: ['#d4a373', '#e8c49a', '#ab5236'], deco: 'cookies', sign: '#ffcd75'}),
+    // Istana Karang (dungeon Kelas 3): aula istana bawah laut, karang merah jambu, lantai pasir emas
+    k3istana: T({sky: ['#29366f', '#2f4890', '#3b5dc9', '#41a6f6', '#5ab4e6'], sun: null, clouds: false, far: ['#3b5dc9', '#41a6f6'], mid: ['#5d275d', '#b13e53'],
+                 tree: ['#f4a3c8', '#b13e53', '#5d275d'], treeShape: 'karang', trees: 0.7, grass: ['#f4a3c8', '#ffe4c4'], path: ['#ffcd75', '#fff3b0', '#d4a373'], deco: 'shells', sign: '#ffcd75'}),
     // Mercusuar Jam (dungeon Kelas 3): malam berkabut, mercusuar kecil berbelang & batu karang
     k3mercusuar: T({sky: ['#1a1c2c', '#222a44', '#29366f', '#333c57', '#566c86'], sun: null, far: ['#29366f', '#3b5dc9'], mid: ['#333c57', '#566c86'],
                     tree: ['#566c86', '#94b0c2', '#333c57'], treeShape: 'mercusuar', trees: 0.55, grass: ['#566c86', '#94b0c2'], path: ['#94b0c2', '#c7d3de', '#566c86'], deco: 'rocks', sign: '#ffcd75'}),

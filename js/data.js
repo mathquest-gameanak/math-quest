@@ -67,6 +67,8 @@ MQ.Data = {
     // ===== Kelas 3 (RENCANA §9): makhluk laut Kepulauan Timbang. Peta mana yang memakai monster mana: tahap 3 per peta. =====
     uburBiru:       {kelas: 3, name: 'Ubur Biru', lore: 'Ubur Biru melayang pelan sambil menghitung ribuan gelembung. Jangan disentuh, gatal!', kat: 'terbang', sprite: 'slime', drop: 'sisikIkan'},
     uburUngu:       {kelas: 3, name: 'Ubur Merah Jambu', lore: 'Ubur Merah Jambu membagi cahayanya sama rata ke semua tentakel.', kat: 'terbang', sprite: 'slime', drop: 'sisikIkan'},
+    kudaLaut:       {kelas: 3, name: 'Kuda Laut', lore: 'Kuda Laut berenang tegak. Ia membagi rumput lautnya jadi 4 bagian sama besar: seperempat untuk tiap teman!', sprite: 'slime', drop: 'sisikIkan'},
+    rajaKudaLaut:   {kelas: 3, name: 'Raja Kuda Laut', lore: 'Raja Kuda Laut disihir Penyihir Kusut. Ia menjaga Sisik Naga Laut di singgasana Istana Karang.', sprite: 'slime', drop: 'sisikIkan'},
     kabutKecil:     {kelas: 3, name: 'Kabut Kecil', lore: 'Kabut Kecil muncul tiap pagi pukul 5.00 dan hilang pukul 7.00. Lamanya 2 jam, tepat sekali!', sprite: 'slime', drop: 'buluCamar'},
     rajaKabut:      {kelas: 3, name: 'Raja Kabut', lore: 'Raja Kabut menutupi lampu mercusuar supaya kapal-kapal tersesat. Ia takut pada cahaya terang!', sprite: 'slime', drop: 'sisikIkan'},
     kerangMutiara:  {kelas: 3, name: 'Kerang Mutiara', lore: 'Kerang Mutiara punya 12 mutiara. Ia membaginya rata ke 3 teman: masing-masing 4!', kat: 'keras', sprite: 'slime', drop: 'tintaGurita'},
@@ -182,6 +184,8 @@ MQ.Data = {
     sisikIkan:   {type: 'bahan', name: 'Sisik Berkilau', icon: 'shard', pal: {c: '#73eff7', C: '#f4a3c8'}, kelas: 3, desc: 'Dari ubur-ubur, buntal, bintang laut & kura-kura (Kelas 3).'},
     tintaGurita: {type: 'bahan', name: 'Tinta Gurita', icon: 'blob', pal: {g: '#29366f', G: '#3b5dc9'}, kelas: 3, desc: 'Dari para Gurita (Kelas 3).'},
     buluCamar:   {type: 'bahan', name: 'Bulu Camar', icon: 'shard', pal: {c: '#f4f4f4', C: '#94b0c2'}, kelas: 3, desc: 'Dari camar & kelomang (Kelas 3).'},
+    sisikNaga:   {type: 'bahan', name: 'Sisik Naga Laut', icon: 'shard', pal: {c: '#41a6f6', C: '#73eff7'}, from: 'k3istana', kelas: 3,
+                  desc: 'Bahan perlengkapan TERKUAT Kelas 3. Dari Istana Karang.'},
     lensaMercusuar: {type: 'bahan', name: 'Lensa Mercusuar', icon: 'shard', pal: {c: '#ffcd75', C: '#fff3b0'}, from: 'k3mercusuar', kelas: 3,
                   desc: 'Bahan khusus AKSESORI Kelas 3. Dari Mercusuar Jam (makin banyak di ⭐⭐⭐).'},
     karangMerah: {type: 'bahan', name: 'Karang Merah', icon: 'shard', pal: {c: '#e43b44', C: '#f4a3c8'}, from: 'k3kerang', kelas: 3,
@@ -216,6 +220,13 @@ MQ.Data = {
                        recipe: {sisikIkan: 8, buluCamar: 4, koin: 150}, desc: 'HP +120, Pertahanan +21.'},
     perisaiKarang:    {type: 'pelindung', name: 'Perisai Karang Merah', icon: 'shield', pal: {b: '#b13e53', y: '#f4a3c8'}, kelas: 3, hp: 150, def: 25, upMat: 'karangMerah',
                        recipe: {karangMerah: 8, tintaGurita: 4, mahkota: 3, koin: 300}, desc: 'HP +150, Pertahanan +25.'},
+    // Kelas 3: perlengkapan terkuat dari Sisik Naga Laut (Istana Karang)
+    pedangNaga:      {type: 'senjata', name: 'Pedang Naga Laut', icon: 'sword', pal: {w: '#73eff7', y: '#41a6f6'}, kelas: 3, atk: 52, crit: 25, critDmg: 80, upMat: 'mutiaraRibu',
+                      recipe: {sisikNaga: 6, mutiaraRibu: 6, mahkota: 5, koin: 500}, desc: 'Serangan +52. Kritikal +25%, damage kritikal +80%. Senjata terkuat Kelas 3.'},
+    perisaiNaga:     {type: 'pelindung', name: 'Perisai Naga Laut', icon: 'shield', pal: {b: '#3b5dc9', y: '#73eff7'}, kelas: 3, hp: 190, def: 31, upMat: 'karangMerah',
+                      recipe: {sisikNaga: 6, karangMerah: 6, mahkota: 5, koin: 500}, desc: 'HP +190, Pertahanan +31. Perisai terkuat Kelas 3.'},
+    mahkotaLaut:     {type: 'aksesori', name: 'Mahkota Laut', icon: 'crown', pal: {y: '#73eff7', r: '#f4f4f4'}, kelas: 3, crit: 30, critDmg: 60, atk: 6, hp: 40, xp: 40, coins: 5, upMat: 'lensaMercusuar',
+                      recipe: {sisikNaga: 6, lensaMercusuar: 6, mahkota: 5, koin: 500}, desc: 'Kritikal +30%, damage kritikal +60%, Serangan +6, HP +40, XP +40%, +5 koin tiap monster. Aksesori terkuat Kelas 3.'},
     perisaiBesi:     {type: 'pelindung', name: 'Perisai Besi', icon: 'shield', pal: {b: '#566c86', y: '#c7d3de'}, price: 180, kelas: 2, hp: 35, def: 7, upMat: 'pasirWaktu',
                       desc: 'HP +35, Pertahanan +7. Perisai dasar Kelas 2.'},
     perisaiCangkang: {type: 'pelindung', name: 'Perisai Cangkang', icon: 'shield', pal: {b: '#b13e53', y: '#ef7d57'}, kelas: 2, hp: 45, def: 9, upMat: 'pasirWaktu',
@@ -242,7 +253,8 @@ MQ.Data = {
   smith: ['pedangPenjumlah', 'kapakPengurang', 'perisaiBatu', 'kalungKoin', 'jimatKilat', 'tongkatBentuk', 'paluPuluhan', 'cincinBintang',
           'pedangKristal', 'perisaiMutiara', 'jimatTinta', 'pedangPahlawan', 'zirahPahlawan', 'mahkotaBijak', 'pedangBintang',
           'pedangRobot', 'perisaiCangkang', 'kalungEmbun', 'tombakKali', 'pedangPetir', 'zirahWaktu', 'jamSaku', 'pedangSalju', 'perisaiEs', 'mahkotaSalju',
-          'tombakTrisula', 'pedangMutiara', 'perisaiSisik', 'perisaiKarang', 'kalungMutiara', 'kompasNakhoda'],
+          'tombakTrisula', 'pedangMutiara', 'perisaiSisik', 'perisaiKarang', 'kalungMutiara', 'kompasNakhoda',
+          'pedangNaga', 'perisaiNaga', 'mahkotaLaut'],
 
   /* Area = jalur 5 titik: 1, 2, ⭐ mini bos (mini, atau monster biasa yang lebih besar), 4, 👑 bos. Bisa diulang.
      Field Kelas 1, berurutan. spec.kinds = jenis soal (lihat questions.js GEN);
@@ -350,7 +362,11 @@ MQ.Data = {
     {id: 'k3mercusuar', kelas: 3, music: 'dgMenara', pace: 1.4, name: 'Mercusuar Jam', icon: '🏮', req: 'k3timbang', lv: [42, 45], rooms: 6, keyRoom: 3, key: 'bintangJam',
      dungeon: true, desc: 'Lampu mercusuar mati, kapal-kapal tersesat. Atur jamnya lagi!', topic: 'Waktu, km, berat & diagram batang',
      spec: {kinds: ['jamMenit', 'lamaWaktu', 'km', 'berat', 'batang', 'jarakCerita', 'beratCerita']}, mobs: ['kabutKecil', 'camarBadai'], boss: 'rajaKabut',
-     reward: {coins: 90, items: {ramuan: 3, mahkota: 2, lensaMercusuar: 2}}}
+     reward: {coins: 90, items: {ramuan: 3, mahkota: 2, lensaMercusuar: 2}}},
+    {id: 'k3istana', kelas: 3, music: 'dgSalju', pace: 1.4, name: 'Istana Karang', icon: '🪸', req: 'k3bentuk', lv: [45, 48], rooms: 7, keyRoom: 4, key: 'uburPecahan',
+     dungeon: true, desc: 'Raja Kuda Laut disihir. Bebaskan dia dan ambil Sisik Naga Laut!', topic: 'Pecahan, lingkaran, segitiga & bilangan □',
+     spec: {kinds: ['pecahanBaca', 'pecahanBanding', 'pecahanJumlah', 'lingkaran', 'segitiga', 'isiKotak', 'pecahanCerita', 'bentukCerita']}, mobs: ['kudaLaut', 'bintangSegitiga'], boss: 'rajaKudaLaut',
+     reward: {coins: 100, items: {ramuan: 3, mahkota: 3, sisikNaga: 2}}}
   ],
 
   /* Dungeon bercerita (dibuka dari menu 🏰 Dungeon, js/dungeon.js; tingkat ⭐/⭐⭐/⭐⭐⭐ di balance.js "tiers"):

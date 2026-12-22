@@ -661,5 +661,12 @@ Baca file ini + `GDD.md` di awal setiap sesi kerja. Perbarui setelah setiap taha
 - **2 aksesori Kelas 3:** Kalung Mutiara & Kompas Nakhoda (Pandai Besi), ikon baru + ikon Lensa Mercusuar. Power: Kalung Mutiara 180, Kompas Nakhoda 212 (Mahkota Salju Kelas 2: 194).
 - Uji: `node tools/uji-soal.js 150` aman; `node --check` semua JS; browser 768×1024: gambar luar, monster, ikon, cerita tiga adegan, pertarungan (HP ×10: 1.060), Pandai Besi. Bos & peti harta belum dimainkan sampai akhir. SW `mq-v131`.
 
+### 2026-12-23 — Dungeon 4 Istana Karang, perlengkapan terkuat & kostum Kelas 3
+- **Dungeon Istana Karang** (`k3istana`, setelah Pulau Bentuk, Lv 45–48, 7 ruang): soal pecahan & bentuk. Monster baru Kuda Laut & bos Raja Kuda Laut (tubuh `seahorse`), Bintang Segitiga, monster kunci Ubur Seperempat. Bahan Sisik Naga Laut. Gambar luar (istana karang bawah laut, sinar, ikan, gelembung), dalam, pertarungan aula karang. Cerita intro (Ratu Ubur-ubur minta tolong), kunci, penutup. Ikon 🪸.
+- **Perlengkapan terkuat:** Pedang Naga Laut, Perisai Naga Laut, Mahkota Laut (Pandai Besi). Ikon baru + ikon Sisik Naga Laut.
+- **3 kostum kepala** di Toko Fashion Kelas 3: Topi Nakhoda, Helm Penyelam, Mahkota Karang (gambar di hero.js).
+- Semua 4 dungeon Kelas 3 & perlengkapannya selesai. Berikutnya: setel balance Kelas 3, lalu Benteng Ujian & ending3.
+- Uji: `node tools/uji-soal.js 150` (29.400 soal) aman; `node --check` semua JS; browser 768×1024: gambar luar, monster, ikon, kostum, cerita tiga adegan, pertarungan (HP ×10: 1.120), Pandai Besi & Toko Fashion. Bos & peti harta belum dimainkan sampai akhir. SW `mq-v132`.
+
 ## Catatan dari anak (isi setelah anak bermain)
 - 2026-11-24: terasa kurang menantang → ditambah HP & serangan musuh berwaktu.
