@@ -18,7 +18,7 @@ Game RPG matematika pixel art 2D (PWA, Bahasa Indonesia) untuk anak SD, dimulai 
 ## Status per kelas
 - **Kelas 1:** lengkap (rincian di bawah).
 - **Kelas 2 (Kota Seribu, tokoh Robo):** lengkap: 9 peta, 4 dungeon, ujian, cerita, latar, musik, perlengkapan.
-- **Kelas 3 (Kepulauan Timbang, tokoh Pipo, GDD §17, RENCANA §9):** 9 peta bisa dimainkan (Pantai Ribuan, Teluk Bersusun, Hutan Kelapa, Pasar Apung, Gua Sisa, Dermaga Waktu, Bukit Timbang, Laguna Pecahan, Pulau Bentuk), 22 monster laut (baru: Raja Kura Gunung, Ubur Seperempat, Bintang Segitiga), materi bab 1–9. Belum: 4 dungeon, perlengkapan & 3 kostum, Benteng Ujian & ending3, musik, `kelasMul[3]`. Daftar bab belum dicocokkan dengan daftar isi buku asli.
+- **Kelas 3 (Kepulauan Timbang, tokoh Pipo, GDD §17, RENCANA §9):** 9 peta bisa dimainkan (Pantai Ribuan, Teluk Bersusun, Hutan Kelapa, Pasar Apung, Gua Sisa, Dermaga Waktu, Bukit Timbang, Laguna Pecahan, Pulau Bentuk), 22 monster laut (baru: Raja Kura Gunung, Ubur Seperempat, Bintang Segitiga), materi bab 1–9. Juga 4 dungeon (Kapal Bajak Laut Kue, Gua Kerang Raksasa, Mercusuar Jam, Istana Karang), perlengkapan & 3 kostum kepala, angka ×10, balance disetel 2026-12-24. Belum: Benteng Ujian & ending3, musik. Daftar bab belum dicocokkan dengan daftar isi buku asli.
 
 ## Yang sudah ada (Kelas 1)
 - **6 area** (Padang=Bab 1, Hutan=Bab 2–3, Bukit=Bab 4, Danau=Bab 5–6, Lembah=Bab 7, Menara Data=Bab 8) + Kastil Ujian; **3 tingkat** Normal (Lv 1–15) / Pahlawan (16–30) / Legenda (31–40); 3 dungeon ⭐/⭐⭐/⭐⭐⭐.
@@ -37,7 +37,7 @@ Game RPG matematika pixel art 2D (PWA, Bahasa Indonesia) untuk anak SD, dimulai 
 - Alat uji: `node tools/uji-soal.js` dan `tools/galeri.html` (buka di iPad/HP).
 
 ## Rencana lanjutan (urutan saran)
-1. **Kelas 3: sisa pekerjaan** (lihat Status). Sudah: angka ×10 di wilayah Kelas 3, dungeon Kapal Bajak Laut Kue & 3 senjata, dungeon Gua Kerang Raksasa & 3 pelindung, dungeon Mercusuar Jam & 2 aksesori, dungeon Istana Karang & perlengkapan terkuat, 3 kostum kepala (mq-v132). Berikutnya setel balance Kelas 3 (HP Normal, `kelasMul[3]`), Benteng Ujian & ending3.
+1. **Kelas 3: sisa pekerjaan** (lihat Status). Sudah: angka ×10 di wilayah Kelas 3, dungeon Kapal Bajak Laut Kue & 3 senjata, dungeon Gua Kerang Raksasa & 3 pelindung, dungeon Mercusuar Jam & 2 aksesori, dungeon Istana Karang & perlengkapan terkuat, 3 kostum kepala, balance Kelas 3 (pengali wilayah, `kelasMul[3]`, angka perlengkapan; mq-v133). Berikutnya Benteng Ujian & ending3, lalu musik Kelas 3.
 2. **Uji di iPad/HP asli** (buka `…/math-quest/tools/galeri.html` di iPad). Bug iPad 2026-12-09 (gambar bangun 0×0 di Safari) sudah diperbaiki; scan 2026-12-15 tidak menemukan gambar lain tanpa ukuran. Bug tombol kiri atas Perpustakaan Tua belum bisa diulang.
 3. **Persiapan jual:** uji coba keluarga lain, versi gratis (2 area) + kode lisensi tanpa server, nama game final, beberapa profil anak, bahan iklan.
 4. **Menunggu user:** suara pujian ElevenLabs (`docs/SUARA-PUJIAN.md`), titik simpan menara tiap 50 tingkat, balance menara (jangan diubah dulu).

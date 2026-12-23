@@ -668,5 +668,11 @@ Baca file ini + `GDD.md` di awal setiap sesi kerja. Perbarui setelah setiap taha
 - Semua 4 dungeon Kelas 3 & perlengkapannya selesai. Berikutnya: setel balance Kelas 3, lalu Benteng Ujian & ending3.
 - Uji: `node tools/uji-soal.js 150` (29.400 soal) aman; `node --check` semua JS; browser 768×1024: gambar luar, monster, ikon, kostum, cerita tiga adegan, pertarungan (HP ×10: 1.120), Pandai Besi & Toko Fashion. Bos & peti harta belum dimainkan sampai akhir. SW `mq-v132`.
 
+### 2026-12-24 — Balance Kelas 3
+- **Simulasi** (80% benar, perlengkapan Kelas 3 yang bisa didapat saat itu, tanpa upgrade): sebelum disetel, bos Normal Kelas 3 kalah dengan 2 jawaban benar, dungeon ⭐⭐⭐ sisa HP 55–98% (Kelas 2: perlu ramuan), Pahlawan/Legenda Kelas 3 memakai pengali Kelas 1 (bos 2–3 jawaban). Penyebab: HP monster tumbuh lurus (×1,4 dari peta 1 ke 9), serangan pahlawan ×1,8 karena senjata Kelas 3 meloncat.
+- **Disetel (disetujui user):** `Balance.wilayah[3]` HP monster ×1,5 & damage ×1,3 di semua peta, dungeon & ujian Kelas 3 (`Calc.areaMods`, battle.js; Menara & Arena tidak); `kelasMul[3]` Pahlawan HP ×1,6 / damage ×1,7, Legenda ×2,3 / ×2,3; senjata Kelas 3 +28/+31/+36/+42, perisai Kelas 3 HP +95/+105/+125/+150 & Pertahanan +17/+19/+22/+26; aksesori tetap.
+- **Hasil simulasi:** Normal monster 2–3 jawaban, bos 3–4, sisa HP 43–100%; dungeon ⭐ 78–100%, ⭐⭐⭐ perlu ramuan/upgrade; bos Pahlawan 4–5 jawaban, Legenda 6–7 (setara Kelas 2). XP, level & Menara tidak berubah.
+- Uji: `node tools/uji-soal.js 100` aman; `node --check` semua JS; browser: monster Kapal Bajak Laut Kue Lv 34 HP 1.970 (= 197 ×10, sama dengan simulasi), monster Kelas 2 tetap (Pabrik: 67). SW mq-v133.
+
 ## Catatan dari anak (isi setelah anak bermain)
 - 2026-11-24: terasa kurang menantang → ditambah HP & serangan musuh berwaktu.

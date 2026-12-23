@@ -108,7 +108,12 @@ MQ.Balance = {
   /* Pengali tingkat per kelas (2026-12-02), menggantikan hpMul/dmgMul heroMode & legendMode untuk kelas itu.
      Kelas 2: soalnya hampir semua "soal pikir" (damage musuh dibagi waktu berpikir), jadi pengali Kelas 1 terlalu ringan.
      Kunci: kelas → tingkat (1 Pahlawan, 2 Legenda). Kelas tanpa entri memakai heroMode/legendMode apa adanya. */
-  kelasMul: {2: {1: {hpMul: 2, dmgMul: 2.2}, 2: {hpMul: 2.8, dmgMul: 2.8}}},
+  kelasMul: {2: {1: {hpMul: 2, dmgMul: 2.2}, 2: {hpMul: 2.8, dmgMul: 2.8}},
+             3: {1: {hpMul: 1.6, dmgMul: 1.7}, 2: {hpMul: 2.3, dmgMul: 2.3}}},  // Kelas 3 (2026-12-24): dikali lagi dengan "wilayah" di bawah
+  /* Pengali wilayah per kelas tempat bertarung (2026-12-24): berlaku di SEMUA mode di peta, dungeon & ujian kelas itu
+     (bukan Menara/Arena). Kelas 3: HP monster tumbuh lurus, tapi perlengkapan Kelas 3 meloncat jauh, jadi tanpa ini
+     bos Normal kalah dengan 2 jawaban benar & dungeon ⭐⭐⭐ terlalu mudah (simulasi 80% benar). */
+  wilayah: {3: {hpMul: 1.5, dmgMul: 1.3}},
   legendMode: {lv: [31, 40], hpMul: 1.5, dmgMul: 1.4, speedMul: 0.65, rewardMul: 3, lvFloor: 3},  // Legenda: setelah lulus Ujian Pahlawan
   /* Dua monster sekaligus: titik (0-based) di area per mode cerita (1 = Pahlawan, 2 = Legenda),
      dan ruang di dungeon per tingkat (⭐⭐: ruang sebelum bos; ⭐⭐⭐: ruang genap). */
@@ -193,6 +198,11 @@ MQ.Balance = {
 MQ.Calc = {
   /** Pengali tampilan HP & damage untuk kelas k (Balance.angka, mis. Kelas 3 = 10). */
   angkaMul: k => (MQ.Balance.angka || {})[k] || 1,
+  /** Pengaturan pertarungan cfg ditambah pengali wilayah kelas k (Balance.wilayah); kelas tanpa entri = cfg apa adanya. */
+  areaMods(cfg, k) {
+    const w = (MQ.Balance.wilayah || {})[k];
+    return w ? Object.assign({}, cfg, {hpMul: (cfg.hpMul || 1) * w.hpMul, dmgMul: (cfg.dmgMul || 1) * w.dmgMul}) : cfg;
+  },
   /** Level monster di tingkat cerita: level Normal (1–15) dipetakan ke cfg.lv [dari, sampai]; tanpa lv → + cfg.lvAdd. */
   storyLv(L, cfg) {
     if (!cfg) return L;

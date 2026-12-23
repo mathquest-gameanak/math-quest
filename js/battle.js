@@ -266,6 +266,7 @@ MQ.Battle = (() => {
     const TW = BAL.tower;
     B.mods = B.mode === 'dungeon' ? BAL.tiers[B.tier] : B.mode === 'tower' ? {lvAdd: 0, hpMul: TW.hpMul, dmgMul: TW.dmgMul, speedMul: TW.speedMul, rewardMul: 1}
       : MQ.Calc.modeCfg(B.story, S.kelas);
+    if (B.mode !== 'tower' && B.mode !== 'arena' && (BAL.wilayah || {})[place.kelas]) B.mods = MQ.Calc.areaMods(B.mods || NONE, place.kelas); // Kelas 3: monster lebih tangguh
     State.setTowerBuff(B.mode === 'tower' ? MQ.Tower.buff() : null); // status menara hanya di menara
     B.other = null;
     if (B.mode === 'exam') B.exam = {i: 0, ok: 0, wrong: {}, qs: makeExam()};
